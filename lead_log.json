@@ -15618,15 +15618,15 @@
   "sport": "american-football",
   "kickoff": 1796001600,
   "selection": "Jalen Nailor 1+ receiving receptions",
-  "chance": 0.6405722357448778,
-  "fair": 1.5611041880970196,
+  "chance": 0.6405868785841278,
+  "fair": 1.5610685036357184,
   "team": "Las Vegas Raiders",
   "player": "Jalen Nailor",
   "stat": "Receiving receptions",
   "period": "ALL",
   "line": 0.5,
   "over": true,
-  "written": 1795997776.076137
+  "written": 1796000717.9921181
  },
  "16824949": {
   "event_id": 16824949,
@@ -15635,15 +15635,15 @@
   "sport": "basketball",
   "kickoff": 1796002200,
   "selection": "Brook Lopez 1+ three pointers made",
-  "chance": 0.6466277328364984,
-  "fair": 1.5464848617200473,
+  "chance": 0.6466194151242136,
+  "fair": 1.5465047547449577,
   "team": "Los Angeles Clippers",
   "player": "Brook Lopez",
   "stat": "Three pointers made",
   "period": "ALL",
   "line": 0.5,
   "over": true,
-  "written": 1795997776.076137
+  "written": 1796000717.9921181
  },
  "16824947": {
   "event_id": 16824947,
@@ -15652,14 +15652,14 @@
   "sport": "basketball",
   "kickoff": 1796004000,
   "selection": "Jaden McDaniels 9+ rebounds and assists",
-  "chance": 0.6466277328364984,
-  "fair": 1.5464848617200473,
+  "chance": 0.6466194151242136,
+  "fair": 1.5465047547449577,
   "team": "Minnesota Timberwolves",
   "player": "Jaden McDaniels",
   "stat": "Rebounds and assists",
   "period": "ALL",
   "line": 8.5,
   "over": true,
-  "written": 1795997776.076137
+  "written": 1796000717.9921181
  }
 }
