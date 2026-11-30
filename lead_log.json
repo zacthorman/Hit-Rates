@@ -15617,16 +15617,16 @@
   "competition": "NFL",
   "sport": "american-football",
   "kickoff": 1796001600,
-  "selection": "Quinshon Judkins 45+ rushing and receiving yards",
-  "chance": 0.6802610102302471,
-  "fair": 1.470023983384747,
-  "team": "Cleveland Browns",
-  "player": "Quinshon Judkins",
-  "stat": "Rushing and receiving yards",
+  "selection": "Jalen Nailor 1+ receiving receptions",
+  "chance": 0.6405722357448778,
+  "fair": 1.5611041880970196,
+  "team": "Las Vegas Raiders",
+  "player": "Jalen Nailor",
+  "stat": "Receiving receptions",
   "period": "ALL",
-  "line": 44.5,
+  "line": 0.5,
   "over": true,
-  "written": 1795988852.039784
+  "written": 1795997776.076137
  },
  "16824949": {
   "event_id": 16824949,
@@ -15635,15 +15635,15 @@
   "sport": "basketball",
   "kickoff": 1796002200,
   "selection": "Brook Lopez 1+ three pointers made",
-  "chance": 0.6456242614389291,
-  "fair": 1.5488885095043659,
+  "chance": 0.6466277328364984,
+  "fair": 1.5464848617200473,
   "team": "Los Angeles Clippers",
   "player": "Brook Lopez",
   "stat": "Three pointers made",
   "period": "ALL",
   "line": 0.5,
   "over": true,
-  "written": 1795988852.039784
+  "written": 1795997776.076137
  },
  "16824947": {
   "event_id": 16824947,
@@ -15651,15 +15651,15 @@
   "competition": "NBA",
   "sport": "basketball",
   "kickoff": 1796004000,
-  "selection": "Trey Lyles 1+ three pointers made",
-  "chance": 0.6456242614389291,
-  "fair": 1.5488885095043659,
+  "selection": "Jaden McDaniels 9+ rebounds and assists",
+  "chance": 0.6466277328364984,
+  "fair": 1.5464848617200473,
   "team": "Minnesota Timberwolves",
-  "player": "Trey Lyles",
-  "stat": "Three pointers made",
+  "player": "Jaden McDaniels",
+  "stat": "Rebounds and assists",
   "period": "ALL",
-  "line": 0.5,
+  "line": 8.5,
   "over": true,
-  "written": 1795988852.039784
+  "written": 1795997776.076137
  }
 }
