@@ -553546,11 +553546,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 0.0,
+    "result": "lose",
+    "started": true,
+    "minutes": 74.0
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -553592,11 +553594,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 13.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -553638,11 +553640,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 3.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Player line",
@@ -553681,11 +553683,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 1.0,
+    "result": "win",
+    "started": true,
+    "minutes": 89.0
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Player line",
@@ -553724,11 +553728,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 1.0,
+    "result": "win",
+    "started": true,
+    "minutes": 90.0
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -553767,11 +553773,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 0.0,
+    "result": "lose",
+    "started": true,
+    "minutes": 90.0
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -553810,11 +553818,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 0.0,
+    "result": "lose",
+    "started": true,
+    "minutes": 90.0
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -553854,10 +553864,10 @@
     "book_price": null,
     "book_used": null,
     "value": null,
-    "result": null
+    "result": "void"
    }
   ],
-  "result": null
+  "result": "void"
  },
  {
   "category": "Player line",
@@ -553896,11 +553906,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 0.0,
+    "result": "lose",
+    "started": true,
+    "minutes": 90.0
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Player line",
@@ -557329,11 +557341,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 4.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -557372,11 +557384,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 2.0,
+    "result": "win",
+    "started": true,
+    "minutes": 58.0
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Player line",
@@ -557415,11 +557429,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 0.0,
+    "result": "lose",
+    "started": true,
+    "minutes": 74.0
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -557589,11 +557605,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 0.0,
+    "result": "lose",
+    "started": false,
+    "minutes": 16.0
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Pick: single",
@@ -557635,11 +557653,11 @@
     "book_name": "Paddy Power",
     "book_price": 2.8,
     "book_used": true,
-    "value": null,
-    "result": null
+    "value": 1.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -559186,8 +559204,8 @@
     "book_name": "Paddy Power",
     "book_price": 1.8,
     "book_used": true,
-    "value": null,
-    "result": null
+    "value": 2.0,
+    "result": "win"
    },
    {
     "event_id": 16285102,
@@ -559227,7 +559245,7 @@
     "result": "lose"
    }
   ],
-  "result": null,
+  "result": "lose",
   "priced": true,
   "fair_ours": 3.702239557723838
  },
@@ -559271,11 +559289,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 2.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -559446,11 +559464,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 3.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Lead",
@@ -559489,11 +559507,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 3.0,
+    "result": "win",
+    "started": true,
+    "minutes": 89.0
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -559971,11 +559991,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 0.0,
+    "result": "lose",
+    "started": true,
+    "minutes": 90.0
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -561505,6 +561527,998 @@
     "exchange_kind": null,
     "value_at_pick": null,
     "fair_record": 1.6388274713197801,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796083310,
+  "fair": 1.5506360410958842,
+  "legs": [
+   {
+    "event_id": 16824954,
+    "fixture": "Cleveland Cavaliers v Indiana Pacers",
+    "competition": "NBA",
+    "kickoff": 1796169600,
+    "sport": "basketball",
+    "team": "Indiana Pacers",
+    "player": "Quenton Jackson",
+    "stat": "Rebounds and assists",
+    "period": "ALL",
+    "line": 3.5,
+    "over": true,
+    "alt": true,
+    "threshold": 4.0,
+    "hits": 9,
+    "total": 10,
+    "fair": 1.5506360410958842,
+    "venue": null,
+    "chance": 0.6538461538461539,
+    "chance_base": 0.6538461538461539,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1111111111111112,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.572976622511426,
+  "legs": [
+   {
+    "event_id": 16363679,
+    "fixture": "Brentford v Arsenal",
+    "competition": "Premier League",
+    "kickoff": 1796242500,
+    "sport": "football",
+    "team": "Brentford",
+    "player": "Mathias Jensen",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 19,
+    "total": 27,
+    "fair": 1.572976622511426,
+    "venue": null,
+    "chance": 0.627906976744186,
+    "chance_base": 0.627906976744186,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.4210526315789473,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.5869866328027413,
+  "legs": [
+   {
+    "event_id": 16363679,
+    "fixture": "Brentford v Arsenal",
+    "competition": "Premier League",
+    "kickoff": 1796242500,
+    "sport": "football",
+    "team": "Brentford",
+    "player": "Dango Ouattara",
+    "stat": "Fouled",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 20,
+    "total": 25,
+    "fair": 1.5869866328027413,
+    "venue": null,
+    "chance": 0.6829268292682927,
+    "chance_base": 0.6829268292682927,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.25,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.4112995687540466,
+  "legs": [
+   {
+    "event_id": 16363679,
+    "fixture": "Brentford v Arsenal",
+    "competition": "Premier League",
+    "kickoff": 1796242500,
+    "sport": "football",
+    "team": "Brentford",
+    "player": "Dango Ouattara",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1,
+    "hits": 21,
+    "total": 25,
+    "fair": 1.4112995687540466,
+    "venue": null,
+    "chance": 0.7085667863434842,
+    "chance_base": 0.7073170731707317,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.6334643622929543,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.5307713461980381,
+  "legs": [
+   {
+    "event_id": 16363689,
+    "fixture": "Manchester City v Leeds United",
+    "competition": "Premier League",
+    "kickoff": 1796239800,
+    "sport": "football",
+    "team": "Leeds United",
+    "player": "Dominic Calvert-Lewin",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 1.5,
+    "over": true,
+    "alt": true,
+    "threshold": 2.0,
+    "hits": 25,
+    "total": 35,
+    "fair": 1.5307713461980381,
+    "venue": null,
+    "chance": 0.6470588235294118,
+    "chance_base": 0.6470588235294118,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.4,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.5273679699356952,
+  "legs": [
+   {
+    "event_id": 16363678,
+    "fixture": "Bournemouth v Brighton & Hove Albion",
+    "competition": "Premier League",
+    "kickoff": 1796242500,
+    "sport": "football",
+    "team": "Brighton & Hove Albion",
+    "player": "Yasin Ayari",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 1.5,
+    "over": true,
+    "alt": true,
+    "threshold": 2.0,
+    "hits": 16,
+    "total": 21,
+    "fair": 1.5273679699356952,
+    "venue": null,
+    "chance": 0.6486486486486487,
+    "chance_base": 0.6486486486486487,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.3125,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.5460711146460802,
+  "legs": [
+   {
+    "event_id": 16363678,
+    "fixture": "Bournemouth v Brighton & Hove Albion",
+    "competition": "Premier League",
+    "kickoff": 1796242500,
+    "sport": "football",
+    "team": "Bournemouth",
+    "player": "Marcus Tavernier",
+    "stat": "Shots on target",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 22,
+    "total": 31,
+    "fair": 1.5460711146460802,
+    "venue": null,
+    "chance": 0.6382978723404256,
+    "chance_base": 0.6382978723404256,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.409090909090909,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.5361797228056722,
+  "legs": [
+   {
+    "event_id": 16363687,
+    "fixture": "Liverpool FC v Sunderland",
+    "competition": "Premier League",
+    "kickoff": 1796239800,
+    "sport": "football",
+    "team": "Liverpool FC",
+    "player": "Alexander Isak",
+    "stat": "Shots on target",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 10,
+    "total": 12,
+    "fair": 1.5361797228056722,
+    "venue": null,
+    "chance": 0.6428571428571429,
+    "chance_base": 0.6428571428571429,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.2,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.5507685838081986,
+  "legs": [
+   {
+    "event_id": 16363687,
+    "fixture": "Liverpool FC v Sunderland",
+    "competition": "Premier League",
+    "kickoff": 1796239800,
+    "sport": "football",
+    "team": "Liverpool FC",
+    "player": "Milo\u0161 Kerkez",
+    "stat": "Fouled",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 22,
+    "total": 27,
+    "fair": 1.5507685838081986,
+    "venue": null,
+    "chance": 0.6976744186046512,
+    "chance_base": 0.6976744186046512,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.2272727272727273,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.5307713461980381,
+  "legs": [
+   {
+    "event_id": 16363685,
+    "fixture": "Hull City v Nottingham Forest",
+    "competition": "Premier League",
+    "kickoff": 1796239800,
+    "sport": "football",
+    "team": "Nottingham Forest",
+    "player": "Morgan Gibbs-White",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 1.5,
+    "over": true,
+    "alt": true,
+    "threshold": 2.0,
+    "hits": 25,
+    "total": 35,
+    "fair": 1.5307713461980381,
+    "venue": null,
+    "chance": 0.6470588235294118,
+    "chance_base": 0.6470588235294118,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.4,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.539838169542452,
+  "legs": [
+   {
+    "event_id": 16363676,
+    "fixture": "Aston Villa v Everton",
+    "competition": "Premier League",
+    "kickoff": 1796242500,
+    "sport": "football",
+    "team": "Aston Villa",
+    "player": "Ross Barkley",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 10,
+    "total": 12,
+    "fair": 1.539838169542452,
+    "venue": null,
+    "chance": 0.6428571428571429,
+    "chance_base": 0.6428571428571429,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.2,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.4720604749583306,
+  "legs": [
+   {
+    "event_id": 16363680,
+    "fixture": "Chelsea v Crystal Palace",
+    "competition": "Premier League",
+    "kickoff": 1796239800,
+    "sport": "football",
+    "team": "Chelsea",
+    "player": "Mois\u00e9s Caicedo",
+    "stat": "Fouls",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 22,
+    "total": 25,
+    "fair": 1.4720604749583306,
+    "venue": null,
+    "chance": 0.7317073170731707,
+    "chance_base": 0.7317073170731707,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1363636363636365,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.5364005344765437,
+  "legs": [
+   {
+    "event_id": 16363691,
+    "fixture": "Newcastle United v Manchester United",
+    "competition": "Premier League",
+    "kickoff": 1796242500,
+    "sport": "football",
+    "team": "Manchester United",
+    "player": "Bryan Mbeumo",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 1.5,
+    "over": true,
+    "alt": true,
+    "threshold": 2.0,
+    "hits": 21,
+    "total": 29,
+    "fair": 1.5364005344765437,
+    "venue": null,
+    "chance": 0.6444444444444445,
+    "chance_base": 0.6444444444444445,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.380952380952381,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "american-football",
+  "snapshot_at": 1796083310,
+  "fair": 1.6012947940183435,
+  "legs": [
+   {
+    "event_id": 16184685,
+    "fixture": "Tampa Bay Buccaneers v Carolina Panthers",
+    "competition": "NFL",
+    "kickoff": 1796087700,
+    "sport": "american-football",
+    "team": "Carolina Panthers",
+    "player": "Bryce Young",
+    "stat": "Passing and rushing yards",
+    "period": "ALL",
+    "line": 199.5,
+    "over": true,
+    "alt": true,
+    "threshold": 200.0,
+    "hits": 15,
+    "total": 20,
+    "fair": 1.6012947940183435,
+    "venue": null,
+    "chance": 0.6388888888888888,
+    "chance_base": 0.6388888888888888,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.3333333333333333,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "american-football",
+  "snapshot_at": 1796083310,
+  "fair": 1.6012947940183435,
+  "legs": [
+   {
+    "event_id": 16184685,
+    "fixture": "Tampa Bay Buccaneers v Carolina Panthers",
+    "competition": "NFL",
+    "kickoff": 1796087700,
+    "sport": "american-football",
+    "team": "Carolina Panthers",
+    "player": "Tetairoa McMillan",
+    "stat": "Receiving yards",
+    "period": "ALL",
+    "line": 39.5,
+    "over": true,
+    "alt": true,
+    "threshold": 40.0,
+    "hits": 15,
+    "total": 20,
+    "fair": 1.6012947940183435,
+    "venue": null,
+    "chance": 0.6388888888888888,
+    "chance_base": 0.6388888888888888,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.3333333333333333,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.392474044006931,
+  "legs": [
+   {
+    "event_id": 17656437,
+    "fixture": "New England Revolution v Philadelphia Union",
+    "competition": "MLS, Playoffs",
+    "kickoff": 1796256000,
+    "sport": "football",
+    "team": "Philadelphia Union",
+    "player": null,
+    "stat": "Total shots",
+    "period": "ALL",
+    "line": 12.5,
+    "over": true,
+    "alt": false,
+    "threshold": null,
+    "hits": 11,
+    "total": 19,
+    "fair": 1.392474044006931,
+    "venue": "away",
+    "chance": 0.6775453051801158,
+    "chance_base": 0.6775453051801158,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.4772807256524016,
+    "elo": [
+     1583,
+     1515
+    ],
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.428372696687374,
+  "legs": [
+   {
+    "event_id": 17656437,
+    "fixture": "New England Revolution v Philadelphia Union",
+    "competition": "MLS, Playoffs",
+    "kickoff": 1796256000,
+    "sport": "football",
+    "team": "New England Revolution",
+    "player": "Carles Gil",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 29,
+    "total": 37,
+    "fair": 1.428372696687374,
+    "venue": null,
+    "chance": 0.6981132075471698,
+    "chance_base": 0.6981132075471698,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.2758620689655173,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.4334051705986577,
+  "legs": [
+   {
+    "event_id": 17656437,
+    "fixture": "New England Revolution v Philadelphia Union",
+    "competition": "MLS, Playoffs",
+    "kickoff": 1796256000,
+    "sport": "football",
+    "team": "Philadelphia Union",
+    "player": "Milan Iloski",
+    "stat": "Shots on target",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 26,
+    "total": 33,
+    "fair": 1.4334051705986577,
+    "venue": null,
+    "chance": 0.6938775510204082,
+    "chance_base": 0.6938775510204082,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.2692307692307694,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.3100729993488553,
+  "legs": [
+   {
+    "event_id": 17656437,
+    "fixture": "New England Revolution v Philadelphia Union",
+    "competition": "MLS, Playoffs",
+    "kickoff": 1796256000,
+    "sport": "football",
+    "team": "New England Revolution",
+    "player": "Carles Gil",
+    "stat": "Fouled",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1,
+    "hits": 35,
+    "total": 37,
+    "fair": 1.3100729993488553,
+    "venue": null,
+    "chance": 0.7633162430620501,
+    "chance_base": 0.8113207547169812,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.4666388339931424,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.3021733185073736,
+  "legs": [
+   {
+    "event_id": 16462558,
+    "fixture": "FC Barcelona v Atl\u00e9tico Madrid",
+    "competition": "LaLiga",
+    "kickoff": 1796243400,
+    "sport": "football",
+    "team": "FC Barcelona",
+    "player": "Dani Olmo",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1,
+    "hits": 19,
+    "total": 19,
+    "fair": 1.3021733185073736,
+    "venue": null,
+    "chance": 0.7679469282524217,
+    "chance_base": 0.7714285714285715,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.3514473386395736,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.43300457253578,
+  "legs": [
+   {
+    "event_id": 16462564,
+    "fixture": "Real Sociedad v Real Madrid",
+    "competition": "LaLiga",
+    "kickoff": 1796234400,
+    "sport": "football",
+    "team": "Real Madrid",
+    "player": "Federico Valverde",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 24,
+    "total": 30,
+    "fair": 1.43300457253578,
+    "venue": null,
+    "chance": 0.6956521739130435,
+    "chance_base": 0.6956521739130435,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.25,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.4595849487890737,
+  "legs": [
+   {
+    "event_id": 16462564,
+    "fixture": "Real Sociedad v Real Madrid",
+    "competition": "LaLiga",
+    "kickoff": 1796234400,
+    "sport": "football",
+    "team": "Real Madrid",
+    "player": "Vin\u00edcius J\u00fanior",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 1.5,
+    "over": true,
+    "alt": true,
+    "threshold": 2.0,
+    "hits": 22,
+    "total": 28,
+    "fair": 1.4595849487890737,
+    "venue": null,
+    "chance": 0.6818181818181818,
+    "chance_base": 0.6818181818181818,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.2727272727272727,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "football",
+  "snapshot_at": 1796083310,
+  "fair": 1.3001217357112944,
+  "legs": [
+   {
+    "event_id": 16462564,
+    "fixture": "Real Sociedad v Real Madrid",
+    "competition": "LaLiga",
+    "kickoff": 1796234400,
+    "sport": "football",
+    "team": "Real Madrid",
+    "player": "Kylian Mbapp\u00e9",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 2.5,
+    "over": true,
+    "alt": true,
+    "threshold": 3,
+    "hits": 26,
+    "total": 28,
+    "fair": 1.3001217357112944,
+    "venue": null,
+    "chance": 0.7691587430102472,
+    "chance_base": 0.7727272727272727,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.5065381523234564,
     "elo": null,
     "book_name": null,
     "book_price": null,

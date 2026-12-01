@@ -15753,15 +15753,15 @@
   "competition": "NFL",
   "sport": "american-football",
   "kickoff": 1796087700,
-  "selection": "Bryce Young 2+ passing touchdowns",
-  "chance": 0.496250070310918,
-  "fair": 2.015113064615719,
-  "team": "Carolina Panthers",
-  "player": "Bryce Young",
-  "stat": "Passing touchdowns",
+  "selection": "Tez Johnson 1+ receiving receptions",
+  "chance": 0.6686674648297445,
+  "fair": 1.4955116744832486,
+  "team": "Tampa Bay Buccaneers",
+  "player": "Tez Johnson",
+  "stat": "Receiving receptions",
   "period": "ALL",
-  "line": 1.5,
+  "line": 0.5,
   "over": true,
-  "written": 1796072666.015289
+  "written": 1796083247.819298
  }
 }
