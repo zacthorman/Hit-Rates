@@ -556628,11 +556628,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 3.0,
+    "result": "win",
+    "started": true,
+    "minutes": 89.0
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -556671,11 +556673,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 5.0,
+    "result": "win",
+    "started": true,
+    "minutes": 90.0
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -556714,11 +556718,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 1.0,
+    "result": "lose",
+    "started": true,
+    "minutes": 71.0
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Player line",
@@ -556757,11 +556763,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 3.0,
+    "result": "win",
+    "started": true,
+    "minutes": 89.0
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -556800,11 +556808,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 103.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -556843,11 +556851,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 97.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -556886,11 +556894,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 97.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Player line",
@@ -556929,11 +556937,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 8.0,
+    "result": "win",
+    "started": false,
+    "minutes": 21.3
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -556972,11 +556982,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 107.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -557015,11 +557025,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 124.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -557058,11 +557068,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 124.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Player line",
@@ -557102,10 +557112,10 @@
     "book_price": null,
     "book_used": null,
     "value": null,
-    "result": null
+    "result": "void"
    }
   ],
-  "result": null
+  "result": "void"
  },
  {
   "category": "Player line",
@@ -557144,11 +557154,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 6.0,
+    "result": "win",
+    "started": true,
+    "minutes": 29.0
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Player line",
@@ -557187,11 +557199,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 27.0,
+    "result": "win",
+    "started": true,
+    "minutes": 36.0
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -557722,11 +557736,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 103.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -557765,11 +557779,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 97.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -557808,11 +557822,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 97.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -557851,11 +557865,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 12.0,
+    "result": "win",
+    "started": true,
+    "minutes": 34.5
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -557894,11 +557910,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 19.0,
+    "result": "win",
+    "started": true,
+    "minutes": 31.0
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -557937,11 +557955,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 5.0,
+    "result": "win",
+    "started": true,
+    "minutes": 35.4
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Player line",
@@ -557980,11 +558000,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 4.0,
+    "result": "win",
+    "started": false,
+    "minutes": 32.5
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Player line",
@@ -558023,11 +558045,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 0.0,
+    "result": "lose",
+    "started": true,
+    "minutes": 36.4
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -558330,11 +558354,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 17.0,
+    "result": "win",
+    "started": true,
+    "minutes": 27.7
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -558373,11 +558399,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 10.0,
+    "result": "win",
+    "started": true,
+    "minutes": 34.7
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -558416,11 +558444,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 43.0,
+    "result": "win",
+    "started": true,
+    "minutes": 32.0
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Player line",
@@ -558459,11 +558489,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 31.0,
+    "result": "win",
+    "started": true,
+    "minutes": 34.7
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -558502,11 +558534,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 107.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -558545,11 +558577,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 124.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -558588,11 +558620,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 124.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -558631,11 +558663,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 119.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -558674,11 +558706,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 1.0,
+    "result": "lose",
+    "started": true,
+    "minutes": 34.0
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -558717,11 +558751,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 9.0,
+    "result": "win",
+    "started": true,
+    "minutes": 38.3
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -558846,11 +558882,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 3.0,
+    "result": "win",
+    "started": false,
+    "minutes": 24.4
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -558889,11 +558927,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 110.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -558932,11 +558970,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 110.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Player line",
@@ -558975,11 +559013,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 4.0,
+    "result": "win",
+    "started": true,
+    "minutes": 33.7
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Player line",
@@ -559018,11 +559058,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 26.0,
+    "result": "win",
+    "started": true,
+    "minutes": 34.4
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -559061,11 +559103,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 94.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -559104,11 +559146,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 104.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -559147,11 +559189,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 104.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Player line",
@@ -559190,11 +559232,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 5.0,
+    "result": "win",
+    "started": true,
+    "minutes": 32.6
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Pick: acca",
@@ -559364,11 +559408,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 2.0,
+    "result": "win",
+    "started": true,
+    "minutes": 31.0
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -559631,11 +559677,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 17.0,
+    "result": "win",
+    "started": true,
+    "minutes": 31.0
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -559674,11 +559722,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 13.0,
+    "result": "win",
+    "started": true,
+    "minutes": 38.3
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -559987,10 +560037,10 @@
     "book_price": null,
     "book_used": null,
     "value": null,
-    "result": null
+    "result": "void"
    }
   ],
-  "result": null
+  "result": "void"
  },
  {
   "category": "Player line",
@@ -561614,11 +561664,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 1.0,
+    "result": "lose",
+    "started": false,
+    "minutes": 17.4
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -562608,11 +562660,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 8.0,
+    "result": "win",
+    "started": false,
+    "minutes": 17.4
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -564923,11 +564977,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 100.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -565568,11 +565622,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 3.0,
+    "result": "lose",
+    "started": false,
+    "minutes": 19.0
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -566943,6 +566999,2344 @@
     "exchange_kind": null,
     "value_at_pick": null,
     "fair_record": 1.6178496100086548,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Pick: single",
+  "sport": "football",
+  "snapshot_at": 1796117976,
+  "fair": 2.0882704948534307,
+  "legs": [
+   {
+    "event_id": 16363689,
+    "fixture": "Manchester City v Leeds United",
+    "competition": "Premier League",
+    "kickoff": 1796239800,
+    "sport": "football",
+    "team": "Manchester City",
+    "player": null,
+    "stat": "Yellow cards",
+    "period": "ALL",
+    "line": 1.5,
+    "over": false,
+    "alt": false,
+    "threshold": null,
+    "hits": 12,
+    "total": 17,
+    "fair": 2.0882704948534307,
+    "venue": "home",
+    "chance": 0.4789,
+    "chance_base": 0.5058,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.776968471531506,
+    "elo": [
+     1980,
+     1855
+    ],
+    "book_name": "Paddy Power",
+    "book_price": 2.2,
+    "book_used": true,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Pick: acca",
+  "sport": "football",
+  "snapshot_at": 1796117976,
+  "fair": 11.132000000000001,
+  "legs": [
+   {
+    "event_id": 16462558,
+    "fixture": "FC Barcelona v Atl\u00e9tico Madrid",
+    "competition": "LaLiga",
+    "kickoff": 1796243400,
+    "sport": "football",
+    "team": "FC Barcelona",
+    "player": null,
+    "stat": "Corner kicks",
+    "period": "ALL",
+    "line": 5.5,
+    "over": false,
+    "alt": false,
+    "threshold": null,
+    "hits": 5,
+    "total": 18,
+    "fair": 2.038771230308601,
+    "venue": "home",
+    "chance": 0.4905,
+    "chance_base": 0.4921,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.8298548154846999,
+    "elo": [
+     2023,
+     1875
+    ],
+    "book_name": "Paddy Power",
+    "book_price": 2.2,
+    "book_used": true,
+    "value": null,
+    "result": null
+   },
+   {
+    "event_id": 16363689,
+    "fixture": "Manchester City v Leeds United",
+    "competition": "Premier League",
+    "kickoff": 1796239800,
+    "sport": "football",
+    "team": "Manchester City",
+    "player": null,
+    "stat": "Yellow cards",
+    "period": "ALL",
+    "line": 1.5,
+    "over": false,
+    "alt": false,
+    "threshold": null,
+    "hits": 12,
+    "total": 17,
+    "fair": 2.0882704948534307,
+    "venue": "home",
+    "chance": 0.4789,
+    "chance_base": 0.5058,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.776968471531506,
+    "elo": [
+     1980,
+     1855
+    ],
+    "book_name": "Paddy Power",
+    "book_price": 2.2,
+    "book_used": true,
+    "value": null,
+    "result": null
+   },
+   {
+    "event_id": 16363687,
+    "fixture": "Liverpool FC v Sunderland",
+    "competition": "Premier League",
+    "kickoff": 1796239800,
+    "sport": "football",
+    "team": "Sunderland",
+    "player": null,
+    "stat": "Shots on target",
+    "period": "ALL",
+    "line": 3.5,
+    "over": true,
+    "alt": false,
+    "threshold": null,
+    "hits": 8,
+    "total": 19,
+    "fair": 2.2128371338689696,
+    "venue": "away",
+    "chance": 0.4519,
+    "chance_base": 0.4422,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 2.053100872873743,
+    "elo": [
+     1706,
+     1947
+    ],
+    "book_name": "Paddy Power",
+    "book_price": 2.3,
+    "book_used": true,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null,
+  "priced": true,
+  "fair_ours": 9.421166945200516
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796117976,
+  "fair": 1.4116597914875733,
+  "legs": [
+   {
+    "event_id": 16363689,
+    "fixture": "Manchester City v Leeds United",
+    "competition": "Premier League",
+    "kickoff": 1796239800,
+    "sport": "football",
+    "team": "Leeds United",
+    "player": "Dominic Calvert-Lewin",
+    "stat": "Shots on target",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 28,
+    "total": 35,
+    "fair": 1.4116597914875733,
+    "venue": null,
+    "chance": 0.7058823529411765,
+    "chance_base": 0.7058823529411765,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.25,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796117976,
+  "fair": 1.540047964059123,
+  "legs": [
+   {
+    "event_id": 16363687,
+    "fixture": "Liverpool FC v Sunderland",
+    "competition": "Premier League",
+    "kickoff": 1796239800,
+    "sport": "football",
+    "team": "Liverpool FC",
+    "player": "Alexander Isak",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 1.5,
+    "over": true,
+    "alt": true,
+    "threshold": 2.0,
+    "hits": 10,
+    "total": 12,
+    "fair": 1.540047964059123,
+    "venue": null,
+    "chance": 0.6428571428571429,
+    "chance_base": 0.6428571428571429,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.2,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796117976,
+  "fair": 1.5508314457565844,
+  "legs": [
+   {
+    "event_id": 16824966,
+    "fixture": "Boston Celtics v Charlotte Hornets",
+    "competition": "NBA",
+    "kickoff": 1796257800,
+    "sport": "basketball",
+    "team": "Charlotte Hornets",
+    "player": "Ryan Kalkbrenner",
+    "stat": "Rebounds",
+    "period": "ALL",
+    "line": 2.5,
+    "over": true,
+    "alt": true,
+    "threshold": 3.0,
+    "hits": 9,
+    "total": 10,
+    "fair": 1.5508314457565844,
+    "venue": null,
+    "chance": 0.6538461538461539,
+    "chance_base": 0.6538461538461539,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1111111111111112,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796119375,
+  "fair": 1.550851497004916,
+  "legs": [
+   {
+    "event_id": 16824957,
+    "fixture": "Miami Heat v Atlanta Hawks",
+    "competition": "NBA",
+    "kickoff": 1796171400,
+    "sport": "basketball",
+    "team": "Atlanta Hawks",
+    "player": "Aaron Wiggins",
+    "stat": "Points",
+    "period": "ALL",
+    "line": 9.5,
+    "over": true,
+    "alt": true,
+    "threshold": 10.0,
+    "hits": 9,
+    "total": 10,
+    "fair": 1.550851497004916,
+    "venue": null,
+    "chance": 0.6538461538461539,
+    "chance_base": 0.6538461538461539,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1111111111111112,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": 11.0,
+    "result": "win",
+    "started": false,
+    "minutes": 21.1
+   }
+  ],
+  "result": "win"
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796119375,
+  "fair": 1.6071694050220067,
+  "legs": [
+   {
+    "event_id": 16824957,
+    "fixture": "Miami Heat v Atlanta Hawks",
+    "competition": "NBA",
+    "kickoff": 1796171400,
+    "sport": "basketball",
+    "team": "Atlanta Hawks",
+    "player": "Dyson Daniels",
+    "stat": "Rebounds",
+    "period": "ALL",
+    "line": 3.5,
+    "over": true,
+    "alt": true,
+    "threshold": 4.0,
+    "hits": 9,
+    "total": 11,
+    "fair": 1.6071694050220067,
+    "venue": null,
+    "chance": 0.6296296296296297,
+    "chance_base": 0.6296296296296297,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.222222222222222,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": 10.0,
+    "result": "win",
+    "started": true,
+    "minutes": 35.4
+   }
+  ],
+  "result": "win"
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796119375,
+  "fair": 1.7012580954214036,
+  "legs": [
+   {
+    "event_id": 16824957,
+    "fixture": "Miami Heat v Atlanta Hawks",
+    "competition": "NBA",
+    "kickoff": 1796171400,
+    "sport": "basketball",
+    "team": "Atlanta Hawks",
+    "player": "Nickeil Alexander-Walker",
+    "stat": "Assists",
+    "period": "ALL",
+    "line": 1.5,
+    "over": true,
+    "alt": true,
+    "threshold": 2.0,
+    "hits": 8,
+    "total": 11,
+    "fair": 1.7012580954214036,
+    "venue": null,
+    "chance": 0.5925925925925926,
+    "chance_base": 0.5925925925925926,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.375,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": 3.0,
+    "result": "win",
+    "started": true,
+    "minutes": 31.0
+   }
+  ],
+  "result": "win"
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796119375,
+  "fair": 1.6421480765471856,
+  "legs": [
+   {
+    "event_id": 16824958,
+    "fixture": "Chicago Bulls v New York Knicks",
+    "competition": "NBA",
+    "kickoff": 1796173200,
+    "sport": "basketball",
+    "team": "New York Knicks",
+    "player": "Jalen Brunson",
+    "stat": "Assists",
+    "period": "ALL",
+    "line": 3.5,
+    "over": true,
+    "alt": true,
+    "threshold": 4.0,
+    "hits": 8,
+    "total": 10,
+    "fair": 1.6421480765471856,
+    "venue": null,
+    "chance": 0.6153846153846154,
+    "chance_base": 0.6153846153846154,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.25,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": 6.0,
+    "result": "win",
+    "started": true,
+    "minutes": 34.7
+   }
+  ],
+  "result": "win"
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796119375,
+  "fair": 1.6421480765471856,
+  "legs": [
+   {
+    "event_id": 16824958,
+    "fixture": "Chicago Bulls v New York Knicks",
+    "competition": "NBA",
+    "kickoff": 1796173200,
+    "sport": "basketball",
+    "team": "New York Knicks",
+    "player": "Karl-Anthony Towns",
+    "stat": "Rebounds",
+    "period": "ALL",
+    "line": 11.5,
+    "over": true,
+    "alt": true,
+    "threshold": 12.0,
+    "hits": 8,
+    "total": 10,
+    "fair": 1.6421480765471856,
+    "venue": null,
+    "chance": 0.6153846153846154,
+    "chance_base": 0.6153846153846154,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.25,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": 13.0,
+    "result": "win",
+    "started": true,
+    "minutes": 32.0
+   }
+  ],
+  "result": "win"
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796121483,
+  "fair": 1.550851497004916,
+  "legs": [
+   {
+    "event_id": 16824957,
+    "fixture": "Miami Heat v Atlanta Hawks",
+    "competition": "NBA",
+    "kickoff": 1796171400,
+    "sport": "basketball",
+    "team": "Atlanta Hawks",
+    "player": "Aaron Wiggins",
+    "stat": "Three pointers made",
+    "period": "ALL",
+    "line": 1.5,
+    "over": true,
+    "alt": true,
+    "threshold": 2.0,
+    "hits": 9,
+    "total": 10,
+    "fair": 1.550851497004916,
+    "venue": null,
+    "chance": 0.6538461538461539,
+    "chance_base": 0.6538461538461539,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1111111111111112,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": 2.0,
+    "result": "win",
+    "started": false,
+    "minutes": 21.1
+   }
+  ],
+  "result": "win"
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796121483,
+  "fair": 1.4899760923847425,
+  "legs": [
+   {
+    "event_id": 17655717,
+    "fixture": "San Jose Earthquakes v Houston Dynamo",
+    "competition": "MLS, Playoffs",
+    "kickoff": 1796266800,
+    "sport": "football",
+    "team": "Houston Dynamo",
+    "player": "Mateusz Bogusz",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 1.5,
+    "over": true,
+    "alt": true,
+    "threshold": 2.0,
+    "hits": 24,
+    "total": 32,
+    "fair": 1.4899760923847425,
+    "venue": null,
+    "chance": 0.6666666666666666,
+    "chance_base": 0.6666666666666666,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.3333333333333333,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796124012,
+  "fair": 1.550871548983149,
+  "legs": [
+   {
+    "event_id": 16824966,
+    "fixture": "Boston Celtics v Charlotte Hornets",
+    "competition": "NBA",
+    "kickoff": 1796257800,
+    "sport": "basketball",
+    "team": "Charlotte Hornets",
+    "player": "Sion James",
+    "stat": "Points and assists",
+    "period": "ALL",
+    "line": 4.5,
+    "over": true,
+    "alt": true,
+    "threshold": 5.0,
+    "hits": 9,
+    "total": 10,
+    "fair": 1.550871548983149,
+    "venue": null,
+    "chance": 0.6538461538461539,
+    "chance_base": 0.6538461538461539,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1111111111111112,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796131427,
+  "fair": 1.5508916016913097,
+  "legs": [
+   {
+    "event_id": 16824974,
+    "fixture": "San Antonio Spurs v Toronto Raptors",
+    "competition": "NBA",
+    "kickoff": 1796259600,
+    "sport": "basketball",
+    "team": "Toronto Raptors",
+    "player": "Scottie Barnes",
+    "stat": "Assists",
+    "period": "ALL",
+    "line": 3.5,
+    "over": true,
+    "alt": true,
+    "threshold": 4.0,
+    "hits": 9,
+    "total": 10,
+    "fair": 1.5508916016913097,
+    "venue": null,
+    "chance": 0.6538461538461539,
+    "chance_base": 0.6538461538461539,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1111111111111112,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796131427,
+  "fair": 1.5508916016913097,
+  "legs": [
+   {
+    "event_id": 16824974,
+    "fixture": "San Antonio Spurs v Toronto Raptors",
+    "competition": "NBA",
+    "kickoff": 1796259600,
+    "sport": "basketball",
+    "team": "Toronto Raptors",
+    "player": "Jamal Shead",
+    "stat": "Assists",
+    "period": "ALL",
+    "line": 4.5,
+    "over": true,
+    "alt": true,
+    "threshold": 5.0,
+    "hits": 9,
+    "total": 10,
+    "fair": 1.5508916016913097,
+    "venue": null,
+    "chance": 0.6538461538461539,
+    "chance_base": 0.6538461538461539,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1111111111111112,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796156153,
+  "fair": 1.4302981570441282,
+  "legs": [
+   {
+    "event_id": 16363693,
+    "fixture": "Tottenham Hotspur v Fulham",
+    "competition": "Premier League",
+    "kickoff": 1796328000,
+    "sport": "football",
+    "team": "Fulham",
+    "player": "Calvin Bassey",
+    "stat": "Fouled",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 25,
+    "total": 28,
+    "fair": 1.4302981570441282,
+    "venue": null,
+    "chance": 0.75,
+    "chance_base": 0.75,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1199999999999999,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796156153,
+  "fair": 1.4863456112266318,
+  "legs": [
+   {
+    "event_id": 16363693,
+    "fixture": "Tottenham Hotspur v Fulham",
+    "competition": "Premier League",
+    "kickoff": 1796328000,
+    "sport": "football",
+    "team": "Fulham",
+    "player": null,
+    "stat": "Total shots",
+    "period": "ALL",
+    "line": 12.5,
+    "over": false,
+    "alt": false,
+    "threshold": null,
+    "hits": 11,
+    "total": 19,
+    "fair": 1.4863456112266318,
+    "venue": "away",
+    "chance": 0.6353079207420941,
+    "chance_base": 0.6353079207420941,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.5497283466014045,
+    "elo": [
+     1776,
+     1816
+    ],
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796156153,
+  "fair": 1.5061402620341602,
+  "legs": [
+   {
+    "event_id": 16363693,
+    "fixture": "Tottenham Hotspur v Fulham",
+    "competition": "Premier League",
+    "kickoff": 1796328000,
+    "sport": "football",
+    "team": "Fulham",
+    "player": null,
+    "stat": "Shots on target",
+    "period": "ALL",
+    "line": 3.5,
+    "over": false,
+    "alt": false,
+    "threshold": null,
+    "hits": 8,
+    "total": 19,
+    "fair": 1.5061402620341602,
+    "venue": "away",
+    "chance": 0.6318382338507023,
+    "chance_base": 0.6318382338507023,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.5726083317125545,
+    "elo": [
+     1776,
+     1816
+    ],
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "football",
+  "snapshot_at": 1796156153,
+  "fair": 1.4250231666774604,
+  "legs": [
+   {
+    "event_id": 16363693,
+    "fixture": "Tottenham Hotspur v Fulham",
+    "competition": "Premier League",
+    "kickoff": 1796328000,
+    "sport": "football",
+    "team": "Tottenham Hotspur",
+    "player": "Mohammed Kudus",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1,
+    "hits": 13,
+    "total": 14,
+    "fair": 1.4250231666774604,
+    "venue": null,
+    "chance": 0.7017429775065123,
+    "chance_base": 0.7,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.5303377472693214,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796158613,
+  "fair": 1.8072346845490543,
+  "legs": [
+   {
+    "event_id": 16824957,
+    "fixture": "Miami Heat v Atlanta Hawks",
+    "competition": "NBA",
+    "kickoff": 1796171400,
+    "sport": "basketball",
+    "team": "Atlanta Hawks",
+    "player": "Onyeka Okongwu",
+    "stat": "Three pointers made",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 7,
+    "total": 11,
+    "fair": 1.8072346845490543,
+    "venue": null,
+    "chance": 0.5555555555555556,
+    "chance_base": 0.5555555555555556,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.5714285714285714,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": 1.0,
+    "result": "win",
+    "started": true,
+    "minutes": 34.5
+   }
+  ],
+  "result": "win"
+ },
+ {
+  "category": "Fixture single",
+  "sport": "american-football",
+  "snapshot_at": 1796178905,
+  "fair": 1.4207385591704997,
+  "legs": [
+   {
+    "event_id": 16184674,
+    "fixture": "Los Angeles Rams v Kansas City Chiefs",
+    "competition": "NFL",
+    "kickoff": 1796346900,
+    "sport": "american-football",
+    "team": "Los Angeles Rams",
+    "player": "Kyren Williams",
+    "stat": "Rushing and receiving yards",
+    "period": "ALL",
+    "line": 59.5,
+    "over": true,
+    "alt": true,
+    "threshold": 60.0,
+    "hits": 18,
+    "total": 20,
+    "fair": 1.4207385591704997,
+    "venue": null,
+    "chance": 0.7222222222222222,
+    "chance_base": 0.7222222222222222,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1111111111111112,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "american-football",
+  "snapshot_at": 1796178905,
+  "fair": 1.5126477906149556,
+  "legs": [
+   {
+    "event_id": 16184674,
+    "fixture": "Los Angeles Rams v Kansas City Chiefs",
+    "competition": "NFL",
+    "kickoff": 1796346900,
+    "sport": "american-football",
+    "team": "Los Angeles Rams",
+    "player": "Blake Corum",
+    "stat": "Receiving receptions",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 13,
+    "total": 15,
+    "fair": 1.5126477906149556,
+    "venue": null,
+    "chance": 0.6774193548387096,
+    "chance_base": 0.6774193548387096,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1538461538461537,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "american-football",
+  "snapshot_at": 1796178905,
+  "fair": 1.5599012834911048,
+  "legs": [
+   {
+    "event_id": 16184674,
+    "fixture": "Los Angeles Rams v Kansas City Chiefs",
+    "competition": "NFL",
+    "kickoff": 1796346900,
+    "sport": "american-football",
+    "team": "Los Angeles Rams",
+    "player": "Puka Nacua",
+    "stat": "Receiving yards",
+    "period": "ALL",
+    "line": 69.5,
+    "over": true,
+    "alt": true,
+    "threshold": 70.0,
+    "hits": 13,
+    "total": 16,
+    "fair": 1.5599012834911048,
+    "venue": null,
+    "chance": 0.65625,
+    "chance_base": 0.65625,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.2307692307692308,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.6549683551642087,
+  "legs": [
+   {
+    "event_id": 16824971,
+    "fixture": "Philadelphia 76ers v Denver Nuggets",
+    "competition": "NBA",
+    "kickoff": 1796256000,
+    "sport": "basketball",
+    "team": "Philadelphia 76ers",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 111.5,
+    "over": true,
+    "alt": false,
+    "threshold": null,
+    "hits": 5,
+    "total": 11,
+    "fair": 1.6549683551642087,
+    "venue": "home",
+    "chance": null,
+    "chance_base": 0.5914258481807956,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.7306709182603786,
+  "legs": [
+   {
+    "event_id": 16824971,
+    "fixture": "Philadelphia 76ers v Denver Nuggets",
+    "competition": "NBA",
+    "kickoff": 1796256000,
+    "sport": "basketball",
+    "team": "Denver Nuggets",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 111.5,
+    "over": true,
+    "alt": false,
+    "threshold": null,
+    "hits": 6,
+    "total": 12,
+    "fair": 1.7306709182603786,
+    "venue": "away",
+    "chance": null,
+    "chance_base": 0.567802142360379,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.8983599649270118,
+  "legs": [
+   {
+    "event_id": 16824971,
+    "fixture": "Philadelphia 76ers v Denver Nuggets",
+    "competition": "NBA",
+    "kickoff": 1796256000,
+    "sport": "basketball",
+    "team": "Denver Nuggets",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 111.5,
+    "over": false,
+    "alt": false,
+    "threshold": null,
+    "hits": 6,
+    "total": 12,
+    "fair": 1.8983599649270118,
+    "venue": "away",
+    "chance": null,
+    "chance_base": 0.5224125882154897,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.6575181393525624,
+  "legs": [
+   {
+    "event_id": 16824973,
+    "fixture": "Miami Heat v Washington Wizards",
+    "competition": "NBA",
+    "kickoff": 1796344200,
+    "sport": "basketball",
+    "team": "Washington Wizards",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 110.5,
+    "over": true,
+    "alt": false,
+    "threshold": null,
+    "hits": 4,
+    "total": 11,
+    "fair": 1.6575181393525624,
+    "venue": "away",
+    "chance": null,
+    "chance_base": 0.5905931721052308,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.9983078202951527,
+  "legs": [
+   {
+    "event_id": 16824973,
+    "fixture": "Miami Heat v Washington Wizards",
+    "competition": "NBA",
+    "kickoff": 1796344200,
+    "sport": "basketball",
+    "team": "Washington Wizards",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 110.5,
+    "over": false,
+    "alt": false,
+    "threshold": null,
+    "hits": 7,
+    "total": 11,
+    "fair": 1.9983078202951527,
+    "venue": "away",
+    "chance": null,
+    "chance_base": 0.49904548680945215,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 3.689164039012478,
+  "legs": [
+   {
+    "event_id": 16824973,
+    "fixture": "Miami Heat v Washington Wizards",
+    "competition": "NBA",
+    "kickoff": 1796344200,
+    "sport": "basketball",
+    "team": "Miami Heat",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 110.5,
+    "over": false,
+    "alt": false,
+    "threshold": null,
+    "hits": 3,
+    "total": 10,
+    "fair": 3.689164039012478,
+    "venue": "home",
+    "chance": null,
+    "chance_base": 0.29268593277956617,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.4939952478447793,
+  "legs": [
+   {
+    "event_id": 16824973,
+    "fixture": "Miami Heat v Washington Wizards",
+    "competition": "NBA",
+    "kickoff": 1796344200,
+    "sport": "basketball",
+    "team": "Miami Heat",
+    "player": "Bam Adebayo",
+    "stat": "Steals",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1,
+    "hits": 9,
+    "total": 9,
+    "fair": 1.4939952478447793,
+    "venue": null,
+    "chance": 0.6693461719122525,
+    "chance_base": 0.68,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.0526315789473684,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.4939952478447793,
+  "legs": [
+   {
+    "event_id": 16824973,
+    "fixture": "Miami Heat v Washington Wizards",
+    "competition": "NBA",
+    "kickoff": 1796344200,
+    "sport": "basketball",
+    "team": "Miami Heat",
+    "player": "Davion Mitchell",
+    "stat": "Points and rebounds",
+    "period": "ALL",
+    "line": 9.5,
+    "over": true,
+    "alt": true,
+    "threshold": 10,
+    "hits": 9,
+    "total": 9,
+    "fair": 1.4939952478447793,
+    "venue": null,
+    "chance": 0.6693461719122525,
+    "chance_base": 0.68,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.0526315789473684,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.4772125193629007,
+  "legs": [
+   {
+    "event_id": 16824972,
+    "fixture": "Atlanta Hawks v Indiana Pacers",
+    "competition": "NBA",
+    "kickoff": 1796259600,
+    "sport": "basketball",
+    "team": "Indiana Pacers",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 113.5,
+    "over": false,
+    "alt": false,
+    "threshold": null,
+    "hits": 4,
+    "total": 10,
+    "fair": 1.4772125193629007,
+    "venue": "away",
+    "chance": null,
+    "chance_base": 0.6571419858430829,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.5511230557140596,
+  "legs": [
+   {
+    "event_id": 16824972,
+    "fixture": "Atlanta Hawks v Indiana Pacers",
+    "competition": "NBA",
+    "kickoff": 1796259600,
+    "sport": "basketball",
+    "team": "Atlanta Hawks",
+    "player": "Dyson Daniels",
+    "stat": "Rebounds and assists",
+    "period": "ALL",
+    "line": 6.5,
+    "over": true,
+    "alt": true,
+    "threshold": 7.0,
+    "hits": 9,
+    "total": 10,
+    "fair": 1.5511230557140596,
+    "venue": null,
+    "chance": 0.6538461538461539,
+    "chance_base": 0.6538461538461539,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1111111111111112,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.5511230557140596,
+  "legs": [
+   {
+    "event_id": 16824972,
+    "fixture": "Atlanta Hawks v Indiana Pacers",
+    "competition": "NBA",
+    "kickoff": 1796259600,
+    "sport": "basketball",
+    "team": "Atlanta Hawks",
+    "player": "Luguentz Dort",
+    "stat": "Rebounds and assists",
+    "period": "ALL",
+    "line": 2.5,
+    "over": true,
+    "alt": true,
+    "threshold": 3.0,
+    "hits": 9,
+    "total": 10,
+    "fair": 1.5511230557140596,
+    "venue": null,
+    "chance": 0.6538461538461539,
+    "chance_base": 0.6538461538461539,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1111111111111112,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.46844561659255,
+  "legs": [
+   {
+    "event_id": 16824972,
+    "fixture": "Atlanta Hawks v Indiana Pacers",
+    "competition": "NBA",
+    "kickoff": 1796259600,
+    "sport": "basketball",
+    "team": "Atlanta Hawks",
+    "player": "Luguentz Dort",
+    "stat": "Rebounds",
+    "period": "ALL",
+    "line": 1.5,
+    "over": true,
+    "alt": true,
+    "threshold": 2,
+    "hits": 10,
+    "total": 10,
+    "fair": 1.46844561659255,
+    "venue": null,
+    "chance": 0.6809921924929347,
+    "chance_base": 0.6923076923076923,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.0476190476190477,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.4939952478447793,
+  "legs": [
+   {
+    "event_id": 16824972,
+    "fixture": "Atlanta Hawks v Indiana Pacers",
+    "competition": "NBA",
+    "kickoff": 1796259600,
+    "sport": "basketball",
+    "team": "Indiana Pacers",
+    "player": "Quenton Jackson",
+    "stat": "Rebounds",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1,
+    "hits": 9,
+    "total": 9,
+    "fair": 1.4939952478447793,
+    "venue": null,
+    "chance": 0.6693461719122525,
+    "chance_base": 0.68,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.0526315789473684,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 2.261190656063709,
+  "legs": [
+   {
+    "event_id": 16824962,
+    "fixture": "Milwaukee Bucks v New York Knicks",
+    "competition": "NBA",
+    "kickoff": 1796259600,
+    "sport": "basketball",
+    "team": "Milwaukee Bucks",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 107.5,
+    "over": true,
+    "alt": false,
+    "threshold": null,
+    "hits": 6,
+    "total": 11,
+    "fair": 2.261190656063709,
+    "venue": "home",
+    "chance": null,
+    "chance_base": 0.44742964010116004,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.5069876743917592,
+  "legs": [
+   {
+    "event_id": 16824977,
+    "fixture": "Chicago Bulls v Cleveland Cavaliers",
+    "competition": "NBA",
+    "kickoff": 1796346000,
+    "sport": "basketball",
+    "team": "Chicago Bulls",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 118.5,
+    "over": true,
+    "alt": false,
+    "threshold": null,
+    "hits": 8,
+    "total": 10,
+    "fair": 1.5069876743917592,
+    "venue": "home",
+    "chance": null,
+    "chance_base": 0.6449518463797203,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 2.294716881015067,
+  "legs": [
+   {
+    "event_id": 16824977,
+    "fixture": "Chicago Bulls v Cleveland Cavaliers",
+    "competition": "NBA",
+    "kickoff": 1796346000,
+    "sport": "basketball",
+    "team": "Chicago Bulls",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 118.5,
+    "over": false,
+    "alt": false,
+    "threshold": null,
+    "hits": 2,
+    "total": 10,
+    "fair": 2.294716881015067,
+    "venue": "home",
+    "chance": null,
+    "chance_base": 0.4416860179502171,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.7918718678432053,
+  "legs": [
+   {
+    "event_id": 16824974,
+    "fixture": "San Antonio Spurs v Toronto Raptors",
+    "competition": "NBA",
+    "kickoff": 1796259600,
+    "sport": "basketball",
+    "team": "San Antonio Spurs",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 117.5,
+    "over": false,
+    "alt": false,
+    "threshold": null,
+    "hits": 4,
+    "total": 10,
+    "fair": 1.7918718678432053,
+    "venue": "home",
+    "chance": null,
+    "chance_base": 0.5502236386551036,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.8289289304965595,
+  "legs": [
+   {
+    "event_id": 16824974,
+    "fixture": "San Antonio Spurs v Toronto Raptors",
+    "competition": "NBA",
+    "kickoff": 1796259600,
+    "sport": "basketball",
+    "team": "San Antonio Spurs",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 117.5,
+    "over": true,
+    "alt": false,
+    "threshold": null,
+    "hits": 6,
+    "total": 10,
+    "fair": 1.8289289304965595,
+    "venue": "home",
+    "chance": null,
+    "chance_base": 0.5401696582837721,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.5830567086036709,
+  "legs": [
+   {
+    "event_id": 16824974,
+    "fixture": "San Antonio Spurs v Toronto Raptors",
+    "competition": "NBA",
+    "kickoff": 1796259600,
+    "sport": "basketball",
+    "team": "Toronto Raptors",
+    "player": "Ja'Kobe Walter",
+    "stat": "Rebounds",
+    "period": "ALL",
+    "line": 2.5,
+    "over": true,
+    "alt": true,
+    "threshold": 3,
+    "hits": 8,
+    "total": 9,
+    "fair": 1.5830567086036709,
+    "venue": null,
+    "chance": 0.6316893100323906,
+    "chance_base": 0.64,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1764705882352942,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.5226187514529779,
+  "legs": [
+   {
+    "event_id": 16824967,
+    "fixture": "Los Angeles Clippers v Minnesota Timberwolves",
+    "competition": "NBA",
+    "kickoff": 1796268600,
+    "sport": "basketball",
+    "team": "Los Angeles Clippers",
+    "player": "Keaton Wagler",
+    "stat": "Points and rebounds",
+    "period": "ALL",
+    "line": 9.5,
+    "over": true,
+    "alt": true,
+    "threshold": 10,
+    "hits": 8,
+    "total": 8,
+    "fair": 1.5226187514529779,
+    "venue": null,
+    "chance": 0.6567632239165172,
+    "chance_base": 0.6666666666666666,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.0588235294117647,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.5226187514529779,
+  "legs": [
+   {
+    "event_id": 16824967,
+    "fixture": "Los Angeles Clippers v Minnesota Timberwolves",
+    "competition": "NBA",
+    "kickoff": 1796268600,
+    "sport": "basketball",
+    "team": "Los Angeles Clippers",
+    "player": "Darius Garland",
+    "stat": "Three pointers made",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1,
+    "hits": 8,
+    "total": 8,
+    "fair": 1.5226187514529779,
+    "venue": null,
+    "chance": 0.6567632239165172,
+    "chance_base": 0.6666666666666666,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.0588235294117647,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.5226187514529779,
+  "legs": [
+   {
+    "event_id": 16824976,
+    "fixture": "Portland Trail Blazers v Utah Jazz",
+    "competition": "NBA",
+    "kickoff": 1796353200,
+    "sport": "basketball",
+    "team": "Portland Trail Blazers",
+    "player": "Jrue Holiday",
+    "stat": "Steals",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1,
+    "hits": 8,
+    "total": 8,
+    "fair": 1.5226187514529779,
+    "venue": null,
+    "chance": 0.6567632239165172,
+    "chance_base": 0.6666666666666666,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.0588235294117647,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.5226187514529779,
+  "legs": [
+   {
+    "event_id": 16824976,
+    "fixture": "Portland Trail Blazers v Utah Jazz",
+    "competition": "NBA",
+    "kickoff": 1796353200,
+    "sport": "basketball",
+    "team": "Portland Trail Blazers",
+    "player": "Donovan Clingan",
+    "stat": "Blocks",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1,
+    "hits": 8,
+    "total": 8,
+    "fair": 1.5226187514529779,
+    "venue": null,
+    "chance": 0.6567632239165172,
+    "chance_base": 0.6666666666666666,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.0588235294117647,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.6190878542537677,
+  "legs": [
+   {
+    "event_id": 16824976,
+    "fixture": "Portland Trail Blazers v Utah Jazz",
+    "competition": "NBA",
+    "kickoff": 1796353200,
+    "sport": "basketball",
+    "team": "Portland Trail Blazers",
+    "player": "Sidy Cissoko",
+    "stat": "Rebounds",
+    "period": "ALL",
+    "line": 2.5,
+    "over": true,
+    "alt": true,
+    "threshold": 3,
+    "hits": 7,
+    "total": 8,
+    "fair": 1.6190878542537677,
+    "venue": null,
+    "chance": 0.6176317099610983,
+    "chance_base": 0.625,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.2,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.3478355365948844,
+  "legs": [
+   {
+    "event_id": 16824968,
+    "fixture": "Phoenix Suns v Sacramento Kings",
+    "competition": "NBA",
+    "kickoff": 1796263200,
+    "sport": "basketball",
+    "team": "Phoenix Suns",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 107.5,
+    "over": true,
+    "alt": false,
+    "threshold": null,
+    "hits": 7,
+    "total": 11,
+    "fair": 1.3478355365948844,
+    "venue": "home",
+    "chance": null,
+    "chance_base": 0.7172692390753288,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "basketball",
+  "snapshot_at": 1796205719,
+  "fair": 1.6190878542537677,
+  "legs": [
+   {
+    "event_id": 16824968,
+    "fixture": "Phoenix Suns v Sacramento Kings",
+    "competition": "NBA",
+    "kickoff": 1796263200,
+    "sport": "basketball",
+    "team": "Sacramento Kings",
+    "player": "Precious Achiuwa",
+    "stat": "Points",
+    "period": "ALL",
+    "line": 5.5,
+    "over": true,
+    "alt": true,
+    "threshold": 6,
+    "hits": 7,
+    "total": 8,
+    "fair": 1.6190878542537677,
+    "venue": null,
+    "chance": 0.6176317099610983,
+    "chance_base": 0.625,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.2,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796205719,
+  "fair": 1.508157885802629,
+  "legs": [
+   {
+    "event_id": 16363693,
+    "fixture": "Tottenham Hotspur v Fulham",
+    "competition": "Premier League",
+    "kickoff": 1796328000,
+    "sport": "football",
+    "team": "Fulham",
+    "player": "Emile Smith Rowe",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 17,
+    "total": 22,
+    "fair": 1.508157885802629,
+    "venue": null,
+    "chance": 0.6578947368421053,
+    "chance_base": 0.6578947368421053,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.2941176470588236,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796206997,
+  "fair": 1.5511230557140596,
+  "legs": [
+   {
+    "event_id": 16824972,
+    "fixture": "Atlanta Hawks v Indiana Pacers",
+    "competition": "NBA",
+    "kickoff": 1796259600,
+    "sport": "basketball",
+    "team": "Atlanta Hawks",
+    "player": "Dyson Daniels",
+    "stat": "Points rebounds and assists",
+    "period": "ALL",
+    "line": 14.5,
+    "over": true,
+    "alt": true,
+    "threshold": 15.0,
+    "hits": 9,
+    "total": 10,
+    "fair": 1.5511230557140596,
+    "venue": null,
+    "chance": 0.6538461538461539,
+    "chance_base": 0.6538461538461539,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1111111111111112,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796206997,
+  "fair": 1.5511230557140596,
+  "legs": [
+   {
+    "event_id": 16824972,
+    "fixture": "Atlanta Hawks v Indiana Pacers",
+    "competition": "NBA",
+    "kickoff": 1796259600,
+    "sport": "basketball",
+    "team": "Atlanta Hawks",
+    "player": "Luguentz Dort",
+    "stat": "Points rebounds and assists",
+    "period": "ALL",
+    "line": 11.5,
+    "over": true,
+    "alt": true,
+    "threshold": 12.0,
+    "hits": 9,
+    "total": 10,
+    "fair": 1.5511230557140596,
+    "venue": null,
+    "chance": 0.6538461538461539,
+    "chance_base": 0.6538461538461539,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.1111111111111112,
     "elo": null,
     "book_name": null,
     "book_price": null,
