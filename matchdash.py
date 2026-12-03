@@ -84,7 +84,7 @@ body.hr-dash.hr-on-stats .panel { display: none !important; }
 #hrdash .d-fig { position:relative; height:340px; touch-action:pan-y; }
 #hrdash .d-fig svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
 #hrdash .d-fig svg text { font-size:12px; fill:var(--d-fa); }
-#hrdash .d-tip { position:absolute; pointer-events:none; background:var(--d-bg); border:1px solid var(--d-line); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.12); padding:10px 12px; font-size:13px; min-width:190px; z-index:2; opacity:0; transition:opacity .1s; }
+#hrdash .d-tip { position:absolute; pointer-events:none; background:var(--d-bg); border:1px solid var(--d-line); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.12); padding:10px 12px; font-size:13px; min-width:190px; max-width:320px; z-index:2; opacity:0; transition:opacity .1s; }
 #hrdash .d-tip.on { opacity:1; }
 #hrdash .d-tip .tr { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 8px; align-items:center; padding:3px 0; }
 #hrdash .d-tip .tr + .tr { border-top:1px solid var(--d-line); margin-top:4px; padding-top:7px; }
@@ -156,7 +156,7 @@ DASH_JS = r"""
   const S = { view: "stats", mode: "team", who: "both", last: saved.last || 10, venue: saved.venue || "a",
               period: saved.period || "ALL", stat: BET[1] || BET[0], line: null, player: null, pstat: null, more: false };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ last: S.last, venue: S.venue, period: S.period })); } catch (e) {} };
-  let NOTES = null, TRAILS = null, WEATHER = null, LAST = null, PCACHE = new Map();
+  let NOTES = null, TRAILS = null, WEATHER = null, DRIVERS = null, LAST = null, PCACHE = new Map();
 
   const dark = () => { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
   /* Green means "cleared the line" on this page, so a green kit is drawn in slate. */
@@ -179,7 +179,7 @@ DASH_JS = r"""
   function teamVals(i, stat) {
     let r = recs(i);
     if (S.venue !== "a") r = r.filter(x => (x.venue === "home") === (S.venue === "h"));
-    return r.slice(-S.last).map(x => ({ d: x.date, o: x.opponent, v: x.venue, gf: x.goals_for, ga: x.goals_against,
+    return r.slice(-S.last).map(x => ({ d: x.date, o: x.opponent, v: x.venue, gf: x.goals_for, ga: x.goals_against, rec: x,
       y: ((x.stats || {})[S.period] || {})[stat || S.stat] })).filter(x => x.y != null);
   }
   function players(i) {
@@ -302,7 +302,8 @@ DASH_JS = r"""
      number or one of them sits in the league's top or bottom 10%. */
   function trailCards() {
     const ev = TRAILS && TRAILS.events ? TRAILS.events[String(DATA.fixture.id)] : null;
-    if (!ev || SPORT !== "football") return "";
+    const test = TRAILS && TRAILS.test;
+    if (!ev || SPORT !== "football" || !test || !(test.lo > 0)) return "";
     const nm = i => esc(short(name(i)));
     const say = (d, me) => {
       const v = d.value.toFixed(1), T = nm(d.team);
@@ -321,7 +322,7 @@ DASH_JS = r"""
         <h3>${nm(i)} corners: ${s.mu_trail.toFixed(1)} expected</h3>
         <div class="d-big"><b>${s.mu_trail.toFixed(1)}</b><span>expected with the paper trail<br>averages alone say ${s.mu_avg.toFixed(1)}</span></div>
         <p>${top.map(d => say(d, i)).join(" ")}</p>
-        <small>Tested: adding these beat corner averages on 1,400 unseen games. A live trial runs in CORNER_TRAIL.md.</small></button>`;
+        <small>Re-tested on every update: beat corner averages on ${test.n.toLocaleString("en-GB")} unseen games. Live trial in CORNER_TRAIL.md.</small></button>`;
     }).join("");
   }
 
@@ -416,16 +417,35 @@ DASH_JS = r"""
     const px = G.X(j), xh = $("d-xh");
     xh.setAttribute("x1", px); xh.setAttribute("x2", px); xh.setAttribute("opacity", ".25");
     let hl = "", rows = "";
+    const spec = S.mode === "team" && S.period === "ALL" && DRIVERS && DRIVERS.sports && (DRIVERS.sports[SPORT] || {})[S.stat];
     G.series.forEach(sr => { const p = sr.v[j - (G.n - sr.v.length)]; if (!p) return;
       hl += `<circle cx="${px}" cy="${G.Y(p.y)}" r="7" fill="${p.y > G.L ? "var(--d-up)" : "var(--d-fa)"}" stroke="${sr.c}" stroke-width="2.5"/>`;
       const dd = new Date(p.d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
       const res = S.mode === "team" ? `${p.v === "home" ? "Home" : "Away"} v ${esc(short(p.o))} · ${p.gf}–${p.ga}` : `v ${esc(short(p.o))}${SPORT === "american-football" ? "" : ` · ${Math.round(p.min)} min${p.s ? "" : ", sub"}`}`;
-      rows += `<div class="tr"><i class="d-sw" style="background:${sr.c}"></i><span><b>${esc(short(sr.name))}</b><br><span class="o">${dd} · ${res}</span></span><span class="val ${p.y > G.L ? "d-up" : "d-dn"}">${p.y}</span></div>`; });
+      rows += `<div class="tr"><i class="d-sw" style="background:${sr.c}"></i><span><b>${esc(short(sr.name))}</b><br><span class="o">${dd} · ${res}</span></span><span class="val ${p.y > G.L ? "d-up" : "d-dn"}">${p.y}</span></div>`;
+      if (spec && p.rec) rows += whyLine(spec, p, sr.v); });
+    if (spec) rows += `<div class="o" style="margin-top:6px;max-width:260px">Drivers like these explain ${Math.round(spec.r2 * 100)}% of the swing in ${esc(S.stat.toLowerCase())} on ${spec.n.toLocaleString("en-GB")} unseen games.</div>`;
     $("d-hl").innerHTML = hl;
     const tip = $("d-tip"); tip.innerHTML = rows; tip.classList.add("on");
     const tw = tip.offsetWidth, left = G.W < 520 ? (px > G.W / 2 ? 0 : G.W - tw) : (px + 16 + tw > G.W ? px - 16 - tw : px + 16);
     tip.style.left = Math.max(0, left) + "px"; tip.style.top = G.m.t + "px";
   }
+  /* Why this game's number was different (game_drivers.py): the drivers whose swing
+     from the team's usual, times their tested effect, moved the number most. */
+  function whyLine(spec, p, series) {
+    const val = (rec, d) => { const src = d.side === "a" ? rec.against : rec.stats; const v = ((src || {}).ALL || {})[d.stat];
+      const n = typeof v === "number" ? v : parseFloat(String(v == null ? "" : v)); return isNaN(n) ? null : n; };
+    const parts = spec.drivers.map(d => {
+      const vals = series.map(x => x.rec ? val(x.rec, d) : null).filter(v => v != null);
+      const v = val(p.rec, d); if (v == null || vals.length < 3) return null;
+      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+      return { d, v, avg, push: d.coef * (v - avg) };
+    }).filter(Boolean).filter(x => Math.abs(x.push) >= 0.15).sort((a, b) => Math.abs(b.push) - Math.abs(a.push)).slice(0, 2);
+    if (!parts.length) return "";
+    const f = v => Math.abs(v) >= 100 ? Math.round(v) : (Math.round(v * 10) / 10);
+    return `<div class="o" style="padding-left:18px;margin-top:2px">${parts.map(x => `${esc(x.d.label)} ${f(x.v)} <span style="color:${x.push > 0 ? "var(--d-up)" : "var(--d-dn)"}">${x.v > x.avg ? "▲" : "▼"}</span> usual ${f(x.avg)}`).join(" · ")}</div>`;
+  }
+
   function unhover() { $("d-tip").classList.remove("on"); const xh = $("d-xh"); if (xh) xh.setAttribute("opacity", "0"); const h = $("d-hl"); if (h) h.innerHTML = ""; }
   $("d-fig").addEventListener("pointermove", hover);
   $("d-fig").addEventListener("pointerdown", hover);
@@ -516,6 +536,7 @@ DASH_JS = r"""
   if (typeof fetch === "function" && location.protocol !== "file:") {
     fetch("matchup_notes.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : null))
       .then(j => { NOTES = j && j.events ? j : { events: {} }; notes(); }).catch(() => { NOTES = { events: {} }; notes(); });
+    fetch("drivers.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : null)).then(j => { DRIVERS = j; }).catch(() => {});
     if (SPORT === "american-football") fetch("nfl_weather.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : null))
       .then(j => { WEATHER = j; if (NOTES) notes(); }).catch(() => {});
     if (SPORT === "football") fetch("corner_trail.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : null))

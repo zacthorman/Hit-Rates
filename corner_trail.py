@@ -123,6 +123,29 @@ def _fit(df: pd.DataFrame, cols: list[str], comps: list[str]):
     return b, alpha
 
 
+def _live_test(df: pd.DataFrame, comps: list[str]) -> dict:
+    """Re-run the test on every publish: fit both models on the earlier 60% of dates,
+    score the later 40%. The page shows the result and hides the card if the trail
+    stops beating the averages (lower end of the 90% range at or below zero)."""
+    d = df.dropna(subset=["f_Corner kicks"] + BASE + TRAIL)
+    cut = d["date"].quantile(0.6)
+    tr, te = d[d["date"] < cut], d[d["date"] >= cut]
+    if len(tr) < 300 or len(te) < 200:
+        return {}
+    ll = {}
+    for name, cols in (("avg", BASE), ("trail", BASE + TRAIL)):
+        b = _poisson(_design(tr, cols, comps), tr["f_Corner kicks"].to_numpy(float))
+        mu = np.exp(_design(te, cols, comps) @ b)
+        y = te["f_Corner kicks"].to_numpy(float)
+        ll[name] = y * np.log(mu) - mu
+    gain = ll["trail"] - ll["avg"]
+    g = pd.Series(gain, index=te["mid"].to_numpy()).groupby(level=0).sum().to_numpy()
+    idx = np.random.default_rng(0).integers(0, len(g), (2000, len(g)))
+    bs = g[idx].sum(1) / len(te) * 1000
+    return {"n": int(len(te)), "gain": round(float(gain.mean() * 1000), 1),
+            "lo": round(float(np.percentile(bs, 5)), 1), "hi": round(float(np.percentile(bs, 95)), 1)}
+
+
 def _p_over(mu: float, line: float, alpha: float) -> float:
     """Chance of more than `line` corners: negative binomial with mean mu and dispersion alpha."""
     n = 1 / alpha
@@ -225,7 +248,8 @@ def main() -> int:
             sides.append({"team": teams[i].get("name"), "mu_trail": round(mu1, 2), "mu_avg": round(mu0, 2),
                           "drivers": drivers})
         events[str(m["id"])] = sides
-    OUT.write_text(json.dumps({"generated": now, "alpha": round(a1, 4), "events": events}, ensure_ascii=False),
+    test = _live_test(df, comps)
+    OUT.write_text(json.dumps({"generated": now, "alpha": round(a1, 4), "test": test, "events": events}, ensure_ascii=False),
                    encoding="utf-8")
 
     # ---------------------------------------------------------------- live trial

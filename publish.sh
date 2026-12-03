@@ -171,6 +171,8 @@ fi
 "$PY" matchup_notes.py || echo "  reports/matchup_notes.json not written (continuing)"
 # Corners from where play goes, and its frozen live trial (corner_trail.py, 3 Dec 2026).
 "$PY" corner_trail.py || echo "  reports/corner_trail.json not written (continuing)"
+# Why each past number was different, for the chart's hover (game_drivers.py, 3 Dec 2026).
+"$PY" game_drivers.py || echo "  reports/drivers.json not written (continuing)"
 # NFL wind against Pinnacle's total, a frozen live trial (nfl_wind.py, 3 Dec 2026).
 "$PY" nfl_wind.py || echo "  NFL wind trial not updated (continuing)"
 # The Paddy Power record (pplog.py): settle what finished, log every line on
