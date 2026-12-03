@@ -288,13 +288,12 @@ DASH_JS = r"""
   function weatherCard() {
     if (SPORT !== "american-football" || !WEATHER || !WEATHER.events) return "";
     const w = WEATHER.events[String(DATA.fixture.id)];
-    if (!w || !w.open || w.wind == null || w.wind < 10) return "";
-    const big = w.wind >= 15, qb = big ? 10 : 5, wr = big ? 11 : 5;
+    if (!w || !w.open || w.wind == null || w.wind < 15) return "";
     return `<div class="d-note" style="cursor:default"><span class="mk"><i class="d-sw" style="background:var(--d-ink)"></i>Weather · forecast for kick-off</span>
       <h3>Wind ${Math.round(w.wind)} mph${w.gust ? `, gusts ${Math.round(w.gust)}` : ""}</h3>
-      <div class="d-big"><b>−${qb}%</b><span>quarterback passing yards<br>v calm games, receivers −${wr}%</span></div>
-      <p>In open-air games this windy, passing fell against each player's own average${big ? " and rushing held up" : ""}, and totals went under <b class="d-num">59%</b> of the time at 10 mph or more. ${w.temp != null ? `Forecast ${Math.round(w.temp)}°F.` : ""}</p>
-      <small>Tested on nflverse games 2000 to 2016 and again on 2017 to 2024. Forecasts change; this updates every publish.</small></div>`;
+      <div class="d-big"><b>−10%</b><span>quarterback passing yards<br>v calm games, receivers −8 to −11%</span></div>
+      <p>In open-air games with 15 mph or more, passing fell against each player's own average in both 2000 to 2016 and 2017 to 2024, rushing held up, and totals went under about 56% of the time in both periods. ${w.temp != null ? `Forecast ${Math.round(w.temp)}°F.` : ""}</p>
+      <small>Measured with the actual wind at kick-off, not forecasts${w.hours ? `; this forecast is ${w.hours} hours out` : ""}. Updated every publish.</small></div>`;
   }
 
   /* The corner paper trail (corner_trail.py): where each side's play goes, and
@@ -308,7 +307,7 @@ DASH_JS = r"""
     const say = (d, me) => {
       const v = d.value.toFixed(1), T = nm(d.team);
       const base = { own_box: `${T} average <b class="d-num">${v}</b> touches in the opposition box`,
-                     own_dribbles: `${T} average <b class="d-num">${v}</b> dribbles`,
+                     own_dribbles: `${T} average <b class="d-num">${v}</b> successful dribbles`,
                      opp_box_allowed: `${T} allow <b class="d-num">${v}</b> touches in their box`,
                      opp_clearances: `${T} make <b class="d-num">${v}</b> clearances` }[d.key];
       const p = Math.round(d.pct * 100), e = Math.round((d.effect || 0) * 100);
@@ -322,7 +321,7 @@ DASH_JS = r"""
         <h3>${nm(i)} corners: ${s.mu_trail.toFixed(1)} expected</h3>
         <div class="d-big"><b>${s.mu_trail.toFixed(1)}</b><span>expected with the paper trail<br>averages alone say ${s.mu_avg.toFixed(1)}</span></div>
         <p>${top.map(d => say(d, i)).join(" ")}</p>
-        <small>Re-tested on every update: beat corner averages on ${test.n.toLocaleString("en-GB")} unseen games. Live trial in CORNER_TRAIL.md.</small></button>`;
+        <small>Re-tested on every update: beat corner averages on ${(test.matches || Math.round(test.n / 2)).toLocaleString("en-GB")} unseen matches. Live trial in CORNER_TRAIL.md.</small></button>`;
     }).join("");
   }
 
@@ -423,8 +422,8 @@ DASH_JS = r"""
       const dd = new Date(p.d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
       const res = S.mode === "team" ? `${p.v === "home" ? "Home" : "Away"} v ${esc(short(p.o))} · ${p.gf}–${p.ga}` : `v ${esc(short(p.o))}${SPORT === "american-football" ? "" : ` · ${Math.round(p.min)} min${p.s ? "" : ", sub"}`}`;
       rows += `<div class="tr"><i class="d-sw" style="background:${sr.c}"></i><span><b>${esc(short(sr.name))}</b><br><span class="o">${dd} · ${res}</span></span><span class="val ${p.y > G.L ? "d-up" : "d-dn"}">${p.y}</span></div>`;
-      if (spec && p.rec) rows += whyLine(spec, p, sr.v); });
-    if (spec) rows += `<div class="o" style="margin-top:6px;max-width:260px">Drivers like these explain ${Math.round(spec.r2 * 100)}% of the swing in ${esc(S.stat.toLowerCase())} on ${spec.n.toLocaleString("en-GB")} unseen games.</div>`;
+      if (spec && p.rec) rows += whyLine(spec, p, sr.i); });
+    if (spec) rows += `<div class="o" style="margin-top:6px;max-width:300px">Usual = the 10 games before. These moved with the swing and account for ${Math.round(spec.r2 * 100)}% of it across ${spec.n.toLocaleString("en-GB")} unseen team-games. Arrow: the driver against its usual; green pushed the number up, red down.</div>`;
     $("d-hl").innerHTML = hl;
     const tip = $("d-tip"); tip.innerHTML = rows; tip.classList.add("on");
     const tw = tip.offsetWidth, left = G.W < 520 ? (px > G.W / 2 ? 0 : G.W - tw) : (px + 16 + tw > G.W ? px - 16 - tw : px + 16);
@@ -432,18 +431,26 @@ DASH_JS = r"""
   }
   /* Why this game's number was different (game_drivers.py): the drivers whose swing
      from the team's usual, times their tested effect, moved the number most. */
-  function whyLine(spec, p, series) {
-    const val = (rec, d) => { const src = d.side === "a" ? rec.against : rec.stats; const v = ((src || {}).ALL || {})[d.stat];
-      const n = typeof v === "number" ? v : parseFloat(String(v == null ? "" : v)); return isNaN(n) ? null : n; };
+  function whyLine(spec, p, side) {
+    const all = recs(side), at = all.indexOf(p.rec);
+    const prior = at > 0 ? all.slice(Math.max(0, at - 10), at) : [];
+    if (prior.length < 4) return "";
+    const num = v => { const n = typeof v === "number" ? v : parseFloat(String(v == null ? "" : v)); return isNaN(n) ? null : n; };
+    const val = (rec, d) => num(((d.side === "a" ? rec.against : rec.stats) || {}).ALL ? ((d.side === "a" ? rec.against : rec.stats).ALL || {})[d.stat] : null);
+    const mean = xs => xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+    const usualY = mean(prior.map(r => num(((r.stats || {}).ALL || {})[S.stat])).filter(v => v != null));
+    if (usualY == null) return "";
+    const swing = p.y - usualY;
     const parts = spec.drivers.map(d => {
-      const vals = series.map(x => x.rec ? val(x.rec, d) : null).filter(v => v != null);
-      const v = val(p.rec, d); if (v == null || vals.length < 3) return null;
-      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-      return { d, v, avg, push: d.coef * (v - avg) };
-    }).filter(Boolean).filter(x => Math.abs(x.push) >= 0.15).sort((a, b) => Math.abs(b.push) - Math.abs(a.push)).slice(0, 2);
-    if (!parts.length) return "";
+      const v = val(p.rec, d), avg = mean(prior.map(r => val(r, d)).filter(x => x != null));
+      return v == null || avg == null ? null : { d, v, avg, push: d.coef * (v - avg) };
+    }).filter(Boolean);
+    const net = parts.reduce((a, x) => a + x.push, 0), floor = 0.2 * (spec.sd || 1);
+    // Only explain when the drivers point the same way as the actual swing and move it by a real amount.
+    if (Math.abs(swing) < floor || Math.sign(net) !== Math.sign(swing) || Math.abs(net) < floor) return "";
+    const top = parts.filter(x => Math.sign(x.push) === Math.sign(swing)).sort((a, b) => Math.abs(b.push) - Math.abs(a.push)).slice(0, 2);
     const f = v => Math.abs(v) >= 100 ? Math.round(v) : (Math.round(v * 10) / 10);
-    return `<div class="o" style="padding-left:18px;margin-top:2px">${parts.map(x => `${esc(x.d.label)} ${f(x.v)} <span style="color:${x.push > 0 ? "var(--d-up)" : "var(--d-dn)"}">${x.v > x.avg ? "▲" : "▼"}</span> usual ${f(x.avg)}`).join(" · ")}</div>`;
+    return `<div class="o" style="padding-left:18px;margin-top:2px">${f(p.y)} v usual ${f(usualY)}: ${top.map(x => `${esc(x.d.label)} ${f(x.v)} <span style="color:${x.push > 0 ? "var(--d-up)" : "var(--d-dn)"}">${x.v > x.avg ? "▲" : "▼"}</span> usual ${f(x.avg)}`).join(" · ")}</div>`;
   }
 
   function unhover() { $("d-tip").classList.remove("on"); const xh = $("d-xh"); if (xh) xh.setAttribute("opacity", "0"); const h = $("d-hl"); if (h) h.innerHTML = ""; }

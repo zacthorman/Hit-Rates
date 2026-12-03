@@ -33,31 +33,31 @@ SPEC = {
     "football": {
         "Corner kicks": ["f_Crosses", "a_Clearances", "f_Touches in penalty area", "f_Ball possession"],
         "Total shots": ["f_Touches in penalty area", "f_Final third entries", "f_Ball possession"],
-        "Shots on target": ["f_Touches in penalty area", "f_Big chances", "f_Expected goals"],
+        "Shots on target": ["f_Touches in penalty area", "f_Big chances"],
         "Goals": ["f_Expected goals", "f_Big chances", "a_Errors lead to a shot"],
         "Fouls": ["f_Duels", "a_Dribbles", "f_Ball possession"],
         "Yellow cards": ["f_Fouls", "a_Fouled in final third"],
         "Tackles": ["a_Dribbles", "f_Duels", "f_Ball possession"],
     },
+    # Parts of the stat itself (threes and free throws for points, steals for
+    # turnovers, made shots for assists) are left out: they would "explain" it by
+    # definition (3 Dec 2026 audit).
     "basketball": {
-        "Points": ["f_3 pointers", "f_Free throws", "a_Turnovers", "f_Offensive rebounds"],
+        "Points": ["a_Turnovers", "f_Offensive rebounds", "a_Fouls", "f_Steals"],
         "Rebounds": ["a_Field goals", "a_3 pointers", "f_Blocks"],
-        "Assists": ["f_Field goals", "f_3 pointers", "a_Steals"],
-        "3 pointers": ["f_Assists", "a_Blocks"],
-        "Turnovers": ["a_Steals", "a_Blocks"],
     },
     "american-football": {
-        "Points": ["f_Total yards", "a_Turnovers", "f_Red zone efficiency"],
-        "Touchdowns": ["f_Total yards", "a_Turnovers", "f_First downs"],
-        "Net yards passing": ["a_Points", "f_First downs by passing", "f_Interceptions thrown"],
-        "Rushing yards": ["f_Rushing attempts", "a_Points", "f_First downs by rushing"],
+        "Points": ["f_Total yards", "a_Turnovers"],
+        "Touchdowns": ["f_Total yards", "a_Turnovers"],
+        "Net yards passing": ["a_Points", "f_Interceptions thrown"],
+        "Rushing yards": ["f_Rushing attempts", "a_Points"],
         "Rushing attempts": ["a_Points", "f_Points"],
     },
 }
-LABEL = {"f_Crosses": "crosses", "a_Clearances": "opponent clearances", "f_Touches in penalty area": "touches in the box",
+LABEL = {"f_Crosses": "accurate crosses", "a_Clearances": "opponent clearances", "f_Touches in penalty area": "touches in the box",
          "f_Ball possession": "possession %", "f_Final third entries": "final third entries", "f_Big chances": "big chances",
-         "f_Expected goals": "xG", "a_Errors lead to a shot": "opponent errors", "f_Duels": "duels",
-         "a_Dribbles": "opponent dribbles", "f_Fouls": "fouls", "a_Fouled in final third": "opponent fouled in final third",
+         "f_Expected goals": "xG", "a_Errors lead to a shot": "opponent errors", "f_Duels": "duels won %",
+         "a_Dribbles": "opponent successful dribbles", "a_Fouls": "opponent fouls", "f_Steals": "steals", "f_Fouls": "fouls", "a_Fouled in final third": "opponent fouled in final third",
          "f_3 pointers": "threes made", "f_Free throws": "free throws made", "a_Turnovers": "opponent turnovers",
          "f_Offensive rebounds": "offensive rebounds", "a_Field goals": "opponent field goals made",
          "a_3 pointers": "opponent threes made", "f_Blocks": "blocks", "f_Field goals": "field goals made",
@@ -156,7 +156,7 @@ def _fit(df: pd.DataFrame, stat: str, drivers: list[str]):
     yt, pr = y[~tr], X[~tr] @ b
     r2 = 1 - ((yt - pr) ** 2).sum() / ((yt - yt.mean()) ** 2).sum()
     b_all = np.linalg.lstsq(X, y, rcond=None)[0]          # all games, for the page
-    return float(r2), int((~tr).sum()), dict(zip(drivers, b_all[:-1]))
+    return float(r2), int((~tr).sum()), dict(zip(drivers, b_all[:-1])), float(np.std(y[tr]))
 
 
 def main() -> int:
@@ -188,10 +188,10 @@ def main() -> int:
             res = _fit(df, stat, drivers)
             if not res:
                 continue
-            r2, n, coef = res
+            r2, n, coef, sd = res
             ok = r2 >= MIN_R2
             if ok:
-                out.setdefault(sport, {})[stat] = {"r2": round(r2, 3), "n": n, "drivers": [
+                out.setdefault(sport, {})[stat] = {"r2": round(r2, 3), "n": n, "sd": round(sd, 3), "drivers": [
                     {"key": k, "side": k[0], "stat": k[2:], "label": LABEL.get(k, k[2:]), "coef": round(float(v), 4)}
                     for k, v in coef.items()]}
             lines.append(f"| {sport} | {stat} | {r2:.0%} | {n} | "

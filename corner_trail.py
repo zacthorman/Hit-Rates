@@ -43,7 +43,7 @@ WINDOW, MIN_GAMES = 10, 6
 EV_MIN, PRICE_MAX = 0.05, 4.0
 BASE = ["own_corners", "opp_conceded"]
 TRAIL = ["own_box", "own_dribbles", "opp_box_allowed", "opp_clearances"]
-LABEL = {"own_box": "touches in the opposition box", "own_dribbles": "dribbles",
+LABEL = {"own_box": "touches in the opposition box", "own_dribbles": "successful dribbles",
          "opp_box_allowed": "box touches the opponent allows", "opp_clearances": "clearances by the opponent"}
 NEED = ["Corner kicks", "Touches in penalty area", "Dribbles", "Clearances"]
 
@@ -142,7 +142,7 @@ def _live_test(df: pd.DataFrame, comps: list[str]) -> dict:
     g = pd.Series(gain, index=te["mid"].to_numpy()).groupby(level=0).sum().to_numpy()
     idx = np.random.default_rng(0).integers(0, len(g), (2000, len(g)))
     bs = g[idx].sum(1) / len(te) * 1000
-    return {"n": int(len(te)), "gain": round(float(gain.mean() * 1000), 1),
+    return {"n": int(len(te)), "matches": int(te["mid"].nunique()), "gain": round(float(gain.mean() * 1000), 1),
             "lo": round(float(np.percentile(bs, 5)), 1), "hi": round(float(np.percentile(bs, 95)), 1)}
 
 
