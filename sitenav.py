@@ -17,12 +17,17 @@ RECORD = ROOT / "record.json"
 MARK = "<!--sitenav-->"
 
 LINKS = [
-    ("index", "Fixtures", "index.html"),
-    ("tonight", "Tonight", "tonight.html"),
-    ("bets", "Best bets", "best-bets-summary.html"),
-    ("record", "Track record", "papertrade.html"),
-    ("pp", "Paddy Power log", "pp-results.html"),
-    ("market", "Model v market", "market-check.html"),
+    ("index", "Today", "index.html"),
+    ("record", "Record", "papertrade.html"),
+]
+
+# Pages kept for reference but out of the nav (3 Dec 2026 audit: none of them
+# shows a strategy that holds up out of sample). Linked from the footer only.
+LAB = [
+    ("Tonight", "tonight.html"),
+    ("Best bets", "best-bets-summary.html"),
+    ("Paddy Power log", "pp-results.html"),
+    ("Model v market", "market-check.html"),
 ]
 
 CSS = """<style id="sitenav-css">
@@ -76,7 +81,8 @@ def header(active: str = "", prefix: str = "") -> str:
 
 
 def footer(prefix: str = "") -> str:
-    return ('<footer class="hr-foot"><p>Hit Rates is a stats project shared with mates, not betting advice. '
+    lab = " · ".join(f'<a href="{prefix}{href}">{label}</a>' for label, href in LAB)
+    return ('<footer class="hr-foot"><p>Lab: ' + lab + '</p><p>Hit Rates is a stats project shared with mates, not betting advice. '
             f'Most lines on here lose money over time: the <a href="{prefix}papertrade.html">track record</a> '
             'shows it honestly. Prices change, so check before you bet. 18+, and if it stops being fun, '
             '<a href="https://www.begambleaware.org" rel="noopener">BeGambleAware.org</a>.</p></footer>')

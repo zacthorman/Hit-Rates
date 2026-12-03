@@ -594,6 +594,9 @@ body {
   letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted);
 }
 .day.soon { color: var(--today); }
+.later { margin-top: 22px; }
+.later > summary { cursor: pointer; font-size: 13px; font-weight: 640; letter-spacing: 0.05em;
+                   text-transform: uppercase; color: var(--muted); padding: 8px 0; }
 
 ul { list-style: none; margin: 0; padding: 0;
      background: var(--surface); border: 1px solid var(--border);
@@ -648,9 +651,7 @@ footer { margin-top: 26px; color: var(--muted); font-size: 12.5px; }
       <button type="button" class="drawer-close" id="drawer-close">Close</button>
     </div>
     <div class="quick">
-      <a href="tonight.html">Tonight <span>next 8 hours &rarr;</span></a>
-      <a href="best-bets-summary.html">Best bets <span>strongest records &rarr;</span></a>
-      <a href="papertrade.html">Track record <span>is it making money? &rarr;</span></a>
+      <a href="papertrade.html">Record <span>is it making money? &rarr;</span></a>
     </div>
     <div class="rail-head">
       <button type="button" class="fold" id="picks-btn" aria-expanded="true"
@@ -800,7 +801,9 @@ function renderList() {
     else groups.push({ key, ts: f.kickoff, items: [f] });
   });
 
-  document.getElementById("list").innerHTML = groups.map(g => {
+  /* Only the next 48 hours open; later days fold into one line (3 Dec 2026). */
+  const horizon = now + 48 * 3600;
+  const render = g => {
     const label = g.ts ? dayLabel(g.ts) : "Date to be confirmed";
     const soon = label === "Today" || label === "Tomorrow";
     const rows = g.items.map(f => {
@@ -823,7 +826,15 @@ function renderList() {
     }).join("");
     return `<div class="day${soon ? " soon" : ""}">${escapeHtml(label)}</div>
             <ul>${rows}</ul>`;
-  }).join("");
+  };
+  const wasOpen = !!document.querySelector("#list details.later[open]");
+  const near = groups.filter(g => g.ts && g.ts < horizon);
+  const later = groups.filter(g => !(g.ts && g.ts < horizon));
+  const nLater = later.reduce((n, g) => n + g.items.length, 0);
+  document.getElementById("list").innerHTML = (near.length ? near : later).map(render).join("") +
+    (near.length && later.length
+      ? `<details class="later"${wasOpen || query ? " open" : ""}><summary>Later fixtures (${nLater})</summary>${later.map(render).join("")}</details>`
+      : "");
 }
 
 function escapeHtml(s) {

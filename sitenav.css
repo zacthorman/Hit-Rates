@@ -101,3 +101,37 @@ html.hr-p-tonight body, html.hr-p-record body, html.hr-p-report body, html.hr-p-
 html.hr-p-tonight .tabs > input:checked + label { background: var(--hr-sel); color: var(--hr-sel-ink); border-color: var(--hr-sel); }
 html.hr-p-tonight .argue { border-left-color: var(--hr-navy-2); }
 html.hr-p-tonight .tag.ok { color: var(--hr-win); border-color: var(--hr-win); background: var(--hr-win-bg); }
+
+/* Controls taken off the match pages, 3 Dec 2026 (report.py marks them). */
+.hr-off { display: none !important; }
+.hr-foot p + p { padding-top: 0; }
+
+/* Clean header, 3 Dec 2026: white bar, ink text, one green mark, to match the
+   match dashboard (matchdash.py). Overrides the navy and amber above. */
+.hr-nav { background: #ffffff !important; border-bottom: 1px solid #e6e8ec !important; }
+.hr-brand { color: #0d1117 !important; }
+.hr-brand i { background: #0b7a3e !important; border-radius: 2px !important; width: 9px !important; height: 9px !important; }
+.hr-links a { color: #646b76 !important; }
+.hr-links a:hover { color: #0d1117 !important; background: #f6f7f9 !important; }
+.hr-links a[aria-current] { background: #0d1117 !important; color: #ffffff !important; font-weight: 600; }
+.hr-rec { color: #646b76 !important; border-color: #e6e8ec !important; background: transparent !important; }
+.hr-rec .pos { color: #0b7a3e !important; } .hr-rec .neg { color: #c2342e !important; }
+.hr-foot { border-top: 1px solid #e6e8ec !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hr-nav { background: #0d1015 !important; border-bottom-color: #232832 !important; }
+  :root:not([data-theme="light"]) .hr-brand { color: #eceef2 !important; }
+  :root:not([data-theme="light"]) .hr-links a { color: #98a0ab !important; }
+  :root:not([data-theme="light"]) .hr-links a:hover { color: #eceef2 !important; background: #151920 !important; }
+  :root:not([data-theme="light"]) .hr-links a[aria-current] { background: #eceef2 !important; color: #0d1015 !important; }
+  :root:not([data-theme="light"]) .hr-rec { color: #98a0ab !important; border-color: #232832 !important; }
+  :root:not([data-theme="light"]) .hr-rec .pos { color: #41c47c !important; } :root:not([data-theme="light"]) .hr-rec .neg { color: #f0716b !important; }
+  :root:not([data-theme="light"]) .hr-foot { border-top-color: #232832 !important; }
+}
+:root[data-theme="dark"] .hr-nav { background: #0d1015 !important; border-bottom-color: #232832 !important; }
+:root[data-theme="dark"] .hr-brand { color: #eceef2 !important; }
+:root[data-theme="dark"] .hr-links a { color: #98a0ab !important; }
+:root[data-theme="dark"] .hr-links a[aria-current] { background: #eceef2 !important; color: #0d1015 !important; }
+:root[data-theme="dark"] .hr-rec { color: #98a0ab !important; border-color: #232832 !important; }
+:root[data-theme="dark"] .hr-foot { border-top-color: #232832 !important; }
+:root[data-theme="dark"] .hr-links a:hover { color: #eceef2 !important; background: #151920 !important; }
+:root[data-theme="dark"] .hr-rec .pos { color: #41c47c !important; } :root[data-theme="dark"] .hr-rec .neg { color: #f0716b !important; }

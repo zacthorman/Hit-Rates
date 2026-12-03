@@ -19,6 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import hitrates
+from matchdash import DASH_CSS, DASH_JS   # the football match dashboard (3 Dec 2026)
 import markets
 import model
 import parlay
@@ -8056,7 +8057,7 @@ function teamCards() {
 
   el.innerHTML = `<div class="tv">
     <nav class="tv-list" aria-label="Stats">
-      <div class="seg tl-order">
+      <div class="seg tl-order hr-off">
         <button type="button" data-tcsort="default" aria-pressed="${sort !== "strongest"}">Standard</button>
         <button type="button" data-tcsort="strongest" aria-pressed="${sort === "strongest"}">Strongest</button>
       </div>${list}</nav>
@@ -8388,13 +8389,17 @@ function ppTag(r) {
    Match, My slip, each with its own views underneath. The original nine
    buttons are still in the page, hidden, and still decide what each sport
    shows, so every view, deep link and sport rule works as before. */
-const NAV = [
+/* 3 Dec 2026: Bets and My slip come out of the nav (no bet view on these pages
+   holds up out of sample). Darts keeps them: its pages are built around them. */
+const NAV_ALL = [
   { id: "stats", label: "Stats", subs: [["team", "Team"], ["players", "Players"]] },
   { id: "bets", label: "Bets", subs: [["best-player", "Players"], ["best-team", "Teams"],
                                       ["standout", "All lines"], ["value", "Bookie lines"]] },
   { id: "match", label: "Match", subs: [["lineups", "Line-ups"], ["gamestate", "Game state"]] },
   { id: "slip", label: "My slip", subs: [["slip", "My slip"]] },
 ];
+const NAV = (typeof SPORT !== "undefined" && SPORT === "darts")
+  ? NAV_ALL : NAV_ALL.filter(g => g.id === "stats" || g.id === "match");
 const NAV_LAST = {};
 
 function navVisible(t) {
@@ -10960,7 +10965,7 @@ def build_html(payload: dict) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape((fixture.get('competition') or '').split(',')[0] if count > 1 and fixture.get('competition') else fixture['home'] + ' v ' + fixture['away'])} · Hit Rates</title>
-<style>{CSS}</style>
+<style>{CSS}{DASH_CSS}</style>
 </head>
 <body>
 <div class="wrap">
@@ -11009,7 +11014,7 @@ def build_html(payload: dict) -> str:
   <div class="fgroup">
     <div class="fgroup-title">Sample</div>
     <div class="fgroup-body">
-      <div class="control-group">
+      <div class="control-group hr-off">
         <span class="control-label">Based on</span>
         <div class="seg">
           <button type="button" data-source="form" aria-pressed="true">Recent form</button>
@@ -11035,7 +11040,7 @@ def build_html(payload: dict) -> str:
         </div>
       </div>
 
-      <div class="control-group" id="tier-group" hidden>
+      <div class="control-group hr-off" id="tier-group" hidden>
         <span class="control-label">Opposition</span>
         <div class="seg">
           <button type="button" data-tier="all" aria-pressed="true">All</button>
@@ -11064,7 +11069,7 @@ def build_html(payload: dict) -> str:
         </div>
       </div>
 
-      <div class="control-group">
+      <div class="control-group hr-off">
         <span class="control-label">Measure</span>
         <div class="seg">
           <button type="button" data-measure="for" aria-pressed="true">For</button>
@@ -11082,7 +11087,7 @@ def build_html(payload: dict) -> str:
         </div>
       </div>
 
-      <div class="control-group">
+      <div class="control-group hr-off">
         <span class="control-label">Stats</span>
         <div class="seg">
           <button type="button" data-scope="core" aria-pressed="true">Main</button>
@@ -11090,7 +11095,7 @@ def build_html(payload: dict) -> str:
         </div>
       </div>
 
-      <div class="control-group">
+      <div class="control-group hr-off">
         <span class="control-label">Order</span>
         <div class="seg">
           <button type="button" data-sort="default" aria-pressed="true">Standard</button>
@@ -11098,7 +11103,7 @@ def build_html(payload: dict) -> str:
         </div>
       </div>
 
-      <div class="control-group">
+      <div class="control-group hr-off">
         <div class="seg">
           <button type="button" id="strong-only" aria-pressed="false"
                   title="Only stats where a team is at 80% or above, or 20% or below">Strong only</button>
@@ -11108,6 +11113,8 @@ def build_html(payload: dict) -> str:
   </div>
 </div>
 
+<nav id="hrtabs" role="tablist" hidden></nav>
+<section id="hrdash" hidden></section>
 <div id="verdict" hidden></div>
 <div id="odds-strip" hidden></div>
 <nav class="nav2" id="nav2" hidden></nav>
@@ -11328,6 +11335,7 @@ def build_html(payload: dict) -> str:
 
 </div>
 <script>{JS.replace("__PAYLOAD__", json.dumps(payload)).replace("__BETTABLE__", bettable).replace("__ZERO_FILL__", zero_fill).replace("__PLAYER_SCAN_ALLOW__", scan_allow).replace("__MIN_MINUTES__", min_minutes).replace("__SITE_CALIB__", site_calib).replace("__SPORT__", json.dumps(sport))}</script>
+<script>{DASH_JS}</script>
 </body>
 </html>
 """

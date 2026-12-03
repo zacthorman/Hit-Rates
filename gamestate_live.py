@@ -73,6 +73,10 @@ def result_card(entry, meta) -> str:
     tag, cls = (("Open game", "hot") if o25 >= 0.58 else ("Tight game", "cold") if o25 <= 0.45
                 else ("Average for goals", ""))
     h, a = _short(meta["home"]), _short(meta["away"])
+    # The same numbers as data, for the match page's header (3 Dec 2026).
+    _SUMMARY[meta["id"]] = {"wdl": [round(sc["ph"], 3), round(sc["pd"], 3), round(sc["pa"], 3)],
+                            "xg": [round(sc["lh"], 2), round(sc["la"], 2)],
+                            "o25": round(o25, 3), "btts": round(btts, 3)}
     tiles = "".join(
         f"<div class='gs-tile'><span class='k'>{label}</span><b>{_pct(p)}</b>"
         f"<span class='meter'><i style='width:{p * 100:.0f}%'></i></span><span class='f'>fair {_fair(p)}</span></div>"
@@ -116,7 +120,10 @@ def plays_card(entry, meta, gs) -> str:
         bits = []
         if sh.get("formation"):
             bits.append(f"<span class='gs-chip'>{esc(sh['formation'])}{'' if sh.get('confirmed') else ' (predicted)'}</span>")
-        bits += [f"<span class='gs-chip soft'>{esc(w)}</span>" for w in words[:3]]
+        # The style chips ("press hard", "keep the ball", "build short") came out on
+        # 3 Dec 2026: nearly every side got the same three, so they said nothing
+        # about the game. The tested, game-specific points are matchup_notes.py's.
+        del words
         if bits:
             sides.append(f"<div class='gs-side'><b>{esc(_short(side.get('name') or ''))}</b><div class='gs-chips'>{''.join(bits)}</div></div>")
     if sides:
@@ -177,6 +184,10 @@ def targets_card(entry, meta, gs) -> str:
             continue
         rows.append((ch - base, ch, base, l))
     rows.sort(key=lambda r: (-r[1] * (1 + 4 * r[0])))
+    # The same lines as data, for the match page's "Lines to look at" (3 Dec 2026).
+    _BACKS[meta["id"]] = [{"line": tonight.fmt_leg(l), "rec": f"{l.get('hits')}/{l.get('total')}",
+                           "from": round(base * 100), "to": round(ch * 100), "fair": round(1 / ch, 2),
+                           "pp": l.get("pp_price")} for _lift, ch, base, l in rows[:6]]
     if not rows:
         return ""
     out = []
@@ -193,6 +204,10 @@ def targets_card(entry, meta, gs) -> str:
     return ("<section class='gs-card gs-targets'><h3>Lines it backs</h3>"
             "<p class='gs-lab'>Record &rarr; with the game state</p>" + "".join(out) + "</section>")
 
+
+_BACKS: dict = {}   # event id -> the lines targets_card backs, as data
+_SUMMARY: dict = {}  # event id -> result, xG, goals and possession, as data
+_POSS: dict = {}     # event id -> expected possession, home and away
 
 # ------------------------------------------------------------ matchups (the paper trail)
 
@@ -360,6 +375,8 @@ def block(entry, meta) -> str:
     except Exception:  # noqa: BLE001
         pass
     parts = []
+    if gs and gs.get("poss"):
+        _POSS[meta["id"]] = [round(float(x), 1) for x in gs["poss"]]
     for fn in (lambda: result_card(entry, meta), lambda: plays_card(entry, meta, gs),
                lambda: matchups_card(entry, meta),
                lambda: leans_card(meta, gs), lambda: targets_card(entry, meta, gs)):
@@ -439,6 +456,10 @@ def main() -> int:
         sport = (e.get("fixture") or {}).get("sport") or "football"
         n[sport] += 1
         out["events"][str(m["id"])] = {"html": block(e, m) if sport == "football" else us_block(e, m, sport)}
+        if m["id"] in _BACKS:
+            out["events"][str(m["id"])]["backs"] = _BACKS[m["id"]]
+        if m["id"] in _SUMMARY:
+            out["events"][str(m["id"])]["summary"] = dict(_SUMMARY[m["id"]], poss=_POSS.get(m["id"]))
     OUT.write_text(json.dumps(out), encoding="utf-8")
     print(f"  gamestate.json: {n['football']} football, {n['basketball']} NBA, {n['american-football']} NFL "
           f"game(s) in {time.time() - t0:.0f}s")

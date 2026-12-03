@@ -209,6 +209,74 @@ def _sharp() -> str:
         return ""
 
 
+def _rules_live() -> str:
+    """Every rule on trial, live results only, read from RULES_TRACK.md (written
+    by ruletrack.py just before this page in publish.sh). 3 Dec 2026: the one
+    table to read first. History rows are left out on purpose: the rules were
+    chosen on them."""
+    import html
+    try:
+        text = (ROOT / "RULES_TRACK.md").read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    rows = []
+    for ln in text.splitlines():
+        c = [x.strip() for x in ln.strip().strip("|").split("|")]
+        if len(c) < 8 or c[1] != "Live":
+            continue
+        c[2] = c[2].replace(",", "")
+        if not c[2].isdigit() or c[2] == "0":
+            continue
+        rng = c[7]
+        lo = rng.split(" to ")[0].rstrip("%")
+        try:
+            lo_v = float(lo)
+        except ValueError:
+            lo_v = -1.0
+        rows.append((int(c[2]), c[0], c[3], c[6], rng, lo_v))
+    # The corner paper trail's own trial (corner_trail.py, 3 Dec 2026).
+    try:
+        for ln in (ROOT / "CORNER_TRAIL.md").read_text(encoding="utf-8").splitlines():
+            c = [x.strip() for x in ln.strip().strip("|").split("|")]
+            if len(c) < 6 or c[0] not in ("trail", "control") or not c[1].replace(",", "").isdigit() or c[1] == "0":
+                continue
+            label = ("Corner paper trail: averages plus where play goes, 5%+ value, 4.0 or shorter" if c[0] == "trail"
+                     else "Control: corner averages only, 5%+ value (should lose)")
+            try:
+                lo_v = float(c[5].split(" to ")[0].rstrip("%"))
+            except ValueError:
+                lo_v = -1.0
+            rows.append((int(c[1].replace(",", "")), label, c[2], c[4], c[5], lo_v))
+    except OSError:
+        pass
+    # NFL wind against the total (nfl_wind.py, 3 Dec 2026): a hit rate, not a return per bet.
+    try:
+        for ln in (ROOT / "NFL_WIND.md").read_text(encoding="utf-8").splitlines():
+            c = [x.strip() for x in ln.strip().strip("|").split("|")]
+            if len(c) < 5 or c[0] != "rule" or not c[1].isdigit() or c[1] == "0":
+                continue
+            rows.append((int(c[1]), "NFL under when forecast wind is 10 mph+ (at Pinnacle's fair price)", c[1],
+                         c[4] or c[3], f"{c[3]} unders, 52.4% needed", -1.0))
+    except OSError:
+        pass
+    if not rows:
+        return ""
+    rows.sort(key=lambda r: -r[0])
+    proven = sum(1 for r in rows if r[5] > 0 and not r[1].startswith("Control"))
+    body = "".join(
+        f"<tr><td>{html.escape(r[1])}</td><td class=n>{r[0]:,}</td><td class=n>{r[2]}</td>"
+        f"<td class=n>{_ret(float(r[3].rstrip('%')) / 100) if r[3].rstrip('%').lstrip('+-').replace('.', '', 1).isdigit() else html.escape(r[3])}</td>"
+        f"<td class=n>{html.escape(r[4])}</td></tr>" for r in rows)
+    n_rules = sum(1 for r in rows if not r[1].startswith("Control"))
+    verdict = (f"{proven} of {n_rules} have a 90% range wholly above zero." if proven
+               else f"None of the {n_rules} rules has a 90% range wholly above zero yet, so none is proven.")
+    return ("<h2>Every strategy, live results only</h2>"
+            f"<p class=\"sub\">£1 a bet from the day each rule was frozen. Rules marked Control should lose. {verdict}</p>"
+            "<table><thead><tr><th>Rule</th><th class=n>Bets</th><th class=n>Games</th><th class=n>Return</th>"
+            f"<th class=n>90% range</th></tr></thead><tbody>{body}</tbody></table>"
+            "<h2>Detail: the site's picks</h2>")
+
+
 def page() -> Path:
     import html
     e = html.escape
@@ -236,13 +304,13 @@ table{{width:100%;border-collapse:collapse;font-size:13.5px}} th,td{{text-align:
 th{{color:var(--muted);font-size:11.5px;text-transform:uppercase}} .n{{text-align:right;font-variant-numeric:tabular-nums}}
 .big{{font-size:28px;font-weight:700}} .pos{{color:#15803d}} .neg{{color:#b91c1c}}
 @media (prefers-color-scheme:dark){{.pos{{color:#4ade80}} .neg{{color:#f87171}}}}</style></head><body>
-<h1>Paper trade: the site's picks at Paddy Power prices</h1>
+<h1>Record</h1>
 <p class="sub">Every player bet the site put forward (best bets, picks, singles), matched to the Paddy Power price logged
 for the same line before kick-off. Updated with every publish. Made {time.strftime('%a %d %b, %H:%M')}.</p>
 <p><span class="big">£{s['bank']:,.0f}</span> <span class="sub">from £1,000 at 1% of the bank a bet</span></p>
 <p>{s['n']:,} settled, {s['won']:,} won ({s['won'] / s['n'] * 100 if s['n'] else 0:.0f}%; the site said {_said(s['said'])}),
 level-stakes return <b>{_ret(s['flat_roi'])}</b>; {s['pending']} still to play.</p>
-<h2>By type</h2><table><thead><tr><th>Type</th><th class=n>Bets</th><th class=n>Won</th><th class=n>Site said</th><th class=n>Return</th></tr></thead><tbody>{rows}</tbody></table>
+{_rules_live()}<h2>By type</h2><table><thead><tr><th>Type</th><th class=n>Bets</th><th class=n>Won</th><th class=n>Site said</th><th class=n>Return</th></tr></thead><tbody>{rows}</tbody></table>
 {_bands(picks)}{_sharp()}<h2>Latest</h2><table><thead><tr><th>Date</th><th>Bet</th><th class=n>PP price</th><th class=n>Site said</th><th class=n></th></tr></thead><tbody>{recent}</tbody></table>
 <p class="sub">Only lines Paddy Power priced count, and only player lines (team lines are in the team log). A few hundred settled bets are needed
 before the return means much; under 100 it is mostly noise.</p></body></html>""", "record"), encoding="utf-8")

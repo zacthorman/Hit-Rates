@@ -166,6 +166,13 @@ fi
 # The Game state tab on every football report (gamestate_live.py): result and
 # goals from the score model, how the game goes, and the lines it backs.
 "$PY" gamestate_live.py || echo "  reports/gamestate.json not written (continuing)"
+# What stands out on each football match page (matchup_notes.py, 3 Dec 2026):
+# bettable matchups in the league's top or bottom 10%, tested out of sample.
+"$PY" matchup_notes.py || echo "  reports/matchup_notes.json not written (continuing)"
+# Corners from where play goes, and its frozen live trial (corner_trail.py, 3 Dec 2026).
+"$PY" corner_trail.py || echo "  reports/corner_trail.json not written (continuing)"
+# NFL wind against Pinnacle's total, a frozen live trial (nfl_wind.py, 3 Dec 2026).
+"$PY" nfl_wind.py || echo "  NFL wind trial not updated (continuing)"
 # The Paddy Power record (pplog.py): settle what finished, log every line on
 # games not yet started with our chance at it, then the results page.
 if [ "${QUICK:-0}" != "1" ]; then  # QUICK=1: nothing settles mid-afternoon
