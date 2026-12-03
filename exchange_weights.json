@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-02 23:05 UTC",
+ "updated": "2026-12-03 22:16 UTC",
  "weights": {
   "team|Goals|derived": 0.99,
   "team|Goals|exchange": 0.858,
-  "team|Both teams to score|exchange": 0.132,
-  "team|Match goals|exchange": 0.664,
-  "team|Match corners|exchange": 0.902,
-  "player|Shots on target|back": 0.442,
-  "player|Goals|back": 0.385,
+  "team|Both teams to score|exchange": 0.252,
+  "team|Match goals|exchange": 0.459,
+  "team|Match corners|exchange": 0.907,
+  "player|Shots on target|back": 0.443,
+  "player|Goals|back": 0.35,
   "player|Anytime touchdown|back": 0.601,
-  "team|Match cards|exchange": 0.118
+  "team|Match cards|exchange": 0.111
  },
  "backMargin": {
-  "SHOTS_ON_TARGET_P1": 0.372,
-  "TO_SCORE": 0.307,
+  "SHOTS_ON_TARGET_P1": 0.373,
+  "TO_SCORE": 0.308,
   "TO_SCORE_A_TOUCHDOWN": 0.119,
-  "SHOTS_ON_TARGET_P2": 0.237
+  "SHOTS_ON_TARGET_P2": 0.24
  },
  "fit": {
   "team|Goals|derived": {
-   "n": 2393,
+   "n": 2462,
    "raw": 1.0,
    "default": 0.5
   },
@@ -29,28 +29,28 @@
    "default": 0.5
   },
   "team|Both teams to score|exchange": {
-   "n": 224,
-   "raw": 0.05,
+   "n": 240,
+   "raw": 0.2,
    "default": 0.5
   },
   "team|Match goals|exchange": {
-   "n": 225,
-   "raw": 0.7,
+   "n": 241,
+   "raw": 0.45,
    "default": 0.5
   },
   "team|Match corners|exchange": {
-   "n": 204,
+   "n": 220,
    "raw": 1.0,
    "default": 0.5
   },
   "player|Shots on target|back": {
-   "n": 597,
+   "n": 619,
    "raw": 0.45,
    "default": 0.35
   },
   "player|Goals|back": {
-   "n": 113,
-   "raw": 0.4,
+   "n": 115,
+   "raw": 0.35,
    "default": 0.35
   },
   "player|Anytime touchdown|back": {
@@ -59,17 +59,17 @@
    "default": 0.35
   },
   "team|Match cards|exchange": {
-   "n": 161,
+   "n": 176,
    "raw": 0.0,
    "default": 0.5
   },
   "SHOTS_ON_TARGET_P1": {
-   "n": 555,
+   "n": 575,
    "raw": 0.4,
    "default": 0.06
   },
   "TO_SCORE": {
-   "n": 111,
+   "n": 113,
    "raw": 0.4,
    "default": 0.1
   },
@@ -79,10 +79,10 @@
    "default": 0.1
   },
   "SHOTS_ON_TARGET_P2": {
-   "n": 42,
+   "n": 44,
    "raw": 0.4,
    "default": 0.1
   }
  },
- "settled": 4163
+ "settled": 4319
 }

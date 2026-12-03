@@ -155,14 +155,48 @@ html.hr-p-tonight body, html.hr-p-record body, html.hr-p-report body, html.hr-p-
 html.hr-p-tonight .tabs > input:checked + label { background: var(--hr-sel); color: var(--hr-sel-ink); border-color: var(--hr-sel); }
 html.hr-p-tonight .argue { border-left-color: var(--hr-navy-2); }
 html.hr-p-tonight .tag.ok { color: var(--hr-win); border-color: var(--hr-win); background: var(--hr-win-bg); }
-</style></head><body><!--sitenav--><nav class="hr-nav" aria-label="Site"><div class="hr-nav-in"><a class="hr-brand" href="index.html"><i></i>Hit Rates</a><div class="hr-links"><a href="index.html">Fixtures</a><a href="tonight.html">Tonight</a><a href="best-bets-summary.html" aria-current="page">Best bets</a><a href="papertrade.html">Track record</a><a href="pp-results.html">Paddy Power log</a><a href="market-check.html">Model v market</a></div><a class="hr-rec" href="papertrade.html" title="Every pick the site has made, at Paddy Power prices, level stakes">Record <b class="neg">-14.8%</b> on 2,951 bets</a></div></nav><div class="wrap">
-<header><h1>Best bets</h1><span class="muted">updated Thu 03 Dec 07:21</span></header>
+
+/* Controls taken off the match pages, 3 Dec 2026 (report.py marks them). */
+.hr-off { display: none !important; }
+.hr-foot p + p { padding-top: 0; }
+
+/* Clean header, 3 Dec 2026: white bar, ink text, one green mark, to match the
+   match dashboard (matchdash.py). Overrides the navy and amber above. */
+.hr-nav { background: #ffffff !important; border-bottom: 1px solid #e6e8ec !important; }
+.hr-brand { color: #0d1117 !important; }
+.hr-brand i { background: #0b7a3e !important; border-radius: 2px !important; width: 9px !important; height: 9px !important; }
+.hr-links a { color: #646b76 !important; }
+.hr-links a:hover { color: #0d1117 !important; background: #f6f7f9 !important; }
+.hr-links a[aria-current] { background: #0d1117 !important; color: #ffffff !important; font-weight: 600; }
+.hr-rec { color: #646b76 !important; border-color: #e6e8ec !important; background: transparent !important; }
+.hr-rec .pos { color: #0b7a3e !important; } .hr-rec .neg { color: #c2342e !important; }
+.hr-foot { border-top: 1px solid #e6e8ec !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hr-nav { background: #0d1015 !important; border-bottom-color: #232832 !important; }
+  :root:not([data-theme="light"]) .hr-brand { color: #eceef2 !important; }
+  :root:not([data-theme="light"]) .hr-links a { color: #98a0ab !important; }
+  :root:not([data-theme="light"]) .hr-links a:hover { color: #eceef2 !important; background: #151920 !important; }
+  :root:not([data-theme="light"]) .hr-links a[aria-current] { background: #eceef2 !important; color: #0d1015 !important; }
+  :root:not([data-theme="light"]) .hr-rec { color: #98a0ab !important; border-color: #232832 !important; }
+  :root:not([data-theme="light"]) .hr-rec .pos { color: #41c47c !important; } :root:not([data-theme="light"]) .hr-rec .neg { color: #f0716b !important; }
+  :root:not([data-theme="light"]) .hr-foot { border-top-color: #232832 !important; }
+}
+:root[data-theme="dark"] .hr-nav { background: #0d1015 !important; border-bottom-color: #232832 !important; }
+:root[data-theme="dark"] .hr-brand { color: #eceef2 !important; }
+:root[data-theme="dark"] .hr-links a { color: #98a0ab !important; }
+:root[data-theme="dark"] .hr-links a[aria-current] { background: #eceef2 !important; color: #0d1015 !important; }
+:root[data-theme="dark"] .hr-rec { color: #98a0ab !important; border-color: #232832 !important; }
+:root[data-theme="dark"] .hr-foot { border-top-color: #232832 !important; }
+:root[data-theme="dark"] .hr-links a:hover { color: #eceef2 !important; background: #151920 !important; }
+:root[data-theme="dark"] .hr-rec .pos { color: #41c47c !important; } :root[data-theme="dark"] .hr-rec .neg { color: #f0716b !important; }
+</style></head><body><!--sitenav--><nav class="hr-nav" aria-label="Site"><div class="hr-nav-in"><a class="hr-brand" href="index.html"><i></i>Hit Rates</a><div class="hr-links"><a href="index.html">Today</a><a href="papertrade.html">Record</a></div><a class="hr-rec" href="papertrade.html" title="Every pick the site has made, at Paddy Power prices, level stakes">Record <b class="neg">-14.8%</b> on 3,039 bets</a></div></nav><div class="wrap">
+<header><h1>Best bets</h1><span class="muted">updated Thu 03 Dec 22:19</span></header>
 <nav class="tabs" role="tablist">
 <button data-tab="summary" role="tab">Summary</button>
 <button data-tab="challenge" role="tab">Challenge</button>
 <button data-tab="detail" role="tab">Detail</button>
 </nav>
-<section class="panel" id="summary"><div class="stats"><div class="stat"><span>At Paddy prices</span><b class="neg">-14.8%</b><small><a href="papertrade.html">2,951 bets, level stakes</a></small></div>
+<section class="panel" id="summary"><div class="stats"><div class="stat"><span>At Paddy prices</span><b class="neg">-14.8%</b><small><a href="papertrade.html">3,039 bets, level stakes</a></small></div>
 <div class="stat"><span>Legs landed</span><b>70%</b><small>8675/12465, site said 78%</small></div>
 <div class="stat" hidden><span>Site said</span><b>78%</b><small>over-confident</small></div>
 <div class="stat"><span>Bets landed</span><b>7531/11174</b><small>67%</small></div>
@@ -170,7 +204,7 @@ html.hr-p-tonight .tag.ok { color: var(--hr-win); border-color: var(--hr-win); b
 </div><ul class='plain'><li><b>Best market:</b> Corners, 388/547 (71% vs 67% expected)</li><li><b>Leaking:</b> Cards and fouls, 920/1394 (66% vs 80% expected)</li></ul>
 <h2>Strongest records, next 48 hours</h2>
 <p class="muted">Picked on how often the line has landed, not on price. At Paddy Power prices the site's picks have
-lost money so far, so only take one at its "worth it at" price or longer (shown on each game in Tonight).</p><div class="card"><div class="head"><span class="pill open">single</span><span class="muted">our price 1.43</span><span class="muted right">Thu 03 Dec 20:00</span></div><ul><li><b>Calvin Bassey</b> 1+ fouled<span class="muted"> &middot; Tottenham Hotspur v Fulham &middot; 25/28</span></li></ul></div><div class="card"><div class="head"><span class="pill open">Player line</span><span class="muted">our price 1.43</span><span class="muted right">Thu 03 Dec 20:00</span></div><ul><li><b>Mohammed Kudus</b> 1+ shots<span class="muted"> &middot; Tottenham Hotspur v Fulham &middot; 13/14</span></li></ul></div><div class="card"><div class="head"><span class="pill open">single</span><span class="muted">our price 1.51</span><span class="muted right">Thu 03 Dec 20:00</span></div><ul><li><b>Emile Smith Rowe</b> 1+ shots<span class="muted"> &middot; Tottenham Hotspur v Fulham &middot; 17/22</span></li></ul></div><div class="card"><div class="head"><span class="pill open">single</span><span class="muted">our price 1.53</span><span class="muted right">Thu 03 Dec 20:00</span></div><ul><li><b>Conor Gallagher</b> 1+ fouled<span class="muted"> &middot; Tottenham Hotspur v Fulham &middot; 16/18</span></li></ul></div><div class="card"><div class="head"><span class="pill open">single</span><span class="muted">our price 1.57</span><span class="muted right">Thu 03 Dec 20:00</span></div><ul><li><b>Pedro Porro</b> 1+ shots<span class="muted"> &middot; Tottenham Hotspur v Fulham &middot; 19/27</span></li></ul></div>
+lost money so far, so only take one at its "worth it at" price or longer (shown on each game in Tonight).</p><div class="card"><div class="head"><span class="pill open">single</span><span class="muted">our price 1.91</span><span class="muted right">Sat 05 Dec 12:30</span></div><ul><li><b>Liverpool FC</b> 6+ corner kicks<span class="muted"> &middot; Chelsea v Liverpool FC &middot; 12/17</span></li></ul></div><div class="card"><div class="head"><span class="pill open">builder</span><span class="muted">our price 2.83</span><span class="muted right">Sat 05 Dec 12:30</span></div><ul><li><b>Liverpool FC</b> 4+ shots on target<span class="muted"> &middot; Chelsea v Liverpool FC &middot; 12/17</span></li><li><b>Liverpool FC</b> 10+ fouls<span class="muted"> &middot; Chelsea v Liverpool FC &middot; 10/17</span></li><li><b>Liverpool FC</b> 6+ corner kicks<span class="muted"> &middot; Chelsea v Liverpool FC &middot; 12/17</span></li></ul></div><div class="card"><div class="head"><span class="pill open">acca</span><span class="muted">our price 15.75</span><span class="muted right">Fri 04 Dec 19:45</span></div><ul><li><b>Liverpool FC</b> 6+ corner kicks<span class="muted"> &middot; Chelsea v Liverpool FC &middot; 12/17</span></li><li><b>Aston Villa</b> under 1.5 yellow cards<span class="muted"> &middot; Aston Villa v Crystal Palace &middot; 7/17</span></li><li><b>AS Roma</b> under 1.5 yellow cards<span class="muted"> &middot; Bologna v AS Roma &middot; 10/19</span></li></ul></div><div class="card"><div class="head"><span class="pill open">single</span><span class="muted">our price 1.66</span><span class="muted right">Fri 04 Dec 00:30</span></div><ul><li><b>Washington Wizards</b> 111+ points<span class="muted"> &middot; Miami Heat v Washington Wizards &middot; 4/11</span></li></ul></div><div class="card"><div class="head"><span class="pill open">Player line</span><span class="muted">our price 1.49</span><span class="muted right">Fri 04 Dec 00:30</span></div><ul><li><b>Bam Adebayo</b> 1+ steals<span class="muted"> &middot; Miami Heat v Washington Wizards &middot; 9/9</span></li></ul></div>
 <h2>Recent wins</h2><div class="card"><div class="head"><span class="pill win">acca</span><span class="muted">our price 11.76</span><span class="muted right">Thu 26 Nov 20:00</span></div><ul><li><b>Stade Rennais</b> 2+ yellow cards<span class="muted"> &middot; NEC Nijmegen v Stade Rennais &middot; 11/19 &middot; got 3</span></li><li><b>Real Sociedad</b> 5+ corner kicks<span class="muted"> &middot; Crystal Palace v Real Sociedad &middot; 13/21 &middot; got 7</span></li><li><b>Chelsea</b> under 4.5 corner kicks<span class="muted"> &middot; Nottingham Forest v Chelsea &middot; 10/18 &middot; got 2</span></li></ul></div><div class="card"><div class="head"><span class="pill win">acca</span><span class="muted">our price 6.78</span><span class="muted right">Sat 07 Nov 12:30</span></div><ul><li><b>Torino</b> under 1.5 yellow cards<span class="muted"> &middot; Torino v Lecce &middot; 11/19 &middot; got 0</span></li><li><b>Leeds United</b> 5+ corner kicks<span class="muted"> &middot; Leeds United v Tottenham Hotspur &middot; 13/18 &middot; got 6</span></li><li><b>Nashville SC</b> under 4.5 corner kicks<span class="muted"> &middot; FC Cincinnati v Nashville SC &middot; 10/19 &middot; got 2</span></li></ul></div><div class="card"><div class="head"><span class="pill win">acca</span><span class="muted">our price 6.30</span><span class="muted right">Tue 24 Nov 00:00</span></div><ul><li><b>Memphis Grizzlies</b> 110+ points<span class="muted"> &middot; Charlotte Hornets v Memphis Grizzlies &middot; 9/12 &middot; got 117</span></li><li><b>New Orleans Pelicans</b> 116+ points<span class="muted"> &middot; New Orleans Pelicans v Phoenix Suns &middot; 4/11 &middot; got 119</span></li><li><b>Portland Trail Blazers</b> 114+ points<span class="muted"> &middot; Philadelphia 76ers v Portland Trail Blazers &middot; 7/13 &middot; got 128</span></li></ul></div></section>
 <section class="panel" id="challenge" hidden><div class="tablewrap"><div class="stats">
 <div class="stat"><span>Pot</span><b>&pound;0.00</b><small>run 3 bust</small></div>
@@ -199,4 +233,4 @@ tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
 const want=location.hash.replace(/^#(t-)?/,'');
 show(['summary','challenge','detail'].includes(want)?want:'summary');
 if(location.hash&&!location.hash.startsWith('#t-'))scrollTo(0,0);
-</script><footer class="hr-foot"><p>Hit Rates is a stats project shared with mates, not betting advice. Most lines on here lose money over time: the <a href="papertrade.html">track record</a> shows it honestly. Prices change, so check before you bet. 18+, and if it stops being fun, <a href="https://www.begambleaware.org" rel="noopener">BeGambleAware.org</a>.</p></footer><script>(function(){var a=document.querySelector('.hr-links [aria-current]');if(a){var l=a.parentNode;l.scrollLeft=a.offsetLeft-l.offsetLeft-40;}})();</script></body></html>
+</script><footer class="hr-foot"><p>Lab: <a href="tonight.html">Tonight</a> · <a href="best-bets-summary.html">Best bets</a> · <a href="pp-results.html">Paddy Power log</a> · <a href="market-check.html">Model v market</a></p><p>Hit Rates is a stats project shared with mates, not betting advice. Most lines on here lose money over time: the <a href="papertrade.html">track record</a> shows it honestly. Prices change, so check before you bet. 18+, and if it stops being fun, <a href="https://www.begambleaware.org" rel="noopener">BeGambleAware.org</a>.</p></footer><script>(function(){var a=document.querySelector('.hr-links [aria-current]');if(a){var l=a.parentNode;l.scrollLeft=a.offsetLeft-l.offsetLeft-40;}})();</script></body></html>
