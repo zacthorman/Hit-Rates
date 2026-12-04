@@ -567997,11 +567997,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 3.0,
+    "result": "win",
+    "started": true,
+    "minutes": 90.0
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -568043,11 +568045,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 9.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -568089,11 +568091,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 4.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Player line",
@@ -568132,11 +568134,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 0.0,
+    "result": "lose",
+    "started": false,
+    "minutes": 45.0
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -568220,11 +568224,12 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 15.0,
+    "result": "lose",
+    "started": false
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -568263,11 +568268,12 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 2.0,
+    "result": "win",
+    "started": false
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -568307,10 +568313,10 @@
     "book_price": null,
     "book_used": null,
     "value": null,
-    "result": null
+    "result": "void"
    }
   ],
-  "result": null
+  "result": "void"
  },
  {
   "category": "Fixture single",
@@ -568478,11 +568484,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 121.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -568521,11 +568527,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 121.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -568564,11 +568570,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 125.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Player line",
@@ -568607,11 +568613,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 1.0,
+    "result": "win",
+    "started": true,
+    "minutes": 35.5
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Player line",
@@ -568650,11 +568658,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 18.0,
+    "result": "win",
+    "started": true,
+    "minutes": 36.9
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -568959,11 +568969,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 104.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -569002,11 +569012,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 104.0,
+    "result": "win"
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -569266,11 +569276,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 0.0,
+    "result": "lose",
+    "started": false,
+    "minutes": 26.5
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Player line",
@@ -569309,11 +569321,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 2.0,
+    "result": "win",
+    "started": true,
+    "minutes": 30.7
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Player line",
@@ -569352,11 +569366,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 4.0,
+    "result": "win",
+    "started": true,
+    "minutes": 27.6
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -569484,10 +569500,10 @@
     "book_price": null,
     "book_used": null,
     "value": null,
-    "result": null
+    "result": "void"
    }
   ],
-  "result": null
+  "result": "void"
  },
  {
   "category": "Fixture single",
@@ -570367,11 +570383,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 0.0,
+    "result": "lose",
+    "started": true,
+    "minutes": 45.0
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -570410,11 +570428,13 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 1.0,
+    "result": "win",
+    "started": true,
+    "minutes": 45.0
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -573711,11 +573731,12 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 1.0,
+    "result": "win",
+    "started": false
    }
   ],
-  "result": null
+  "result": "win"
  },
  {
   "category": "Fixture single",
@@ -573754,11 +573775,12 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 1.0,
+    "result": "lose",
+    "started": false
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -573883,11 +573905,11 @@
     "book_name": null,
     "book_price": null,
     "book_used": null,
-    "value": null,
-    "result": null
+    "value": 1.0,
+    "result": "lose"
    }
   ],
-  "result": null
+  "result": "lose"
  },
  {
   "category": "Fixture single",
@@ -579489,6 +579511,393 @@
      1492,
      1791
     ],
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796369158,
+  "fair": 1.5437710353846006,
+  "legs": [
+   {
+    "event_id": 17652036,
+    "fixture": "Detroit Pistons v Boston Celtics",
+    "competition": "NBA",
+    "kickoff": 1796517000,
+    "sport": "basketball",
+    "team": "Boston Celtics",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 107.5,
+    "over": false,
+    "alt": false,
+    "threshold": null,
+    "hits": 6,
+    "total": 12,
+    "fair": 1.5437710353846006,
+    "venue": "away",
+    "chance": null,
+    "chance_base": 0.6349905586960692,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796369158,
+  "fair": 2.2478464575421446,
+  "legs": [
+   {
+    "event_id": 17652036,
+    "fixture": "Detroit Pistons v Boston Celtics",
+    "competition": "NBA",
+    "kickoff": 1796517000,
+    "sport": "basketball",
+    "team": "Boston Celtics",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 107.5,
+    "over": true,
+    "alt": false,
+    "threshold": null,
+    "hits": 6,
+    "total": 12,
+    "fair": 2.2478464575421446,
+    "venue": "away",
+    "chance": null,
+    "chance_base": 0.4523731057183416,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "basketball",
+  "snapshot_at": 1796369158,
+  "fair": 1.5141546191686568,
+  "legs": [
+   {
+    "event_id": 17652036,
+    "fixture": "Detroit Pistons v Boston Celtics",
+    "competition": "NBA",
+    "kickoff": 1796517000,
+    "sport": "basketball",
+    "team": "Detroit Pistons",
+    "player": "Paul Reed",
+    "stat": "Points and rebounds",
+    "period": "ALL",
+    "line": 14.5,
+    "over": true,
+    "alt": true,
+    "threshold": 15,
+    "hits": 8,
+    "total": 8,
+    "fair": 1.5141546191686568,
+    "venue": null,
+    "chance": 0.6604345337922277,
+    "chance_base": 0.6666666666666666,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.0588235294117647,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796369158,
+  "fair": 1.5291620035291609,
+  "legs": [
+   {
+    "event_id": 17652038,
+    "fixture": "Portland Trail Blazers v Memphis Grizzlies",
+    "competition": "NBA",
+    "kickoff": 1796526000,
+    "sport": "basketball",
+    "team": "Memphis Grizzlies",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 117.5,
+    "over": false,
+    "alt": false,
+    "threshold": null,
+    "hits": 6,
+    "total": 11,
+    "fair": 1.5291620035291609,
+    "venue": "away",
+    "chance": null,
+    "chance_base": 0.6406312798420897,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "basketball",
+  "snapshot_at": 1796369158,
+  "fair": 2.2822968310144467,
+  "legs": [
+   {
+    "event_id": 17652038,
+    "fixture": "Portland Trail Blazers v Memphis Grizzlies",
+    "competition": "NBA",
+    "kickoff": 1796526000,
+    "sport": "basketball",
+    "team": "Memphis Grizzlies",
+    "player": null,
+    "stat": "Points",
+    "period": "ALL",
+    "line": 117.5,
+    "over": true,
+    "alt": false,
+    "threshold": null,
+    "hits": 5,
+    "total": 11,
+    "fair": 2.2822968310144467,
+    "venue": "away",
+    "chance": null,
+    "chance_base": 0.44633126642815407,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": null,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796369158,
+  "fair": 1.4179031972238936,
+  "legs": [
+   {
+    "event_id": 17551770,
+    "fixture": "New England Revolution v Columbus Crew",
+    "competition": "MLS, Playoffs",
+    "kickoff": 1796517000,
+    "sport": "football",
+    "team": "New England Revolution",
+    "player": "Carles Gil",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1.0,
+    "hits": 29,
+    "total": 37,
+    "fair": 1.4179031972238936,
+    "venue": null,
+    "chance": 0.6981132075471698,
+    "chance_base": 0.6981132075471698,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.2758620689655173,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796369158,
+  "fair": 1.495236316913116,
+  "legs": [
+   {
+    "event_id": 17551770,
+    "fixture": "New England Revolution v Columbus Crew",
+    "competition": "MLS, Playoffs",
+    "kickoff": 1796517000,
+    "sport": "football",
+    "team": "New England Revolution",
+    "player": "Peyton Miller",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 1.5,
+    "over": true,
+    "alt": true,
+    "threshold": 2.0,
+    "hits": 19,
+    "total": 25,
+    "fair": 1.495236316913116,
+    "venue": null,
+    "chance": 0.6585365853658537,
+    "chance_base": 0.6585365853658537,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.3157894736842106,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Fixture single",
+  "sport": "football",
+  "snapshot_at": 1796369158,
+  "fair": 1.5461866356192995,
+  "legs": [
+   {
+    "event_id": 17551770,
+    "fixture": "New England Revolution v Columbus Crew",
+    "competition": "MLS, Playoffs",
+    "kickoff": 1796517000,
+    "sport": "football",
+    "team": "New England Revolution",
+    "player": "Dor Turgeman",
+    "stat": "Shots",
+    "period": "ALL",
+    "line": 1.5,
+    "over": true,
+    "alt": true,
+    "threshold": 2.0,
+    "hits": 25,
+    "total": 36,
+    "fair": 1.5461866356192995,
+    "venue": null,
+    "chance": 0.6346153846153846,
+    "chance_base": 0.6346153846153846,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.44,
+    "elo": null,
+    "book_name": null,
+    "book_price": null,
+    "book_used": null,
+    "value": null,
+    "result": null
+   }
+  ],
+  "result": null
+ },
+ {
+  "category": "Player line",
+  "sport": "football",
+  "snapshot_at": 1796369158,
+  "fair": 1.3244716967025634,
+  "legs": [
+   {
+    "event_id": 17551770,
+    "fixture": "New England Revolution v Columbus Crew",
+    "competition": "MLS, Playoffs",
+    "kickoff": 1796517000,
+    "sport": "football",
+    "team": "New England Revolution",
+    "player": "Carles Gil",
+    "stat": "Fouled",
+    "period": "ALL",
+    "line": 0.5,
+    "over": true,
+    "alt": true,
+    "threshold": 1,
+    "hits": 34,
+    "total": 37,
+    "fair": 1.3244716967025634,
+    "venue": null,
+    "chance": 0.7550180215172767,
+    "chance_base": 0.7924528301886793,
+    "exchange_p": null,
+    "exchange_back": null,
+    "chance_model": null,
+    "chance_anchored": null,
+    "exchange_kind": null,
+    "value_at_pick": null,
+    "fair_record": 1.5169713109711915,
+    "elo": null,
     "book_name": null,
     "book_price": null,
     "book_used": null,
