@@ -1,23 +1,23 @@
 # What stands out: the test behind the cards
 
-Generated 05 Dec 2026 07:21 by `matchup_notes.py`. 11,714 team league games. League cut-offs fitted on the earlier half of dates, which also decides which bands can make a card; the figure on a card comes from the later half only, each game against its own league's rate. Over = above the league's usual line (its median, rounded to the half). NBA and NFL add the history in the SofaScore cache to the reports' own 20 games a team.
+Generated 06 Dec 2026 15:33 by `matchup_notes.py`. 11,780 team league games. League cut-offs fitted on the earlier half of dates, which also decides which bands can make a card; the figure on a card comes from the later half only, each game against its own league's rate. Over = above the league's usual line (its median, rounded to the half). NBA and NFL add the history in the SofaScore cache to the reports' own 20 games a team.
 
 | Sport | Market | Games scored | Over, all games | Top 10% matchups v own league | n | Bottom 10% v own league | n |
 |---|---|---|---|---|---|---|---|
-| football | Corner kicks | 1856 | 42% | +21 pts | 258 | -10 pts | 148 |
-| football | Yellow cards | 1792 | 31% | +8 pts | 110 | -3 pts | 317 |
-| football | Goals | 1856 | 44% | +14 pts | 328 | -17 pts | 147 |
-| football | Shots on target | 1856 | 44% | +12 pts | 360 | -13 pts | 135 |
-| football | Total shots | 1856 | 52% | +18 pts | 456 | -22 pts | 75 |
-| football | Fouls | 1856 | 45% | +22 pts | 242 | -17 pts | 265 |
-| football | Match corners | 928 | 46% | +12 pts | 176 | -14 pts | 68 |
-| football | Match cards | 896 | 37% | +10 pts | 53 | -8 pts | 201 |
-| football | Match goals | 928 | 35% | +4 pts | 241 | -11 pts | 60 |
-| basketball | Points | 1552 | 46% | +29 pts | 127 | -20 pts | 336 |
-| basketball | 3 pointers | 1504 | 46% | +21 pts | 181 | -14 pts | 207 |
-| basketball | Rebounds | 1504 | 48% | +22 pts | 98 | -15 pts | 281 |
-| basketball | Assists | 1504 | 47% | +20 pts | 176 | -18 pts | 240 |
-| basketball | Match points | 776 | 45% | +24 pts | 55 | -13 pts | 204 |
+| football | Corner kicks | 1902 | 43% | +22 pts | 263 | -11 pts | 158 |
+| football | Yellow cards | 1804 | 31% | +9 pts | 114 | -3 pts | 321 |
+| football | Goals | 1902 | 44% | +12 pts | 349 | -16 pts | 148 |
+| football | Shots on target | 1902 | 45% | +13 pts | 382 | -13 pts | 139 |
+| football | Total shots | 1902 | 51% | +18 pts | 485 | -23 pts | 76 |
+| football | Fouls | 1902 | 45% | +21 pts | 262 | -18 pts | 246 |
+| football | Match corners | 951 | 45% | +10 pts | 184 | -13 pts | 74 |
+| football | Match cards | 902 | 37% | +7 pts | 53 | -7 pts | 211 |
+| football | Match goals | 951 | 37% | +6 pts | 255 | -12 pts | 58 |
+| basketball | Points | 1550 | 46% | +30 pts | 125 | -19 pts | 338 |
+| basketball | 3 pointers | 1508 | 46% | +21 pts | 181 | -14 pts | 193 |
+| basketball | Rebounds | 1508 | 48% | +22 pts | 98 | -15 pts | 275 |
+| basketball | Assists | 1508 | 47% | +20 pts | 176 | -18 pts | 246 |
+| basketball | Match points | 775 | 45% | +24 pts | 55 | -12 pts | 201 |
 | american-football | Points | 1564 | 52% | +21 pts | 199 | -20 pts | 119 |
 | american-football | Touchdowns | 1236 | 49% | +28 pts | 150 | -18 pts | 76 |
 | american-football | Net yards passing | 1236 | 48% | +12 pts | 30 | -18 pts | 154 |

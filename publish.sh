@@ -163,9 +163,6 @@ fi
 # The same prices for the pages themselves, read in the browser: match odds,
 # Betfair's player markets and Paddy Power's (markets_sidecar.py).
 "$PY" markets_sidecar.py || echo "  reports/markets.json not written (continuing)"
-# The Game state tab on every football report (gamestate_live.py): result and
-# goals from the score model, how the game goes, and the lines it backs.
-"$PY" gamestate_live.py || echo "  reports/gamestate.json not written (continuing)"
 # What stands out on each football match page (matchup_notes.py, 3 Dec 2026):
 # bettable matchups in the league's top or bottom 10%, tested out of sample.
 "$PY" matchup_notes.py || echo "  reports/matchup_notes.json not written (continuing)"
@@ -173,6 +170,8 @@ fi
 "$PY" corner_trail.py || echo "  reports/corner_trail.json not written (continuing)"
 # Why each past number was different, for the chart's hover (game_drivers.py, 3 Dec 2026).
 "$PY" game_drivers.py || echo "  reports/drivers.json not written (continuing)"
+# The Game state tab, after corner_trail.py so its net read has this run's corners (6 Dec 2026).
+"$PY" gamestate_live.py || echo "  reports/gamestate.json not written (continuing)"
 # NFL wind against Pinnacle's total, a frozen live trial (nfl_wind.py, 3 Dec 2026).
 "$PY" nfl_wind.py || echo "  NFL wind trial not updated (continuing)"
 # The Paddy Power record (pplog.py): settle what finished, log every line on

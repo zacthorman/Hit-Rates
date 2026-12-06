@@ -128,7 +128,15 @@ def plays_card(entry, meta, gs) -> str:
             sides.append(f"<div class='gs-side'><b>{esc(_short(side.get('name') or ''))}</b><div class='gs-chips'>{''.join(bits)}</div></div>")
     if sides:
         parts.append("<div class='gs-sides'>" + "".join(sides) + "</div>")
-    if st.get("lines"):
+    # 6 Dec 2026: the separate reasoning lines (box, press, shape, absences) came
+    # off. Most were untested and each shaded the numbers on its own, so they could
+    # contradict each other. net_read_html() puts every tested effect into one
+    # ledger per side instead, with its measured size.
+    try:
+        parts.append(net_read_html(entry, meta))
+    except Exception as exc:  # noqa: BLE001
+        parts.append(f"<p class='sub'>Net read unavailable ({esc(str(exc))})</p>")
+    if False and st.get("lines"):
         evs = st.get("evidence") or [None] * len(st["lines"])
         label = {"tested": "Tested", "partly": "Partly tested", "untested": "Not tested yet"}
         items = "".join(
@@ -139,6 +147,100 @@ def plays_card(entry, meta, gs) -> str:
         parts.append(f"<details class='gs-why'><summary>Why</summary><ol>{items}</ol></details>")
     parts.append("</section>")
     return "".join(parts)
+
+
+# Measured on 14,306 team-games from the cache (6 Dec 2026, Claude outputs/Hit Rates
+# Paper Trail): per missing regular starter (started 6+ of the last 10), rate
+# multipliers on top of the matchup averages. Real but small: adding them did not
+# improve forecasts on unseen games, so the page says so.
+ABSENCE = {"att_goals": 0.987, "opp_def_shots": 1.013, "opp_def_goals": 1.045}
+NET_STYLE = ("<style>.gs-nt{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 4px}"
+             ".gs-nt th,.gs-nt td{padding:6px 4px;border-bottom:1px solid rgba(127,127,127,.2);text-align:left;vertical-align:top}"
+             ".gs-nt th{font-weight:500;font-size:12px;opacity:.7}.gs-nt .n{text-align:right;white-space:nowrap}"
+             ".gs-net{margin:10px 0 14px}.gs-nt .gs-chip{margin:0 4px 4px 0;display:inline-block}</style>")
+
+
+def _avg(recs, key, field="stats"):
+    vals = []
+    for r in recs[-10:]:
+        v = r.get(key) if key in ("goals_for", "goals_against") else ((r.get(field) or {}).get("ALL") or {}).get(key)
+        if isinstance(v, (int, float)):
+            vals.append(float(v))
+    return sum(vals) / len(vals) if len(vals) >= 5 else None
+
+
+def _regulars_out(entry, t, recs):
+    import context
+    ab = context.absences(entry, t, "home" if t == 0 else "away", recs)
+    out = [a for a in ab if str(a.get("status") or "").startswith("Out") and a.get("of") and a["starts"] >= 6]
+    return [a for a in out if a.get("pos") in ("F", "M")], [a for a in out if a.get("pos") in ("D", "G")]
+
+
+def _chip(txt, m):
+    return f"<span class='gs-chip soft'>{esc(txt)} {'+' if m >= 1 else '&minus;'}{abs(m - 1) * 100:.0f}%</span>"
+
+
+def net_read_html(entry, meta) -> str:
+    """One ledger per side for shots, goals and corners: the side's own average, what
+    the opponent allows (the matchup, tested in matchup_notes.py), the corner trail
+    (tested in corner_trail.py) and missing regular starters at their measured size.
+    Every adjustment is netted into one number, so nothing can point both ways."""
+    import context
+    teams = entry.get("teams") or []
+    if len(teams) < 2:
+        return ""
+    kick = (entry.get("fixture") or {}).get("kickoff")
+    R = [context.records(entry, t, kick) for t in (0, 1)]
+    outs = [_regulars_out(entry, t, R[t]) for t in (0, 1)]
+    try:
+        tj = json.loads((ROOT / "reports" / "corner_trail.json").read_text(encoding="utf-8"))
+        trail = (tj.get("events") or {}).get(str(meta["id"])) if (tj.get("test") or {}).get("lo", 0) > 0 else None
+    except (OSError, ValueError):
+        trail = None
+    names = [_short(t.get("name") or "") for t in teams[:2]]
+    blocks = []
+    for t in (0, 1):
+        o = 1 - t
+        att_out, def_out = outs[t]
+        opp_def_out = outs[o][1]
+        plural = lambda n, w: f"{n} {w}{'s' if n != 1 else ''}"  # noqa: E731
+        shot_adj = [(f"{names[o]}: {plural(len(opp_def_out), 'regular defender')} out",
+                     ABSENCE["opp_def_shots"] ** len(opp_def_out))] if opp_def_out else []
+        goal_adj = ([(f"{plural(len(att_out), 'regular attacker')} out", ABSENCE["att_goals"] ** len(att_out))]
+                    if att_out else []) + ([(f"{names[o]}: {plural(len(opp_def_out), 'regular defender')} out",
+                                             ABSENCE["opp_def_goals"] ** len(opp_def_out))] if opp_def_out else [])
+        rows = []
+        for label, own, allow, adj in (("Shots", _avg(R[t], "Total shots"), _avg(R[o], "Total shots", "against"), shot_adj),
+                                       ("Goals", _avg(R[t], "goals_for"), _avg(R[o], "goals_against"), goal_adj)):
+            if own is None or allow is None:
+                continue
+            mult = 1.0
+            for _, m in adj:
+                mult *= m
+            chips = "".join(_chip(txt, m) for txt, m in adj) or "<span class='sub'>nothing measurable</span>"
+            rows.append(f"<tr><td>{label}</td><td class='n'>{own:.1f}</td><td class='n'>{allow:.1f}</td>"
+                        f"<td>{chips}</td><td class='n'><b>{(own + allow) / 2 * mult:.1f}</b></td></tr>")
+        if trail and t < len(trail):
+            c = trail[t]
+            top = sorted(c.get("drivers") or [], key=lambda d: -abs(d.get("effect") or 0))[:2]
+            chips = "".join(_chip(f"{d['label']} {d['value']:.0f}", 1 + (d.get("effect") or 0)) for d in top)
+            rows.append(f"<tr><td>Corners</td><td class='n' colspan='2'>averages alone {c['mu_avg']:.1f}</td>"
+                        f"<td>{chips}</td><td class='n'><b>{c['mu_trail']:.1f}</b></td></tr>")
+        if rows:
+            gone = ", ".join(a["name"] for a in (att_out + def_out)[:5])
+            blocks.append(f"<div class='gs-net'><b>{esc(names[t])}</b><table class='gs-nt'><thead><tr><th></th>"
+                          f"<th class='n'>Their average</th><th class='n'>{esc(names[o])} allow</th><th>Adjusted for</th>"
+                          f"<th class='n'>Expected</th></tr></thead><tbody>{''.join(rows)}</tbody></table>"
+                          + (f"<p class='sub'>Regular starters out: {esc(gone)}.</p>" if gone else "") + "</div>")
+    if not blocks:
+        return ""
+    return (NET_STYLE + "<details class='gs-why' open><summary>The net read</summary>" + "".join(blocks)
+            + "<p class='sub'>Expected is the side's last-10 average and what the opponent allows, averaged (the "
+              "matchup, tested out of sample), then each adjustment at its measured size, all in one number. "
+              "Corners use the box-touch and clearance trail, shown only while it keeps beating the averages on "
+              "unseen games. Missing regular starters were measured on 14,306 team-games: real but small, and they "
+              "did not improve forecasts on unseen games, so read them as a nudge. Untested tactical reads are "
+              "left out.</p></details>")
 
 
 def leans_card(meta, gs) -> str:
