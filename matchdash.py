@@ -224,16 +224,14 @@ DASH_JS = r"""
           <div class="d-tiles" id="d-tiles"></div>
           <div class="d-fig" id="d-fig"><svg id="d-chart" role="img" aria-label="Line chart of the selected stat"></svg><div class="d-tip" id="d-tip"></div></div>
           <p class="d-cap" id="d-cap"></p></div></div></section>
-    <section class="d-sec" style="padding-bottom:40px"><div class="d-head"><h2>Lines to look at</h2><p>Where the game state lifts a line most above its record</p></div>
-      <div class="d-bets" id="d-bets"></div>
-      <p class="d-foot">Fair price is what the chance is worth: take a line only at that price or longer. On the record, the site's picks taken at whatever Paddy Power offers have lost money.</p></section>`;
+    <div style="height:40px"></div>`;
   const $ = id => document.getElementById(id);
   const press = (id, v) => [...$(id).children].forEach(x => x.setAttribute("aria-pressed", x.dataset.v === String(v)));
 
   const legacyTab = t => { const b = document.querySelector(`.tabs [data-tab="${t}"]`); return !!b && !b.hidden; };
   function tabs() {
     tabsEl.hidden = false;
-    tabsEl.innerHTML = [["stats", "Stats"], ["lineups", "Line-ups"], ["gamestate", "Game state"]].filter(([v]) => v === "stats" || legacyTab(v))
+    tabsEl.innerHTML = [["stats", "Stats"], ["value", "Value"], ["lineups", "Line-ups"], ["gamestate", "Game state"]].filter(([v]) => v === "stats" || legacyTab(v))
       .map(([v, l]) => `<button type="button" data-v="${v}" role="tab" aria-selected="${S.view === v}">${l}</button>`).join("");
   }
   function showView(v) {
@@ -458,14 +456,6 @@ DASH_JS = r"""
   $("d-fig").addEventListener("pointerdown", hover);
   $("d-fig").addEventListener("pointerleave", unhover);
 
-  function bets() {
-    const ev = gsEv(), B = (ev && ev.backs) || [];
-    $("d-bets").innerHTML = !B.length
-      ? `<div class="d-bhead">${SPORT !== "football" ? "Game state lines are football only for now." : ev ? "Nothing the game state lifts for this match." : "The game state is written for games in the next four days."}</div>`
-      : `<div class="d-brow d-bhead"><span>Line</span><span class="sh">Record → this game</span><span class="ch" style="font:inherit">Chance</span><span class="fair">Fair price</span></div>` +
-        B.slice(0, 6).map(b => `<div class="d-brow"><span class="nm">${esc(b.line)}<small>record ${esc(b.rec)}</small></span><span class="sh d-num">${b.from}% → ${b.to}%</span><span class="ch d-num ${rc(b.to / 100)}">${b.to}%</span><span class="fair d-num">${Number(b.fair).toFixed(2)}<small>or longer</small></span></div>`).join("");
-  }
-
   const hasHalves = () => [0, 1].some(i => recs(i).some(r => (r.stats || {})["1ST"]));
   function modeUI() {
     const ps = pstatList();
@@ -474,7 +464,7 @@ DASH_JS = r"""
     if (!hasHalves() && S.period !== "ALL") S.period = "ALL";
     $("d-period").hidden = S.mode !== "team" || !hasHalves(); $("d-venue").hidden = S.mode !== "team"; $("d-pstat").hidden = S.mode !== "player";
     press("d-mode", S.mode); press("d-last", S.last); press("d-venue", S.venue); press("d-period", S.period); press("d-pstat", S.pstat); }
-  function all() { modeUI(); outlook(); notes(); who(); rail(); panel(); bets(); modeUI(); picker(); }
+  function all() { modeUI(); outlook(); notes(); who(); rail(); panel(); modeUI(); picker(); }
   function onFixture() { S.line = null; S.player = null; S.who = "both"; tabs(); all(); }
 
   const seg = (id, cb) => $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cb(b.dataset.v); modeUI(); });
@@ -550,7 +540,7 @@ DASH_JS = r"""
       .then(j => { TRAILS = j; if (NOTES) notes(); }).catch(() => {});
   }
   let tries = 0;
-  const wait = setInterval(() => { tries++; if (gsEv() || tries > 40) { clearInterval(wait); outlook(); bets(); } }, 500);
+  const wait = setInterval(() => { tries++; if (gsEv() || tries > 40) { clearInterval(wait); outlook(); } }, 500);
 
   tabs(); showView("stats"); all();
 })();
