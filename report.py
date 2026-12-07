@@ -164,6 +164,9 @@ h1 { font-size: 30px; font-weight: 680; margin: 0 0 5px; letter-spacing: -0.015e
 }
 
 .seg { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.pp-sortbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; }
+.pp-sortbar .seg { overflow-x: auto; max-width: 100%; }
+.pp-sortbar .seg button { white-space: nowrap; }
 .seg button {
   border: 0; background: var(--control-bg); color: var(--text-secondary);
   font: inherit; font-size: 13px; padding: 6px 13px; cursor: pointer;
@@ -7490,6 +7493,27 @@ function teamGateNote() {
    with the same ppValued() the profiles use and sorted into take,
    acceptable and avoid. Where both books price the same line, the better
    price is the one shown. */
+/* Sorting the Value lists (7 Dec 2026). Click a sort to use it, click it again
+   to flip the order. Kept for the visit, so it survives a fixture change. */
+let VALUE_SORT = { key: "edge", dir: -1 };
+const VALUE_SORTS = [["edge", "Edge"], ["p", "Our chance"], ["l10", "Last 10"], ["l5", "Last 5"], ["price", "Price"]];
+function valueSortKey(v, key) {
+  if (key === "l10") return v.n ? v.k / v.n : -1;
+  if (key === "l5") return v.n5 ? v.k5 / v.n5 : -1;
+  return v[key] == null ? -1 : v[key];
+}
+function valueSorted(list) {
+  const { key, dir } = VALUE_SORT;
+  return list.slice().sort((a, b) => dir * (valueSortKey(a, key) - valueSortKey(b, key)) || (b.edge - a.edge));
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-vsort]");
+  if (!b) return;
+  const key = b.dataset.vsort;
+  VALUE_SORT = VALUE_SORT.key === key ? { key, dir: -VALUE_SORT.dir } : { key, dir: -1 };
+  valueView();
+});
+
 function valueView() {
   const el = document.getElementById("valuetab");
   if (!el) return;
@@ -7522,6 +7546,10 @@ function valueView() {
   groups.take = capPerPlayer(groups.take, capSeen);
   groups.ok = capPerPlayer(groups.ok, capSeen);
   const capped = beforeCap - groups.take.length - groups.ok.length;
+  groups.take = valueSorted(groups.take);
+  groups.ok = valueSorted(groups.ok);
+  const sortBar = `<div class="pp-sortbar"><span class="note" style="margin:0">Sort by</span><div class="seg">${VALUE_SORTS.map(([k, l]) =>
+    `<button type="button" data-vsort="${k}" aria-pressed="${VALUE_SORT.key === k}">${l}${VALUE_SORT.key === k ? (VALUE_SORT.dir < 0 ? " &darr;" : " &uarr;") : ""}</button>`).join("")}</div></div>`;
   const when = srcs.map(s => m[s].at
     ? `${BOOKS[s]} ${new Date(m[s].at * 1000).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit" })}`
     : BOOKS[s]).join(" &middot; ");
@@ -7538,7 +7566,8 @@ function valueView() {
   el.innerHTML = `<p class="note">Prices from ${when}. Each line is our chance against the better of the two prices.${oppNote} Prices move: check before betting.</p>`
     + teamNewsHtml()
     + teamValueHtml()
-    + (block("Take", groups.take, "More likely than not, and the price beats our chance by 5% or more, on a record of five games or more. Biggest edge first, one line per player across Take and Acceptable.")
+    + sortBar
+    + (block("Take", groups.take, "More likely than not, and the price beats our chance by 5% or more, on a record of five games or more. One line per player across Take and Acceptable.")
        || `<div class="pp-section">Take</div><p class="note">Nothing to take on this game at the current prices.</p>`)
     + block("Acceptable", groups.ok, "More likely than not and close to a fair price, or value we cannot fully vouch for: a thin record or the card estimate. Fine as part of a slip, not on its own.")
     + `<p class="note">Left off: ${groups.long.length} long shot${groups.long.length === 1 ? "" : "s"} (under 50% by our numbers), ${groups.avoid.length} line${groups.avoid.length === 1 ? "" : "s"} priced worse than our chance${groups.stale.length ? `, ${groups.stale.length} on a record mostly from before the player's last long break (marked "Old record" on his profile)` : ""}${capped ? ` and ${capped} more line${capped === 1 ? "" : "s"} on players already listed` : ""}. Every line is still on each player's profile.</p>`;

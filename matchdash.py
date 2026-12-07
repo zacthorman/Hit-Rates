@@ -52,6 +52,13 @@ body.hr-dash.hr-on-stats .panel { display: none !important; }
 #hrdash .d-big b { font-size:34px; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
 #hrdash .d-big span { color:var(--d-mu); font-size:13.5px; }
 #hrdash .d-note p { margin:0; font-size:13.5px; color:var(--d-mu); } #hrdash .d-note p b { color:var(--d-ink); font-weight:600; }
+#hrdash .d-odds { display:flex; flex-direction:column; gap:7px; }
+#hrdash .d-oddsrow { display:flex; align-items:center; gap:10px; }
+#hrdash .d-oddsrow b { font-size:34px; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
+#hrdash .d-badge { font-size:12px; font-weight:600; border:1px solid; border-radius:999px; padding:2px 8px; }
+#hrdash .d-dots { display:flex; gap:5px; }
+#hrdash .d-dots i { width:12px; height:12px; border-radius:50%; display:block; }
+#hrdash .d-plain { font-size:13px; color:var(--d-mu); } #hrdash .d-plain b { color:var(--d-ink); font-weight:600; }
 #hrdash .d-rank { position:relative; height:4px; background:var(--d-soft); border-radius:2px; }
 #hrdash .d-rank i { position:absolute; top:-3px; width:10px; height:10px; border-radius:50%; border:2px solid var(--d-bg); transform:translateX(-50%); }
 #hrdash .d-rank-l { display:flex; justify-content:space-between; font-size:11.5px; color:var(--d-fa); margin-top:6px; }
@@ -273,10 +280,27 @@ DASH_JS = r"""
         : `${esc(short(n.team))} average <b class="d-num">${n.a.toFixed(1)}</b>, and teams facing ${esc(short(n.opp))} average <b class="d-num">${n.b.toFixed(1)}</b>.`;
       const rk = hi ? `Higher than ${Math.min(99, Math.round(n.pct * 100))}% of ${comp} matchups` : `Lower than ${Math.min(99, Math.round((1 - n.pct) * 100))}% of ${comp} matchups`;
       return `<button type="button" class="d-note" data-i="${i}"><span class="mk"><i class="d-sw" style="background:${col}"></i>${who} · ${esc(n.label)}</span>
-        <h3>${mkt}</h3><div class="d-big"><b>${pct(rate)}</b><span>in similar games<br>v ${pct(base)} in all games</span></div><p>${why}</p>
+        <h3>${mkt}</h3>${oddsBlock(rate, base)}<p>${why}</p>
         <div><div class="d-rank"><i style="left:${(n.pct * 100).toFixed(1)}%;background:${col}"></i></div><div class="d-rank-l"><span>Lowest</span><span>Highest</span></div><div class="d-rk">${rk}</div></div>
         <small>${n.n} similar past games, scored out of sample</small></button>`;
     }).join("") + T;
+  }
+
+  /* What a card's percentage means, in plain terms (7 Dec 2026): out of 10 games
+     like this, how many the bet landed in, against normal; the colour says how
+     likely the bet is (green 65%+, amber 50 to 64%, grey under 50%); the badge
+     says how far this game sits from normal; the fair price is the smallest odds
+     worth taking on this evidence alone. */
+  function oddsBlock(rate, base) {
+    const of10 = Math.round(rate * 10), norm = Math.round(base * 10), lift = Math.round((rate - base) * 100);
+    const tone = rate >= 0.65 ? "var(--d-up)" : rate >= 0.5 ? "#c88a04" : "var(--d-fa)";
+    const strength = Math.abs(lift) >= 20 ? "Strong signal" : Math.abs(lift) >= 12 ? "Clear signal" : "Slight signal";
+    const dots = Array.from({ length: 10 }, (_, k) => `<i style="background:${k < of10 ? tone : "var(--d-line)"}${k === norm - 1 ? ";box-shadow:0 0 0 2px var(--d-bg),0 0 0 3px var(--d-mu)" : ""}"></i>`).join("");
+    const fair = rate > 0.02 ? (1 / rate).toFixed(2) : "–";
+    return `<div class="d-odds"><div class="d-oddsrow"><b style="color:${tone}">${pct(rate)}</b><span class="d-badge" style="color:${tone};border-color:${tone}">${strength}</span></div>
+      <div class="d-dots" aria-hidden="true">${dots}</div>
+      <div class="d-plain">Landed in about <b>${of10} of every 10</b> games like this, against <b>${norm} in 10</b> normally (ringed dot).${rate < 0.5 ? " Still less likely than not." : ""}</div>
+      <div class="d-plain">Fair price <b class="d-num">${fair}</b>: worth backing only at these odds or bigger. Check the price in Value.</div></div>`;
   }
 
   /* NFL wind (nfl_wind.py forecast; nflverse 2017-24 test): in open-air games with
