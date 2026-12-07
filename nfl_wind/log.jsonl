@@ -1,0 +1,7 @@
+{"id": "16184673", "game": "Jacksonville Jaguars at Chicago Bears", "kickoff": 1796580000, "t": 1796572761.6408598, "kind": "rule", "wind": 10.0, "gust": 18.1, "temp": 49.9, "total": 42.5, "p_over": 0.509, "result": null}
+{"id": "16184686", "game": "Cincinnati Bengals at Cleveland Browns", "kickoff": 1796580000, "t": 1796572761.6408598, "kind": "rule", "wind": 14.2, "gust": 27.7, "temp": 61.2, "total": 39.5, "p_over": 0.4931, "result": null}
+{"id": "16184679", "game": "Los Angeles Chargers at Tampa Bay Buccaneers", "kickoff": 1796580000, "t": 1796572761.6408598, "kind": "calm", "wind": 8.9, "gust": 12.8, "temp": 79.6, "total": 41.5, "p_over": 0.5092, "result": null}
+{"id": "16184683", "game": "Washington Commanders at Tennessee Titans", "kickoff": 1796580000, "t": 1796572761.6408598, "kind": "calm", "wind": 9.5, "gust": 24.6, "temp": 71.2, "total": 41.5, "p_over": 0.5023, "result": null}
+{"id": "16184680", "game": "San Francisco 49ers at New York Giants", "kickoff": 1796580000, "t": 1796572761.6408598, "kind": "calm", "wind": 5.6, "gust": 15.4, "temp": 45.0, "total": 47.5, "p_over": 0.4977, "result": null}
+{"id": "16184711", "game": "Buffalo Bills at New England Patriots", "kickoff": 1796592300, "t": 1796582684.4068742, "kind": "calm", "wind": 5.4, "gust": 11.0, "temp": 39.5, "total": 44.5, "p_over": 0.5, "result": null}
+{"id": "16184681", "game": "Miami Dolphins at Denver Broncos", "kickoff": 1796591100, "t": 1796582684.4068742, "kind": "calm", "wind": 2.2, "gust": 7.6, "temp": 35.2, "total": 37.0, "p_over": 0.4977, "result": null}

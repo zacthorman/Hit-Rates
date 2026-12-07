@@ -17020,7 +17020,7 @@
   "period": "ALL",
   "line": 1.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796573046.338651
  },
  "16434123": {
   "event_id": 16434123,
@@ -17037,7 +17037,7 @@
   "period": "ALL",
   "line": 1.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796574385.7925131
  },
  "16363708": {
   "event_id": 16363708,
@@ -17046,15 +17046,15 @@
   "sport": "football",
   "kickoff": 1796574600,
   "selection": "Sandro Tonali 1+ fouls",
-  "chance": 0.6410909538338456,
-  "fair": 1.751368977845083,
+  "chance": 0.6411032018253361,
+  "fair": 1.751293844704018,
   "team": "Tottenham Hotspur",
   "player": "Sandro Tonali",
   "stat": "Fouls",
   "period": "ALL",
   "line": 0.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796574385.7925131
  },
  "17551766": {
   "event_id": 17551766,
@@ -17062,16 +17062,16 @@
   "competition": "MLS, Playoffs",
   "sport": "football",
   "kickoff": 1796576400,
-  "selection": "Tom Barlow 1+ shots",
-  "chance": 0.7644278416276731,
-  "fair": 1.4792994774654507,
-  "team": "FC Cincinnati",
-  "player": "Tom Barlow",
+  "selection": "Idan Toklomati 2+ shots",
+  "chance": 0.6606779934594913,
+  "fair": 1.880477120224098,
+  "team": "Charlotte FC",
+  "player": "Idan Toklomati",
   "stat": "Shots",
   "period": "ALL",
-  "line": 0.5,
+  "line": 1.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796575084.812605
  },
  "16285113": {
   "event_id": 16285113,
@@ -17080,7 +17080,7 @@
   "sport": "football",
   "kickoff": 1796576400,
   "selection": "Francisco Concei\u00e7\u00e3o 2+ shots",
-  "chance": 0.716272720342345,
+  "chance": 0.710872720342345,
   "fair": 1.6254157723121965,
   "team": "Juventus",
   "player": "Francisco Concei\u00e7\u00e3o",
@@ -17088,7 +17088,7 @@
   "period": "ALL",
   "line": 1.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796575084.812605
  },
  "16462498": {
   "event_id": 16462498,
@@ -17096,16 +17096,16 @@
   "competition": "LaLiga",
   "sport": "football",
   "kickoff": 1796578200,
-  "selection": "Enes \u00dcnal 1+ shots",
-  "chance": 0.7175592343634131,
-  "fair": 1.5953582255340504,
+  "selection": "Mart\u00edn Satriano 2+ shots",
+  "chance": 0.741900905655923,
+  "fair": 1.8789608851549233,
   "team": "Getafe",
-  "player": "Enes \u00dcnal",
+  "player": "Mart\u00edn Satriano",
   "stat": "Shots",
   "period": "ALL",
-  "line": 0.5,
+  "line": 1.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796577883.464303
  },
  "16184673": {
   "event_id": 16184673,
@@ -17113,16 +17113,16 @@
   "competition": "NFL",
   "sport": "american-football",
   "kickoff": 1796580000,
-  "selection": "Rome Odunze 40+ rushing and receiving yards",
+  "selection": "Rome Odunze 40+ receiving yards",
   "chance": 0.6813814478296807,
   "fair": 1.4676067321544712,
   "team": "Chicago Bears",
   "player": "Rome Odunze",
-  "stat": "Rushing and receiving yards",
+  "stat": "Receiving yards",
   "period": "ALL",
   "line": 39.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796577883.464303
  },
  "16184686": {
   "event_id": 16184686,
@@ -17139,7 +17139,7 @@
   "period": "ALL",
   "line": 0.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796577883.464303
  },
  "16184679": {
   "event_id": 16184679,
@@ -17147,16 +17147,16 @@
   "competition": "NFL",
   "sport": "american-football",
   "kickoff": 1796580000,
-  "selection": "Tez Johnson 1+ receiving receptions",
-  "chance": 0.6895549065079023,
-  "fair": 1.450210839720187,
+  "selection": "Baker Mayfield 1+ passing touchdowns",
+  "chance": 0.6707839075029913,
+  "fair": 1.490793068847646,
   "team": "Tampa Bay Buccaneers",
-  "player": "Tez Johnson",
-  "stat": "Receiving receptions",
+  "player": "Baker Mayfield",
+  "stat": "Passing touchdowns",
   "period": "ALL",
   "line": 0.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796577883.464303
  },
  "16184683": {
   "event_id": 16184683,
@@ -17173,7 +17173,7 @@
   "period": "ALL",
   "line": 24.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796577883.464303
  },
  "16184680": {
   "event_id": 16184680,
@@ -17182,15 +17182,15 @@
   "sport": "american-football",
   "kickoff": 1796580000,
   "selection": "Christian McCaffrey 1+ anytime touchdown",
-  "chance": 0.6991241486233136,
-  "fair": 1.43036111965115,
+  "chance": 0.674806419865556,
+  "fair": 1.4819064705982397,
   "team": "San Francisco 49ers",
   "player": "Christian McCaffrey",
   "stat": "Anytime touchdown",
   "period": "ALL",
   "line": 0.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796577883.464303
  },
  "16184678": {
   "event_id": 16184678,
@@ -17198,16 +17198,16 @@
   "competition": "NFL",
   "sport": "american-football",
   "kickoff": 1796580000,
-  "selection": "Bijan Robinson 70+ rushing yards",
-  "chance": 0.6981556551813011,
-  "fair": 1.4323453410118325,
-  "team": "Atlanta Falcons",
-  "player": "Bijan Robinson",
-  "stat": "Rushing yards",
+  "selection": "Jahmyr Gibbs 1+ anytime touchdown",
+  "chance": 0.7452041259213792,
+  "fair": 1.3419142020497916,
+  "team": "Detroit Lions",
+  "player": "Jahmyr Gibbs",
+  "stat": "Anytime touchdown",
   "period": "ALL",
-  "line": 69.5,
+  "line": 0.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796577883.464303
  },
  "16184677": {
   "event_id": 16184677,
@@ -17215,16 +17215,16 @@
   "competition": "NFL",
   "sport": "american-football",
   "kickoff": 1796580000,
-  "selection": "Chris Brooks 1+ receiving receptions",
-  "chance": 0.6825167407536104,
-  "fair": 1.4651655267764365,
-  "team": "Green Bay Packers",
-  "player": "Chris Brooks",
-  "stat": "Receiving receptions",
+  "selection": "Juwan Johnson 30+ receiving yards",
+  "chance": 0.6332144356746973,
+  "fair": 1.5792438448351047,
+  "team": "New Orleans Saints",
+  "player": "Juwan Johnson",
+  "stat": "Receiving yards",
   "period": "ALL",
-  "line": 0.5,
+  "line": 29.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796577883.464303
  },
  "16311031": {
   "event_id": 16311031,
@@ -17233,15 +17233,15 @@
   "sport": "football",
   "kickoff": 1796586300,
   "selection": "Amine Gouiri 2+ shots",
-  "chance": 0.7828700441050511,
-  "fair": 1.7001007313323762,
+  "chance": 0.782868280566606,
+  "fair": 1.7001517051617945,
   "team": "Olympique de Marseille",
   "player": "Amine Gouiri",
   "stat": "Shots",
   "period": "ALL",
   "line": 1.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796584977.141731
  },
  "16285112": {
   "event_id": 16285112,
@@ -17250,15 +17250,15 @@
   "sport": "football",
   "kickoff": 1796586300,
   "selection": "Gon\u00e7alo Ramos 2+ shots",
-  "chance": 0.745798638583981,
-  "fair": 1.916860449387043,
+  "chance": 0.745796143281565,
+  "fair": 1.9169521400164369,
   "team": "AC Milan",
   "player": "Gon\u00e7alo Ramos",
   "stat": "Shots",
   "period": "ALL",
   "line": 1.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796584977.141731
  },
  "16462491": {
   "event_id": 16462491,
@@ -17266,16 +17266,16 @@
   "competition": "LaLiga",
   "sport": "football",
   "kickoff": 1796587200,
-  "selection": "Juli\u00e1n Alvarez 1+ shots on target",
-  "chance": 0.7939,
-  "fair": 1.4851027663786671,
+  "selection": "Alex Baena 1+ shots",
+  "chance": 0.767460185441831,
+  "fair": 1.4452530118789315,
   "team": "Atl\u00e9tico Madrid",
-  "player": "Juli\u00e1n Alvarez",
-  "stat": "Shots on target",
+  "player": "Alex Baena",
+  "stat": "Shots",
   "period": "ALL",
   "line": 0.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796587064.7697742
  },
  "17551771": {
   "event_id": 17551771,
@@ -17283,16 +17283,16 @@
   "competition": "MLS, Playoffs",
   "sport": "football",
   "kickoff": 1796589000,
-  "selection": "FC Dallas over 12.5 total shots",
-  "chance": 0.6788901418555218,
-  "fair": 1.7767445406339362,
+  "selection": "Joaqu\u00edn Valiente 1+ shots",
+  "chance": 0.758910185441831,
+  "fair": 1.4452530118789315,
   "team": "FC Dallas",
-  "player": null,
-  "stat": "Total shots",
+  "player": "Joaqu\u00edn Valiente",
+  "stat": "Shots",
   "period": "ALL",
-  "line": 12.5,
+  "line": 0.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796588054.02633
  },
  "17652333": {
   "event_id": 17652333,
@@ -17302,14 +17302,14 @@
   "kickoff": 1796589000,
   "selection": "Houston Rockets under 115.5 points",
   "chance": 0.47909999999999997,
-  "fair": 2.2852929156723656,
+  "fair": 2.2845466441594557,
   "team": "Houston Rockets",
   "player": null,
   "stat": "Points",
   "period": "ALL",
   "line": 115.5,
   "over": false,
-  "written": 1796571426.764402
+  "written": 1796588054.02633
  },
  "16184681": {
   "event_id": 16184681,
@@ -17317,16 +17317,16 @@
   "competition": "NFL",
   "sport": "american-football",
   "kickoff": 1796591100,
-  "selection": "Pat Bryant 30+ rushing and receiving yards",
-  "chance": 0.6707839075029913,
-  "fair": 1.490793068847646,
+  "selection": "Pat Bryant 30+ receiving yards",
+  "chance": 0.670799214289002,
+  "fair": 1.490759050843443,
   "team": "Denver Broncos",
   "player": "Pat Bryant",
-  "stat": "Rushing and receiving yards",
+  "stat": "Receiving yards",
   "period": "ALL",
   "line": 29.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796590313.431781
  },
  "16184684": {
   "event_id": 16184684,
@@ -17335,15 +17335,15 @@
   "sport": "american-football",
   "kickoff": 1796591100,
   "selection": "Trey McBride 7+ receiving receptions",
-  "chance": 0.6707839075029913,
-  "fair": 1.490793068847646,
+  "chance": 0.670799214289002,
+  "fair": 1.490759050843443,
   "team": "Arizona Cardinals",
   "player": "Trey McBride",
   "stat": "Receiving receptions",
   "period": "ALL",
   "line": 6.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796590313.431781
  },
  "16184711": {
   "event_id": 16184711,
@@ -17351,16 +17351,16 @@
   "competition": "NFL",
   "sport": "american-football",
   "kickoff": 1796592300,
-  "selection": "Keon Coleman 1+ receiving receptions",
-  "chance": 0.7006431919756053,
-  "fair": 1.4272599968898543,
+  "selection": "Khalil Shakir 30+ receiving yards",
+  "chance": 0.6614097495434897,
+  "fair": 1.5119220735560792,
   "team": "Buffalo Bills",
-  "player": "Keon Coleman",
-  "stat": "Receiving receptions",
+  "player": "Khalil Shakir",
+  "stat": "Receiving yards",
   "period": "ALL",
-  "line": 0.5,
+  "line": 29.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796590313.431781
  },
  "16184682": {
   "event_id": 16184682,
@@ -17368,16 +17368,16 @@
   "competition": "NFL",
   "sport": "american-football",
   "kickoff": 1796592300,
-  "selection": "Tommy Tremble 1+ receiving receptions",
-  "chance": 0.7458270692902951,
-  "fair": 1.3407933838491108,
+  "selection": "Mitchell Evans 1+ receiving receptions",
+  "chance": 0.6332266543071342,
+  "fair": 1.5792133720179276,
   "team": "Carolina Panthers",
-  "player": "Tommy Tremble",
+  "player": "Mitchell Evans",
   "stat": "Receiving receptions",
   "period": "ALL",
   "line": 0.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796590313.431781
  },
  "17652334": {
   "event_id": 17652334,
@@ -17387,14 +17387,14 @@
   "kickoff": 1796594400,
   "selection": "Utah Jazz over 107.5 points",
   "chance": 0.6188,
-  "fair": 1.4403110583952785,
+  "fair": 1.4403601136808548,
   "team": "Utah Jazz",
   "player": null,
   "stat": "Points",
   "period": "ALL",
   "line": 107.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796587064.7697742
  },
  "17652314": {
   "event_id": 17652314,
@@ -17404,14 +17404,14 @@
   "kickoff": 1796598000,
   "selection": "New York Knicks over 107.5 points",
   "chance": 0.6570666666666667,
-  "fair": 1.4542913551953927,
+  "fair": 1.454365016982362,
   "team": "New York Knicks",
   "player": null,
   "stat": "Points",
   "period": "ALL",
   "line": 107.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796588054.02633
  },
  "17652335": {
   "event_id": 17652335,
@@ -17421,14 +17421,14 @@
   "kickoff": 1796598000,
   "selection": "Cleveland Cavaliers under 113.5 points",
   "chance": 0.4783166666666666,
-  "fair": 2.0061210063221635,
+  "fair": 2.005712745564468,
   "team": "Cleveland Cavaliers",
   "player": null,
   "stat": "Points",
   "period": "ALL",
   "line": 113.5,
   "over": false,
-  "written": 1796571426.764402
+  "written": 1796588054.02633
  },
  "17551769": {
   "event_id": 17551769,
@@ -17437,14 +17437,65 @@
   "sport": "football",
   "kickoff": 1796599800,
   "selection": "Cheick Tidiane Sabaly 1+ shots",
-  "chance": 0.7462098887940354,
-  "fair": 1.4827822839160925,
+  "chance": 0.7462060090561147,
+  "fair": 1.482799344431966,
   "team": "Vancouver Whitecaps",
   "player": "Cheick Tidiane Sabaly",
   "stat": "Shots",
   "period": "ALL",
   "line": 0.5,
   "over": true,
-  "written": 1796571426.764402
+  "written": 1796592644.4786298
+ },
+ "17652317": {
+  "event_id": 17652317,
+  "fixture": "Oklahoma City Thunder v Los Angeles Lakers",
+  "competition": "NBA",
+  "sport": "basketball",
+  "kickoff": 1796601600,
+  "selection": "Los Angeles Lakers over 113.5 points",
+  "chance": 0.52355,
+  "fair": 1.7292503827479118,
+  "team": "Los Angeles Lakers",
+  "player": null,
+  "stat": "Points",
+  "period": "ALL",
+  "line": 113.5,
+  "over": true,
+  "written": 1796590313.431781
+ },
+ "17652326": {
+  "event_id": 17652326,
+  "fixture": "Minnesota Timberwolves v Los Angeles Clippers",
+  "competition": "NBA",
+  "sport": "basketball",
+  "kickoff": 1796601600,
+  "selection": "Los Angeles Clippers under 111.5 points",
+  "chance": 0.6824833333333333,
+  "fair": 1.3021833101464844,
+  "team": "Los Angeles Clippers",
+  "player": null,
+  "stat": "Points",
+  "period": "ALL",
+  "line": 111.5,
+  "over": false,
+  "written": 1796590313.431781
+ },
+ "16184688": {
+  "event_id": 16184688,
+  "fixture": "Pittsburgh Steelers v Houston Texans",
+  "competition": "NFL",
+  "sport": "american-football",
+  "kickoff": 1796606400,
+  "selection": "Woody Marks 1+ receiving receptions",
+  "chance": 0.7006606613119579,
+  "fair": 1.4272244114969173,
+  "team": "Houston Texans",
+  "player": "Woody Marks",
+  "stat": "Receiving receptions",
+  "period": "ALL",
+  "line": 0.5,
+  "over": true,
+  "written": 1796600958.650555
  }
 }

@@ -138,7 +138,7 @@
     "x_central"
    ],
    "alpha_gbm": 0.013537065354851661,
-   "trees": 311
+   "trees": 351
   },
   "Corner kicks": {
    "use": "gbm",
@@ -256,7 +256,7 @@
     "x_central"
    ],
    "alpha_gbm": 0.06380874006844643,
-   "trees": 273
+   "trees": 313
   },
   "Fouls": {
    "use": "gbm",
@@ -374,7 +374,7 @@
     "x_central"
    ],
    "alpha_gbm": 0.0,
-   "trees": 350
+   "trees": 390
   },
   "Total tackles": {
    "use": "gbm",
@@ -492,7 +492,7 @@
     "x_central"
    ],
    "alpha_gbm": 0.01281860796940489,
-   "trees": 384
+   "trees": 424
   },
   "Yellow cards": {
    "use": "gbm",
@@ -748,7 +748,7 @@
     "x_central"
    ],
    "alpha_gbm": 0.012831432211148474,
-   "trees": 309
+   "trees": 349
   },
   "Offsides": {
    "use": "linear",
@@ -886,8 +886,8 @@
     "x_central"
    ],
    "alpha_gbm": 0.01751255631145833,
-   "trees": 347
+   "trees": 387
   }
  },
- "weekly": "2026-11-16T05:36:43+00:00"
+ "weekly": "2026-12-07T05:36:28+00:00"
 }
