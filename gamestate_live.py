@@ -500,6 +500,185 @@ US_NOTE = {
 }
 
 
+# ------------------------------------------------ NBA and NFL: the type of game (7 Dec 2026)
+#
+# Evidence (Claude outputs/Hit Rates Paper Trail):
+#   NBA, 1,491 games from the cache: games where both sides' recent pace put the
+#   expected tempo in the slowest third ran 99 possessions and scored 223 on average;
+#   the fastest third ran 104 and scored 234, going over 230 half the time (out of
+#   sample). Pace adds nothing to a team's points once its points average is in, so it
+#   describes the game; it does not move the numbers.
+#   NFL, nflverse 2006-2024 (fitted to 2017, scored 2018-24): beyond a team's own
+#   averages and the opponent's allowed, each point it is favoured by adds 0.13 rushing
+#   attempts, 0.69 rushing yards and 1.55 passing yards, and each point of game total
+#   adds 3.69 passing yards and takes 0.12 rushing attempts and 0.20 rushing yards off.
+#   Wind 15 mph+ at open-air grounds: passing yards about 10% under calm games.
+NBA_PACE = (99.0, 103.0)
+NFL_LINE = {"Net yards passing": (1.55, 3.69), "Rushing yards": (0.685, -0.196), "Rushing attempts": (0.128, -0.122)}
+NFL_TOTAL_MEAN = 43.7
+US_STATS = {"basketball": ["Points", "3 pointers", "Rebounds", "Assists"],
+            "american-football": ["Points", "Net yards passing", "Rushing yards", "Rushing attempts"]}
+
+
+def _pin_game(fid) -> dict | None:
+    """Latest Pinnacle game line for a fixture: spread is the home handicap."""
+    best = None
+    for path in sorted((ROOT / "pplog").glob("pinnacle-*.jsonl"))[-2:]:
+        try:
+            with open(path, encoding="utf-8") as f:
+                for ln in f:
+                    if '"game"' not in ln or str(fid) not in ln:
+                        continue
+                    try:
+                        r = json.loads(ln)
+                    except ValueError:
+                        continue
+                    if r.get("kind") == "game" and str(r.get("fid")) == str(fid) and (not best or r.get("t", 0) >= best.get("t", 0)):
+                        best = r
+        except OSError:
+            continue
+    return best
+
+
+def _nfl_wind(fid) -> dict | None:
+    try:
+        w = (json.loads((ROOT / "reports" / "nfl_weather.json").read_text(encoding="utf-8")).get("events") or {}).get(str(fid))
+    except (OSError, ValueError):
+        return None
+    return w if w and w.get("open") and isinstance(w.get("wind"), (int, float)) else None
+
+
+def us_type_html(entry, meta, sport) -> str:
+    """One card that says what kind of game this is, each point with its evidence."""
+    import context
+    names = [_short(meta["home"]), _short(meta["away"])]
+    pin = _pin_game(meta["id"])
+    points = []
+    if pin and isinstance(pin.get("total"), (int, float)) and isinstance(pin.get("spread"), (int, float)):
+        fav = 0 if pin["spread"] <= 0 else 1
+        by, tot = abs(pin["spread"]), pin["total"]
+        h_tot, a_tot = tot / 2 - pin["spread"] / 2, tot / 2 + pin["spread"] / 2
+        win = pin.get("p_home")
+        points.append(("Market", f"Pinnacle has the total at {tot:g} and {names[fav]} by {by:g}"
+                       + (f" ({(win if fav == 0 else 1 - win) * 100:.0f}% to win)" if isinstance(win, (int, float)) else "")
+                       + f": about {names[0]} {h_tot:.0f}, {names[1]} {a_tot:.0f}.", "The sharpest price there is; everything below works around it."))
+    if not points:
+        teams = entry.get("teams") or []
+        kick = (entry.get("fixture") or {}).get("kickoff")
+        R = [context.records(entry, t, kick) for t in (0, 1)]
+        ex = []
+        for t in (0, 1):
+            own, allow = _avg(R[t], "goals_for"), _avg(R[1 - t], "goals_against")
+            ex.append(None if own is None or allow is None else (own + allow) / 2)
+        if None not in ex and len(teams) >= 2:
+            fav = 0 if ex[0] >= ex[1] else 1
+            points.append(("Matchup", f"No Pinnacle line yet. The matchup averages point to {names[0]} {ex[0]:.0f}, "
+                           f"{names[1]} {ex[1]:.0f} (total {ex[0] + ex[1]:.0f}), {names[fav]} by {abs(ex[0] - ex[1]):.0f}.",
+                           "Each side's last 10 and what the other allows; tested out of sample. The market line replaces this once it is logged."))
+            if sport == "american-football":
+                tot = ex[0] + ex[1]
+                band = "high-scoring" if tot >= 48 else "low-scoring" if tot <= 41.5 else "middling"
+                points.append(("Shape", f"Leans {band} on the averages ({tot:.0f}). The tested shifts in passing and rushing "
+                               "are applied once Pinnacle's spread and total are in.", "Descriptive until the market line arrives."))
+    if sport == "basketball":
+        ev = context.nba_event(entry)
+        ep = None
+        if ev:
+            stt = ev["state"].get(meta["home"]) or {}
+            ep = stt.get("g_exp_pace")
+        if isinstance(ep, (int, float)):
+            band = "fast" if ep >= NBA_PACE[1] else "slow" if ep <= NBA_PACE[0] else "middling"
+            say = {"fast": "the quickest third of NBA games. Games this fast ran about 104 possessions and scored 234 on average, going over 230 half the time.",
+                   "slow": "the slowest third. Games this slow ran about 99 possessions and scored 223 on average, going over 230 only a third of the time.",
+                   "middling": "the middle third, about 101 possessions and 229 points on average."}[band]
+            points.append(("Tempo", f"{band.capitalize()} game: about {ep:.0f} possessions expected from both sides' recent pace, {say}",
+                           "Tested on 1,491 games, scored out of sample. Pace describes the game; it does not add to a team's points beyond its points average."))
+        if pin and isinstance(pin.get("spread"), (int, float)) and abs(pin["spread"]) >= 10:
+            points.append(("Shape", f"A big spread ({abs(pin['spread']):g}): the market expects one side to pull clear.",
+                           "Descriptive only: the site has not tested what a big spread does to player minutes."))
+    else:
+        if pin and isinstance(pin.get("total"), (int, float)):
+            tot = pin["total"]
+            band = ("high-scoring" if tot >= 48 else "low-scoring" if tot <= 41.5 else "middling")
+            more = {"high-scoring": "the top quarter of recent totals. Each point of total adds about 3.7 passing yards to both sides and takes rushing off.",
+                    "low-scoring": "the bottom quarter of recent totals: expect fewer passing yards and a little more running than usual.",
+                    "middling": "close to the usual total, so no shift either way."}[band]
+            points.append(("Shape", f"{band.capitalize()} game ({tot:g}): {more}", "Tested on nflverse games 2018-24, beyond each team's own averages."))
+        if pin and isinstance(pin.get("spread"), (int, float)) and abs(pin["spread"]) >= 3:
+            fav = 0 if pin["spread"] <= 0 else 1
+            by = abs(pin["spread"])
+            points.append(("Script", f"{names[fav]} favoured by {by:g}: they should run more (about +{0.128 * by:.1f} carries, +{0.685 * by:.0f} rushing yards) "
+                           f"and pass for more (+{1.55 * by:.0f} yards), with {names[1 - fav]} the reverse.",
+                           "Tested on nflverse games 2018-24, beyond each team's own averages and what the opponent allows."))
+        w = _nfl_wind(meta["id"])
+        if w and w["wind"] >= 15:
+            points.append(("Weather", f"Wind {w['wind']:.0f} mph forecast at kick-off: passing yards about 10% under calm games for both sides.",
+                           "Tested 2000-16 and again 2017-24 with actual wind; this is a forecast."))
+    if not points:
+        return ""
+    items = "".join(f"<div class='gs-reason'><b>{esc(k)}</b><span>{esc(t)}</span><span class='gs-ev tested'>{esc(e)}</span></div>"
+                    for k, t, e in points)
+    return f"<section class='gs-card gs-reasons'><h3>The type of game</h3>{items}</section>"
+
+
+def us_net_html(entry, meta, sport) -> str:
+    """The same net read as football: own average, what the opponent allows, then each
+    tested adjustment, netted into one expected number per stat."""
+    import context
+    teams = entry.get("teams") or []
+    if len(teams) < 2:
+        return ""
+    kick = (entry.get("fixture") or {}).get("kickoff")
+    R = [context.records(entry, t, kick) for t in (0, 1)]
+    names = [_short(t.get("name") or "") for t in teams[:2]]
+    pin = _pin_game(meta["id"])
+    w = _nfl_wind(meta["id"]) if sport == "american-football" else None
+    blocks = []
+    for t in (0, 1):
+        o = 1 - t
+        rows = []
+        for stat in US_STATS[sport]:
+            own = _avg(R[t], "goals_for" if stat == "Points" else stat)
+            allow = _avg(R[o], "goals_against" if stat == "Points" else stat, "against")
+            if own is None or allow is None:
+                continue
+            exp, adj = (own + allow) / 2, []
+            if sport == "american-football" and pin and stat in NFL_LINE and isinstance(pin.get("spread"), (int, float)) and isinstance(pin.get("total"), (int, float)):
+                fav_pts = -pin["spread"] if t == 0 else pin["spread"]
+                cf, ct = NFL_LINE[stat]
+                d1, d2 = cf * fav_pts, ct * (pin["total"] - NFL_TOTAL_MEAN)
+                if abs(d1) >= 0.5:
+                    adj.append((f"{'favoured' if fav_pts > 0 else 'underdog'} by {abs(fav_pts):g}", d1))
+                if abs(d2) >= 0.5:
+                    adj.append((f"total {pin['total']:g}", d2))
+            if w and w["wind"] >= 15 and stat == "Net yards passing":
+                adj.append((f"wind {w['wind']:.0f} mph", -0.10 * (exp + sum(a for _, a in adj))))
+            adj_txt = ""
+            total = exp + sum(a for _, a in adj)
+            if stat == "Points" and pin and isinstance(pin.get("spread"), (int, float)) and isinstance(pin.get("total"), (int, float)):
+                # The market is the sharpest read of the score, so points follow it and the
+                # matchup figure is shown beside it: one number, never two that disagree.
+                implied = pin["total"] / 2 - pin["spread"] / 2 if t == 0 else pin["total"] / 2 + pin["spread"] / 2
+                adj_txt = f"<span class='sub'>Pinnacle's line; the matchup averages alone say {total:.1f}</span>"
+                adj, total = [], implied
+            chips = "".join(f"<span class='gs-chip soft'>{esc(txt)} {'+' if a >= 0 else '&minus;'}{abs(a):.1f}</span>" for txt, a in adj)
+            chips = chips or adj_txt or "<span class='sub'>nothing measurable</span>"
+            rows.append(f"<tr><td>{esc(stat)}</td><td class='n'>{own:.1f}</td><td class='n'>{allow:.1f}</td>"
+                        f"<td>{chips}</td><td class='n'><b>{total:.1f}</b></td></tr>")
+        if rows:
+            blocks.append(f"<div class='gs-net'><b>{esc(names[t])}</b><table class='gs-nt'><thead><tr><th></th>"
+                          f"<th class='n'>Their average</th><th class='n'>{esc(names[o])} allow</th><th>Adjusted for</th>"
+                          f"<th class='n'>Expected</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>")
+    if not blocks:
+        return ""
+    foot = ("NFL adjustments come from Pinnacle's spread and total (tested on nflverse games 2018-24) and wind at "
+            "15 mph+ (tested in two periods)." if sport == "american-football" else
+            "Nothing tested moves NBA team numbers beyond the matchup: pace and rest added nothing on unseen games.")
+    return (NET_STYLE + "<section class='gs-card'><details class='gs-why' open><summary>The net read</summary>" + "".join(blocks)
+            + f"<p class='sub'>Expected is the side's last-10 average and what the opponent allows, averaged (the matchup, "
+              f"tested out of sample), then each tested adjustment netted in. {foot}</p></details></section>")
+
+
 def us_block(entry, meta, sport) -> str:
     import context
     import tonight
@@ -522,10 +701,14 @@ def us_block(entry, meta, sport) -> str:
             f"<span class='gs-chip'>{fav} by <b>{margin:.0f}</b></span></div>"
             + tonight._out_line(entry, meta).replace("<p class='sub out'>", "<p class='gs-out'>")
             + "</section>")
-    if st.get("lines"):
-        cards = "".join(f"<div class='gs-reason'><b>{esc(tonight._possessive(_so(so)))}</b>"
-                        f"<span>{esc(tonight._possessive(r))}</span></div>" for r, so in st["lines"])
-        parts.append(f"<section class='gs-card gs-reasons'><h3>How it plays</h3>{cards}</section>")
+    # 7 Dec 2026: the old "How it plays" lines (pace, blowout, legs, who is out)
+    # gave way to one card on the type of game and the same net read as football,
+    # each point with the test behind it.
+    for fn in (lambda: us_type_html(entry, meta, sport), lambda: us_net_html(entry, meta, sport)):
+        try:
+            parts.append(fn() or "")
+        except Exception as exc:  # noqa: BLE001
+            parts.append(f"<section class='gs-card'><p class='sub'>Unavailable ({esc(str(exc))})</p></section>")
     if not parts:
         parts.append("<section class='gs-card'><p class='sub'>No game state for this game yet.</p></section>")
     return ("<div class='gs-tab gs2'><div class='gs-grid'>" + "".join(parts) + "</div>"
