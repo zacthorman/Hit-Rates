@@ -17956,5 +17956,22 @@
   "line": 1.5,
   "over": true,
   "written": 1796843296.587167
+ },
+ "16945679": {
+  "event_id": 16945679,
+  "fixture": "FC Kairat Almaty v Universitatea Craiova",
+  "competition": "UEFA Conference League",
+  "sport": "football",
+  "kickoff": 1796916600,
+  "selection": "Marc Gual 1+ goals",
+  "chance": 0.3464,
+  "fair": 1.8806954979469466,
+  "team": "FC Kairat Almaty",
+  "player": "Marc Gual",
+  "stat": "Goals",
+  "period": "ALL",
+  "line": 0.5,
+  "over": true,
+  "written": 1796890572.7311108
  }
 }

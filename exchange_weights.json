@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 22:37 UTC",
+ "updated": "2026-12-09 22:47 UTC",
  "weights": {
   "team|Goals|derived": 0.991,
   "team|Goals|exchange": 0.858,
@@ -7,19 +7,19 @@
   "team|Match goals|exchange": 0.458,
   "team|Match corners|exchange": 0.919,
   "player|Shots on target|back": 0.397,
-  "player|Goals|back": 0.386,
+  "player|Goals|back": 0.35,
   "player|Anytime touchdown|back": 0.482,
   "team|Match cards|exchange": 0.097
  },
  "backMargin": {
-  "SHOTS_ON_TARGET_P1": 0.348,
-  "TO_SCORE": 0.315,
+  "SHOTS_ON_TARGET_P1": 0.358,
+  "TO_SCORE": 0.317,
   "TO_SCORE_A_TOUCHDOWN": 0.133,
-  "SHOTS_ON_TARGET_P2": 0.244
+  "SHOTS_ON_TARGET_P2": 0.236
  },
  "fit": {
   "team|Goals|derived": {
-   "n": 2685,
+   "n": 2743,
    "raw": 1.0,
    "default": 0.5
   },
@@ -44,13 +44,13 @@
    "default": 0.5
   },
   "player|Shots on target|back": {
-   "n": 695,
+   "n": 729,
    "raw": 0.4,
    "default": 0.35
   },
   "player|Goals|back": {
-   "n": 129,
-   "raw": 0.4,
+   "n": 133,
+   "raw": 0.35,
    "default": 0.35
   },
   "player|Anytime touchdown|back": {
@@ -64,12 +64,12 @@
    "default": 0.5
   },
   "SHOTS_ON_TARGET_P1": {
-   "n": 649,
-   "raw": 0.37,
+   "n": 682,
+   "raw": 0.38,
    "default": 0.06
   },
   "TO_SCORE": {
-   "n": 127,
+   "n": 130,
    "raw": 0.4,
    "default": 0.1
   },
@@ -79,10 +79,10 @@
    "default": 0.1
   },
   "SHOTS_ON_TARGET_P2": {
-   "n": 46,
-   "raw": 0.4,
+   "n": 47,
+   "raw": 0.38,
    "default": 0.1
   }
  },
- "settled": 4794
+ "settled": 4890
 }
