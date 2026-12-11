@@ -2378,12 +2378,12 @@
         "model_n": 10,
         "model_p": 0.65,
         "source": "uefa-conference-league.html",
-        "value": null,
-        "result": null
+        "value": 3.0,
+        "result": "win"
       }
     ],
-    "result": null,
-    "profit": null,
+    "result": "win",
+    "profit": 11.5,
     "note": "Jarvis pick. Price is the need price she said to take it at or better."
   }
 ]
