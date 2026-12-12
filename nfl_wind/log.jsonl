@@ -5,4 +5,4 @@
 {"id": "16184680", "game": "San Francisco 49ers at New York Giants", "kickoff": 1796580000, "t": 1796572761.6408598, "kind": "calm", "wind": 5.6, "gust": 15.4, "temp": 45.0, "total": 47.5, "p_over": 0.4977, "result": "lose", "final": 56}
 {"id": "16184711", "game": "Buffalo Bills at New England Patriots", "kickoff": 1796592300, "t": 1796582684.4068742, "kind": "calm", "wind": 5.4, "gust": 11.0, "temp": 39.5, "total": 44.5, "p_over": 0.5, "result": "lose", "final": 50}
 {"id": "16184681", "game": "Miami Dolphins at Denver Broncos", "kickoff": 1796591100, "t": 1796582684.4068742, "kind": "calm", "wind": 2.2, "gust": 7.6, "temp": 35.2, "total": 37.0, "p_over": 0.4977, "result": "lose", "final": 51}
-{"id": "16184689", "game": "Minnesota Vikings at New England Patriots", "kickoff": 1796951700, "t": 1796943481.961764, "kind": "calm", "wind": 5.3, "gust": 12.1, "temp": 36.1, "total": 39.5, "p_over": 0.5023, "result": null}
+{"id": "16184689", "game": "Minnesota Vikings at New England Patriots", "kickoff": 1796951700, "t": 1796943481.961764, "kind": "calm", "wind": 5.3, "gust": 12.1, "temp": 36.1, "total": 39.5, "p_over": 0.5023, "result": "win", "final": 19}
