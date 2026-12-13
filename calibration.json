@@ -1,37 +1,37 @@
 {
-  "legs": 13561,
+  "legs": 13787,
   "prior": 5.5,
   "provisional": false,
   "bands": [
     {
       "raw": "0-55%",
-      "legs": 993,
-      "said": 0.449,
-      "happened": 0.6
+      "legs": 1014,
+      "said": 0.448,
+      "happened": 0.601
     },
     {
       "raw": "55-65%",
-      "legs": 1099,
+      "legs": 1119,
       "said": 0.603,
-      "happened": 0.643
+      "happened": 0.645
     },
     {
       "raw": "65-75%",
-      "legs": 3012,
-      "said": 0.702,
+      "legs": 3032,
+      "said": 0.703,
       "happened": 0.667
     },
     {
       "raw": "75-85%",
-      "legs": 3811,
+      "legs": 3886,
       "said": 0.801,
       "happened": 0.695
     },
     {
       "raw": "85-100%",
-      "legs": 4646,
+      "legs": 4736,
       "said": 0.913,
-      "happened": 0.746
+      "happened": 0.745
     }
   ],
   "fitted_prior": 5.5
