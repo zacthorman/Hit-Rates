@@ -19945,5 +19945,39 @@
   "line": 115.5,
   "over": false,
   "written": 1797275588.639282
+ },
+ "17434376": {
+  "event_id": 17434376,
+  "fixture": "Manchester City v Bradford City",
+  "competition": "EFL Cup",
+  "sport": "football",
+  "kickoff": 1797364800,
+  "selection": "Antoine Semenyo 2+ shots",
+  "chance": 0.6301592804408682,
+  "fair": 1.8044261709009135,
+  "team": "Manchester City",
+  "player": "Antoine Semenyo",
+  "stat": "Shots",
+  "period": "ALL",
+  "line": 1.5,
+  "over": true,
+  "written": 1797360794.096426
+ },
+ "16825003": {
+  "event_id": 16825003,
+  "fixture": "Cleveland Cavaliers v San Antonio Spurs",
+  "competition": "NBA",
+  "sport": "basketball",
+  "kickoff": 1797382800,
+  "selection": "San Antonio Spurs over 115.5 points",
+  "chance": 0.57985,
+  "fair": 1.547986659047301,
+  "team": "San Antonio Spurs",
+  "player": null,
+  "stat": "Points",
+  "period": "ALL",
+  "line": 115.5,
+  "over": true,
+  "written": 1797360794.096426
  }
 }
