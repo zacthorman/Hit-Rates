@@ -174,6 +174,7 @@ fi
 "$PY" gamestate_live.py || echo "  reports/gamestate.json not written (continuing)"
 # NFL wind against Pinnacle's total, a frozen live trial (nfl_wind.py, 3 Dec 2026).
 "$PY" nfl_wind.py || echo "  NFL wind trial not updated (continuing)"
+"$PY" preview.py || echo "  match reports not built (continuing)"
 # The Paddy Power record (pplog.py): settle what finished, log every line on
 # games not yet started with our chance at it, then the results page.
 if [ "${QUICK:-0}" != "1" ]; then  # QUICK=1: nothing settles mid-afternoon

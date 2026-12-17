@@ -39,6 +39,7 @@ body.hr-dash.hr-on-stats .panel { display: none !important; }
 #hrdash .d-out { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,420px); gap:28px; align-items:end; padding-top:18px; }
 #hrdash .d-wdl { display:flex; height:6px; border-radius:3px; overflow:hidden; gap:2px; margin:6px 0 8px; }
 #hrdash .d-wdl i { display:block; }
+#hrdash .d-rep { grid-column:1/-1; display:block; font-weight:600; font-size:14px; color:inherit; text-decoration:underline; text-underline-offset:3px; }
 #hrdash .d-wdl-l { display:flex; justify-content:space-between; font-size:13px; color:var(--d-mu); }
 #hrdash .d-wdl-l b { color:var(--d-ink); font-size:18px; margin-right:4px; }
 #hrdash .d-kv { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--d-line); margin-top:12px; }
@@ -259,7 +260,8 @@ DASH_JS = r"""
       <div><span>Possession</span><b>${g.poss ? Math.round(g.poss[0]) + " – " + Math.round(g.poss[1]) : "–"}</b></div>
       <div><span>Over 2.5 goals</span><b>${pct(g.o25)}</b></div><div><span>Both score</span><b>${pct(g.btts)}</b></div></div>
       <div><div class="d-wdl-l"><span><b>${w[0]}%</b>${esc(h)}</span><span><b>${w[1]}%</b>Draw</span><span><b>${w[2]}%</b>${esc(a)}</span></div>
-      <div class="d-wdl"><i style="width:${w[0]}%;background:${kit(0)}"></i><i style="width:${w[1]}%;background:var(--d-line)"></i><i style="width:${w[2]}%;background:${kit(1)}"></i></div></div>`;
+      <div class="d-wdl"><i style="width:${w[0]}%;background:${kit(0)}"></i><i style="width:${w[1]}%;background:var(--d-line)"></i><i style="width:${w[2]}%;background:${kit(1)}"></i></div></div>
+      + (SPORT === "football" ? `<a class="d-rep" href="preview/${DATA.fixture.id}.html">Read the full match report: line-ups, type of game, what stands out and prices against Pinnacle</a>` : "");
   }
 
   function notes() {

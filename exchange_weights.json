@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 10:35 UTC",
+ "updated": "2026-12-16 10:24 UTC",
  "weights": {
   "team|Goals|derived": 0.943,
   "team|Goals|exchange": 0.825,
@@ -19,7 +19,7 @@
  },
  "fit": {
   "team|Goals|derived": {
-   "n": 3090,
+   "n": 3094,
    "raw": 0.95,
    "default": 0.5
   },
@@ -44,7 +44,7 @@
    "default": 0.5
   },
   "player|Shots on target|back": {
-   "n": 825,
+   "n": 827,
    "raw": 0.45,
    "default": 0.35
   },
@@ -64,7 +64,7 @@
    "default": 0.5
   },
   "SHOTS_ON_TARGET_P1": {
-   "n": 774,
+   "n": 776,
    "raw": 0.4,
    "default": 0.06
   },
@@ -84,5 +84,5 @@
    "default": 0.1
   }
  },
- "settled": 5514
+ "settled": 5520
 }
