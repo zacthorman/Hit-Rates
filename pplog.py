@@ -501,6 +501,11 @@ def snapshot(args=None) -> int:
             key = _key(row)
             snap = {"t": round(now), "price": l["price"], "chance": round(p, 4),
                     "edge": round(p * l["price"] - 1, 4)}
+            # When Bet365's price was read (17 Dec 2026). "t" is when the line was logged, and a
+            # game more than a day away is refetched only every 12 hours, so a price can be up to
+            # 12 hours older than "t" says. Kept beside it so a rule can be scored on fresh prices.
+            if BOOK == "b365" and ev.get("fetchedAt"):
+                snap["fetched"] = round(ev["fetchedAt"])
             # Pinnacle's margin-free chance for the same side (pinnacle_props.py,
             # 2 Nov 2026), the sharp benchmark ruletrack's props_beat_pinnacle uses.
             if sport in ("basketball", "american-football"):

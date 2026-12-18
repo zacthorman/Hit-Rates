@@ -202,6 +202,15 @@ fi
 # Each of those Paddy Power lines checked against Pinnacle's price for team lines, else Betfair's (sharp.py):
 # the soft-v-sharp check the value bots run, written into the same rows.
 "$PY" sharp.py stamp || echo "  betfair check not stamped (continuing)"
+# Forward-test picks (17 Dec 2026): any line that newly meets one of the two frozen rules
+# on trial (Bet365 player lines on the learned chance, Paddy Power card lines against
+# Pinnacle) as a Mac notification, and the prices held written down so the speed of a cut
+# can be measured. The script lives in the vault beside the floor-proof audit and only
+# reads this repo. Does nothing when it is not there; `touch .watch_off` switches it off.
+WATCH="$SRC/../../Claude outputs/Hit Rates Floor Proof/scripts/fp_watch.py"
+if [ -f "$WATCH" ] && [ ! -f "$SRC/.watch_off" ]; then
+  "$PY" "$WATCH" "$SRC" --channel mac --mac >/dev/null 2>&1 || echo "  pick watch failed (continuing)"
+fi
 # Value at Paddy Power or Bet365 (value_books.py, 30 Oct 2026): the better of the
 # two books, against the model and the sharp price; listed, logged and settled.
 "$PY" value_books.py || echo "  value books not built (continuing)"
@@ -316,10 +325,18 @@ git remote add origin "$REMOTE"
 #
 # Retrying is safe because this is a force-push of a freshly built branch.
 # Repeating it either fails again or lands the same commit.
+#
+# A push that stops moving is dropped after a minute (18 Dec 2026). On 10
+# December one stalled at 23:28 and git waited on it for a week. The price
+# job that had started it kept the background lock all that time, so none
+# of the background refreshes (sharp, odds, prices) ran until it was killed
+# by hand. The two GIT_HTTP_LOW_SPEED settings make git give up on a transfer
+# that stays under 1,000 bytes a second for 60 seconds, and the loop below
+# then retries. A slow upload that keeps moving is left alone.
 PUSH_TRIES="${PUSH_TRIES:-5}"
 delay=10
 attempt=1
-until git push -f -q origin gh-pages; do
+until GIT_HTTP_LOW_SPEED_LIMIT=1000 GIT_HTTP_LOW_SPEED_TIME=60 git push -f -q origin gh-pages; do
   if [ "$attempt" -ge "$PUSH_TRIES" ]; then
     echo "Push failed after ${attempt} attempts, giving up." >&2
     exit 1

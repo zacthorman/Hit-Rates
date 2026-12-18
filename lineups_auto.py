@@ -144,6 +144,35 @@ def odds_due() -> bool:
         return False
 
 
+# 17 Dec 2026: on 10 Dec the prices job's publish hung and never returned. The job
+# kept BG_LOCK, so no odds, prices or sharp job could start and Bet365's prices
+# stopped for a week, with nothing in the log to say so. A publish waits at most
+# 25 minutes for another one and then takes about 10, so after PUBLISH_TIMEOUT
+# it is stuck: it is stopped, the job ends and the lock is free again.
+PUBLISH_TIMEOUT = 45 * 60
+
+
+def run_publish(env: dict | None = None) -> tuple[int, str]:
+    """./publish.sh with a time limit: (return code, the end of its stderr). 124 = stopped."""
+    import os
+    import signal
+    p = subprocess.Popen(["./publish.sh"], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                         text=True, env=env, start_new_session=True)
+    try:
+        _, err = p.communicate(timeout=PUBLISH_TIMEOUT)
+        return p.returncode, (err or "")[-300:]
+    except subprocess.TimeoutExpired:
+        # Its own process group, so the step that hung goes with it. TERM first: publish.sh
+        # clears its lock on the way out. Then KILL for anything that ignored that.
+        for sig, wait in ((signal.SIGTERM, 20), (signal.SIGKILL, 20)):
+            try:
+                os.killpg(p.pid, sig)
+                p.wait(timeout=wait)
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+        return 124, f"stopped after {PUBLISH_TIMEOUT // 60} minutes without finishing"
+
+
 def refresh_odds() -> None:
     import os
     import re
@@ -159,10 +188,9 @@ def refresh_odds() -> None:
         return
     PRICE_MARK.parent.mkdir(exist_ok=True)
     PRICE_MARK.touch()
-    r = subprocess.run(["./publish.sh"], cwd=ROOT, capture_output=True, text=True,
-                       env=dict(os.environ, SKIP_ODDS="1"))
-    say(f"odds job: {got} game(s) priced, published" if r.returncode == 0
-        else f"odds job publish failed: {r.stderr[-300:]}")
+    code, err = run_publish(dict(os.environ, SKIP_ODDS="1"))
+    say(f"odds job: {got} game(s) priced, published" if code == 0
+        else f"odds job publish failed: {err}")
     notify_selections()
 
 
@@ -192,8 +220,8 @@ def refresh_prices() -> None:
     PRICE_MARK.parent.mkdir(exist_ok=True)
     PRICE_MARK.touch()
     say("prices refresh: fetching Paddy Power and publishing")
-    r = subprocess.run(["./publish.sh"], cwd=ROOT, capture_output=True, text=True)
-    say("prices refresh published" if r.returncode == 0 else f"prices refresh publish failed: {r.stderr[-300:]}")
+    code, err = run_publish()
+    say("prices refresh published" if code == 0 else f"prices refresh publish failed: {err}")
     notify_selections()
 
 
