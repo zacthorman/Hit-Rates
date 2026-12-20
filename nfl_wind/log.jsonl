@@ -14,3 +14,4 @@
 {"id": "16184694", "game": "Indianapolis Colts at Philadelphia Eagles", "kickoff": 1797184800, "t": 1797178088.015915, "kind": "rule", "wind": 10.1, "gust": 21.7, "temp": 52.9, "total": 41.5, "p_over": 0.5045, "result": "win", "final": 27}
 {"id": "16184693", "game": "Chicago Bears at Miami Dolphins", "kickoff": 1797184800, "t": 1797178088.015915, "kind": "rule", "wind": 16.4, "gust": 27.1, "temp": 80.7, "total": 40.0, "p_over": 0.491, "result": "lose", "final": 52}
 {"id": "16184691", "game": "New Orleans Saints at Carolina Panthers", "kickoff": 1797184800, "t": 1797178088.015915, "kind": "calm", "wind": 4.3, "gust": 9.4, "temp": 57.8, "total": 45.0, "p_over": 0.5045, "result": "lose", "final": 87}
+{"id": "16184716", "game": "Seattle Seahawks at Philadelphia Eagles", "kickoff": 1797717600, "t": 1797713141.433064, "kind": "calm", "wind": 1.1, "gust": 5.4, "temp": 37.9, "total": 39.5, "p_over": 0.4943, "result": null}
