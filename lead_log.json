@@ -21618,15 +21618,15 @@
   "competition": "NFL",
   "sport": "american-football",
   "kickoff": 1797816000,
-  "selection": "Aaron Jones Sr. 40+ rushing and receiving yards",
-  "chance": 0.6820756347089699,
-  "fair": 1.4661130659309989,
-  "team": "Minnesota Vikings",
-  "player": "Aaron Jones Sr.",
-  "stat": "Rushing and receiving yards",
+  "selection": "Sam LaPorta 3+ receiving receptions",
+  "chance": 0.6630078211291164,
+  "fair": 1.508277833430349,
+  "team": "Detroit Lions",
+  "player": "Sam LaPorta",
+  "stat": "Receiving receptions",
   "period": "ALL",
-  "line": 39.5,
+  "line": 2.5,
   "over": true,
-  "written": 1797797253.0217311
+  "written": 1797808023.615114
  }
 }

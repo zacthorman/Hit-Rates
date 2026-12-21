@@ -61,3 +61,13 @@
 - Yellow cards: update rejected (latest 21 days: 0.6445 before, 0.6446 after)
 - Big chances: updated, 40 trees added (latest 21 days: 0.6146 before, 0.6138 after)
 - Goalkeeper saves: updated, 40 trees added (latest 21 days: 0.6415 before, 0.6414 after)
+
+## 2026-12-21: weekly update
+
+- Shots on target: updated, 40 trees added (latest 21 days: 0.6429 before, 0.6426 after)
+- Corner kicks: updated, 40 trees added (latest 21 days: 0.6423 before, 0.6415 after)
+- Fouls: updated, 40 trees added (latest 21 days: 0.6628 before, 0.6623 after)
+- Total tackles: updated, 40 trees added (latest 21 days: 0.6586 before, 0.6581 after)
+- Yellow cards: updated, 40 trees added (latest 21 days: 0.6376 before, 0.6370 after)
+- Big chances: update rejected (latest 21 days: 0.6431 before, 0.6432 after)
+- Goalkeeper saves: updated, 40 trees added (latest 21 days: 0.6357 before, 0.6351 after)
