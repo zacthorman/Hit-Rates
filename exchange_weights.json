@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 23:06 UTC",
+ "updated": "2026-12-21 19:26 UTC",
  "weights": {
   "team|Goals|derived": 0.993,
   "team|Goals|exchange": 0.825,
@@ -84,5 +84,5 @@
    "default": 0.1
   }
  },
- "settled": 5956
+ "settled": 5957
 }
