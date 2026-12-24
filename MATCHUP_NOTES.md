@@ -1,6 +1,6 @@
 # What stands out: the test behind the cards
 
-Generated 23 Dec 2026 12:20 by `matchup_notes.py`. 12,493 team league games. League cut-offs fitted on the earlier half of dates, which also decides which bands can make a card; the figure on a card comes from the later half only, each game against its own league's rate. Over = above the league's usual line (its median, rounded to the half). NBA and NFL add the history in the SofaScore cache to the reports' own 20 games a team.
+Generated 24 Dec 2026 09:20 by `matchup_notes.py`. 12,517 team league games. League cut-offs fitted on the earlier half of dates, which also decides which bands can make a card; the figure on a card comes from the later half only, each game against its own league's rate. Over = above the league's usual line (its median, rounded to the half). NBA and NFL add the history in the SofaScore cache to the reports' own 20 games a team.
 
 | Sport | Market | Games scored | Over, all games | Top 10% matchups v own league | n | Bottom 10% v own league | n |
 |---|---|---|---|---|---|---|---|
@@ -13,11 +13,11 @@ Generated 23 Dec 2026 12:20 by `matchup_notes.py`. 12,493 team league games. Lea
 | football | Match corners | 1056 | 48% | +8 pts | 244 | -8 pts | 89 |
 | football | Match cards | 1029 | 36% | +13 pts | 65 | -8 pts | 201 |
 | football | Match goals | 1056 | 34% | +6 pts | 279 | -14 pts | 66 |
-| basketball | Points | 1596 | 45% | +28 pts | 126 | -17 pts | 355 |
-| basketball | 3 pointers | 1570 | 46% | +20 pts | 183 | -13 pts | 169 |
-| basketball | Rebounds | 1570 | 47% | +23 pts | 76 | -15 pts | 296 |
-| basketball | Assists | 1570 | 46% | +19 pts | 166 | -18 pts | 247 |
-| basketball | Match points | 798 | 47% | +25 pts | 53 | -8 pts | 212 |
+| basketball | Points | 1612 | 45% | +29 pts | 121 | -17 pts | 359 |
+| basketball | 3 pointers | 1582 | 46% | +20 pts | 184 | -14 pts | 162 |
+| basketball | Rebounds | 1582 | 47% | +21 pts | 75 | -15 pts | 301 |
+| basketball | Assists | 1582 | 46% | +19 pts | 169 | -18 pts | 249 |
+| basketball | Match points | 806 | 46% | +26 pts | 55 | -7 pts | 218 |
 | american-football | Points | 1564 | 52% | +21 pts | 218 | -18 pts | 111 |
 | american-football | Touchdowns | 1308 | 48% | +28 pts | 155 | -19 pts | 81 |
 | american-football | Net yards passing | 1308 | 49% | +11 pts | 33 | -17 pts | 136 |

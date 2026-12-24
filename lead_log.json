@@ -21696,5 +21696,39 @@
   "line": 2.5,
   "over": true,
   "written": 1797881212.253519
+ },
+ "16825030": {
+  "event_id": 16825030,
+  "fixture": "Sacramento Kings v Dallas Mavericks",
+  "competition": "NBA",
+  "sport": "basketball",
+  "kickoff": 1798081200,
+  "selection": "Sacramento Kings over 107.5 points",
+  "chance": 0.48895,
+  "fair": 1.9474736644351267,
+  "team": "Sacramento Kings",
+  "player": null,
+  "stat": "Points",
+  "period": "ALL",
+  "line": 107.5,
+  "over": true,
+  "written": 1798056083.7906072
+ },
+ "16825032": {
+  "event_id": 16825032,
+  "fixture": "Los Angeles Clippers v Golden State Warriors",
+  "competition": "NBA",
+  "sport": "basketball",
+  "kickoff": 1798083000,
+  "selection": "Golden State Warriors over 107.5 points",
+  "chance": 0.6144000000000001,
+  "fair": 1.5345337418487661,
+  "team": "Golden State Warriors",
+  "player": null,
+  "stat": "Points",
+  "period": "ALL",
+  "line": 107.5,
+  "over": true,
+  "written": 1798056083.7906072
  }
 }
