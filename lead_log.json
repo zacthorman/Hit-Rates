@@ -21730,5 +21730,39 @@
   "line": 107.5,
   "over": true,
   "written": 1798056083.7906072
+ },
+ "16184723": {
+  "event_id": 16184723,
+  "fixture": "Philadelphia Eagles v Houston Texans",
+  "competition": "NFL",
+  "sport": "american-football",
+  "kickoff": 1798161300,
+  "selection": "DeVonta Smith 40+ receiving yards",
+  "chance": 0.6551679515436494,
+  "fair": 1.5263261849788097,
+  "team": "Philadelphia Eagles",
+  "player": "DeVonta Smith",
+  "stat": "Receiving yards",
+  "period": "ALL",
+  "line": 39.5,
+  "over": true,
+  "written": 1798137634.7692401
+ },
+ "16184720": {
+  "event_id": 16184720,
+  "fixture": "Chicago Bears v Green Bay Packers",
+  "competition": "NFL",
+  "sport": "american-football",
+  "kickoff": 1798221600,
+  "selection": "Rome Odunze 40+ receiving yards",
+  "chance": 0.7234792108031487,
+  "fair": 1.3822097236075106,
+  "team": "Chicago Bears",
+  "player": "Rome Odunze",
+  "stat": "Receiving yards",
+  "period": "ALL",
+  "line": 39.5,
+  "over": true,
+  "written": 1798203497.0461261
  }
 }
