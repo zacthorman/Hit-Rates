@@ -1,60 +1,60 @@
 {
  "groups": {
   "football|team": {
-   "a": -0.0017,
-   "b": 1.0458,
+   "a": -0.0005,
+   "b": 1.0444,
    "c": {
-    "cards": -0.0943,
+    "cards": -0.089,
     "corners": -0.0005,
-    "fouls": -0.002,
-    "goals": 0.0072,
+    "fouls": -0.0019,
+    "goals": 0.0067,
     "other": -0.0002,
-    "shots": -0.034,
-    "shots on target": 0.1222,
-    "tackles": -0.0002
+    "shots": -0.0325,
+    "shots on target": 0.1171,
+    "tackles": -0.0001
    },
    "legs": 3206,
    "said": 0.675,
    "landed": 0.7087
   },
   "football|player": {
-   "a": 0.0797,
-   "b": 0.9402,
+   "a": 0.0771,
+   "b": 0.9446,
    "c": {
-    "fouls": -0.0897,
-    "goals": -0.0484,
-    "other": 0.001,
-    "saves": 0.003,
-    "shots": 0.0925,
-    "shots on target": 0.121,
-    "tackles": 0.0003
+    "fouls": -0.0874,
+    "goals": -0.0451,
+    "other": 0.0009,
+    "saves": 0.0028,
+    "shots": 0.0908,
+    "shots on target": 0.1149,
+    "tackles": 0.0002
    },
    "legs": 5145,
    "said": 0.683,
    "landed": 0.6925
   },
   "american-football|player": {
-   "a": 0.0988,
-   "b": 1.0132,
+   "a": 0.0897,
+   "b": 1.0006,
    "c": {
-    "other": 0.0255,
-    "passing": -0.0396,
-    "receiving": 0.1379,
-    "rushing": -0.0292,
-    "tackles": 0.0042
+    "other": 0.0242,
+    "passing": -0.0252,
+    "receiving": 0.1359,
+    "rushing": -0.0492,
+    "tackles": 0.004
    },
-   "legs": 1035,
-   "said": 0.676,
-   "landed": 0.6966
+   "legs": 1051,
+   "said": 0.6762,
+   "landed": 0.6965
   },
   "american-football|team": {
-   "a": -0.0017,
-   "b": 0.9987,
+   "a": -0.0016,
+   "b": 0.9988,
    "c": {
     "goals": 0.0006,
     "other": -0.0007,
     "passing": -0.0002,
-    "rushing": -0.0014
+    "rushing": -0.0013
    },
    "legs": 109,
    "said": 0.6636,
@@ -62,57 +62,57 @@
   },
   "darts|team": {
    "a": -0.0005,
-   "b": 0.9974,
+   "b": 0.9976,
    "c": {
-    "180s": -0.0003,
-    "other": -0.0003
+    "180s": -0.0002,
+    "other": -0.0002
    },
    "legs": 258,
    "said": 0.6263,
    "landed": 0.6395
   },
   "baseball|player": {
-   "a": 0.0017,
+   "a": 0.0016,
    "b": 1.0001,
    "c": {
-    "other": 0.0017
+    "other": 0.0016
    },
    "legs": 156,
    "said": 0.6694,
    "landed": 0.6859
   },
   "basketball|team": {
-   "a": -0.0578,
-   "b": 0.8948,
+   "a": -0.0636,
+   "b": 0.8997,
    "c": {
     "goals": -0.0,
-    "other": -0.0577
+    "other": -0.0636
    },
-   "legs": 528,
-   "said": 0.5953,
-   "landed": 0.5625
+   "legs": 537,
+   "said": 0.5946,
+   "landed": 0.5605
   },
   "basketball|player": {
-   "a": 0.0962,
-   "b": 1.1088,
+   "a": 0.0947,
+   "b": 1.1049,
    "c": {
-    "other": 0.0962
+    "other": 0.0947
    },
    "legs": 2388,
    "said": 0.6877,
    "landed": 0.7332
   }
  },
- "legs": 12840,
- "updated": "25 Dec 2026 15:22",
+ "legs": 12865,
+ "updated": "26 Dec 2026 17:19",
  "check": {
   "ok": true,
-  "test": 2568,
+  "test": 2573,
   "uncorrected": 0.6177,
-  "corrected": 0.6162,
-  "said": 0.6549,
-  "corrected_said": 0.6566,
-  "landed": 0.6803
+  "corrected": 0.6163,
+  "said": 0.6547,
+  "corrected_said": 0.6559,
+  "landed": 0.6798
  },
  "active": true
 }

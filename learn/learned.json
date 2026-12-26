@@ -1,58 +1,58 @@
 {
- "generated": 1798202866.611687,
+ "generated": 1798240001.275361,
  "overround": {
-  "american-football": 1.0937478684639121,
+  "american-football": 1.0937449825126095,
   "basketball": 1.0780442264517258
  },
  "segments": {
   "american-football|over": {
-   "rows": 21675,
-   "games": 96,
+   "rows": 21935,
+   "games": 97,
    "test_games": 29,
-   "test_rows": 6151,
-   "ll_model": 0.5865971819777992,
-   "ll_learned": 0.5628774648537771,
-   "ll_market": 0.5603800876340129,
+   "test_rows": 6141,
+   "ll_model": 0.5824630730689393,
+   "ll_learned": 0.5569097293911855,
+   "ll_market": 0.5559688136177906,
    "coef_train": [
-    -0.061,
-    0.165,
-    0.854
+    -0.039,
+    0.176,
+    0.838
    ],
    "win_share": 1.0,
-   "bets_model": 643,
-   "roi_model": 0.0338,
-   "bets_learned": 23,
-   "roi_learned": -0.913,
+   "bets_model": 624,
+   "roi_model": 0.0166,
+   "bets_learned": 48,
+   "roi_learned": -0.3222,
    "adopted": true,
    "coef": [
-    0.0149,
-    0.1893,
-    0.826
+    0.0035,
+    0.177,
+    0.8384
    ]
   },
   "american-football|under": {
-   "rows": 2996,
-   "games": 96,
+   "rows": 3029,
+   "games": 97,
    "test_games": 29,
-   "test_rows": 854,
-   "ll_model": 0.7159674232779425,
-   "ll_learned": 0.6950291239984747,
-   "ll_market": 0.6868400163813395,
+   "test_rows": 847,
+   "ll_model": 0.7167941007085118,
+   "ll_learned": 0.6927904544047135,
+   "ll_market": 0.6876691406883199,
    "coef_train": [
-    0.076,
-    0.289,
-    0.199
+    0.055,
+    0.3,
+    0.221
    ],
-   "win_share": 0.99,
-   "bets_model": 300,
-   "roi_model": -0.0541,
-   "bets_learned": 182,
-   "roi_learned": -0.1756,
+   "win_share": 0.994,
+   "bets_model": 301,
+   "roi_model": -0.0259,
+   "bets_learned": 158,
+   "roi_learned": -0.1962,
    "adopted": true,
    "coef": [
-    -0.0208,
-    0.3084,
-    0.32
+    -0.0138,
+    0.3007,
+    0.3277
    ]
   },
   "basketball|over": {
@@ -133,111 +133,115 @@
  },
  "stats": {
   "american-football|over|Receiving yards": {
-   "rows": 7013,
-   "games": 96,
+   "rows": 7088,
+   "games": 97,
    "test_games": 29,
-   "test_rows": 2058,
-   "ll_model": 0.6272060918539734,
-   "ll_learned": 0.6046690937167237,
-   "ll_market": 0.6045325092545896,
+   "test_rows": 2041,
+   "ll_model": 0.623454818656511,
+   "ll_learned": 0.6023310392554845,
+   "ll_market": 0.6026718160858562,
    "coef_train": [
-    0.046,
-    0.328,
-    0.673
+    0.059,
+    0.326,
+    0.677
    ],
    "win_share": 1.0,
-   "bets_model": 250,
-   "roi_model": 0.0076,
-   "bets_learned": 132,
-   "roi_learned": -0.2018,
+   "bets_model": 248,
+   "roi_model": 0.0272,
+   "bets_learned": 144,
+   "roi_learned": -0.212,
    "adopted": true,
    "coef": [
-    0.121,
-    0.3326,
-    0.6655
+    0.1061,
+    0.318,
+    0.6796
    ]
   },
   "american-football|over|Receiving receptions": {
-   "rows": 4554,
-   "games": 96,
+   "rows": 4607,
+   "games": 97,
    "test_games": 29,
-   "test_rows": 1336,
-   "ll_model": 0.5358053887134394,
-   "ll_learned": 0.5205925492898005,
-   "ll_market": 0.5236771082915905,
+   "test_rows": 1332,
+   "ll_model": 0.5316303331979876,
+   "ll_learned": 0.5159537766374012,
+   "ll_market": 0.5199690272099017,
    "coef_train": [
-    0.011,
-    0.451,
-    0.62
+    0.028,
+    0.454,
+    0.615
    ],
-   "win_share": 0.996,
-   "bets_model": 73,
-   "roi_model": 0.0124,
-   "bets_learned": 37,
-   "roi_learned": -0.1628,
+   "win_share": 0.998,
+   "bets_model": 71,
+   "roi_model": 0.0409,
+   "bets_learned": 42,
+   "roi_learned": -0.0668,
    "adopted": true,
    "coef": [
-    0.0904,
-    0.4774,
-    0.6056
+    0.08,
+    0.4624,
+    0.6218
    ]
   },
   "american-football|over|Passing touchdowns": {
-   "rows": 534,
-   "games": 94,
+   "rows": 540,
+   "games": 95,
    "test_games": 28,
-   "test_rows": 148,
-   "ll_model": 0.5581514980117613,
-   "ll_learned": 0.5610351663690271,
-   "ll_market": 0.5647534379268002,
+   "test_rows": 151,
+   "ll_model": 0.5547851887449884,
+   "ll_learned": 0.558253453983255,
+   "ll_market": 0.5615255396567046,
    "coef_train": [
-    -0.033,
-    0.2,
-    0.797
+    -0.04,
+    0.192,
+    0.81
    ],
-   "win_share": 0.442,
+   "win_share": 0.412,
    "bets_model": 22,
    "roi_model": 0.206,
-   "bets_learned": 8,
-   "roi_learned": 0.0625,
+   "bets_learned": 5,
+   "roi_learned": 0.7,
    "adopted": false,
    "why": "did not beat the model on the newest games"
   },
   "american-football|over|Passing yards": {
-   "rows": 1486,
-   "games": 94,
+   "rows": 1504,
+   "games": 95,
    "test_games": 28,
    "test_rows": 430,
-   "ll_model": 0.6226727850001333,
-   "ll_learned": 0.6068558703724434,
-   "ll_market": 0.6046991771125413,
+   "ll_model": 0.6347189303997808,
+   "ll_learned": 0.6122554988181769,
+   "ll_market": 0.6108339562722451,
    "coef_train": [
-    -0.056,
-    0.01,
-    0.953
+    -0.051,
+    0.013,
+    0.961
    ],
-   "win_share": 0.748,
-   "bets_model": 83,
-   "roi_model": 0.1943,
-   "adopted": false,
-   "why": "did not beat the model on the newest games"
+   "win_share": 0.84,
+   "bets_model": 77,
+   "roi_model": 0.1313,
+   "adopted": true,
+   "coef": [
+    0.0213,
+    0.0307,
+    0.8986
+   ]
   },
   "american-football|over|Rushing yards": {
-   "rows": 2850,
-   "games": 96,
+   "rows": 2880,
+   "games": 97,
    "test_games": 29,
-   "test_rows": 753,
-   "ll_model": 0.6586803707347241,
-   "ll_learned": 0.6125864325425509,
-   "ll_market": 0.6076916432493951,
+   "test_rows": 745,
+   "ll_model": 0.6456126179601059,
+   "ll_learned": 0.6010662465694991,
+   "ll_market": 0.6006025810996843,
    "coef_train": [
-    -0.279,
-    -0.091,
-    1.043
+    -0.259,
+    -0.097,
+    1.036
    ],
-   "win_share": 0.998,
-   "bets_model": 69,
-   "roi_model": -0.1193,
+   "win_share": 0.988,
+   "bets_model": 63,
+   "roi_model": -0.0355,
    "adopted": false,
    "why": "no better than the side-wide correction"
   },
@@ -247,111 +251,113 @@
    "test_games": 16,
    "test_rows": 137,
    "ll_model": 0.5630259011105891,
-   "ll_learned": 0.5711185894989541,
-   "ll_market": 0.5759379553814145,
+   "ll_learned": 0.571526763468252,
+   "ll_market": 0.5759379202729851,
    "coef_train": [
-    0.046,
-    0.205,
-    0.875
+    0.038,
+    0.191,
+    0.884
    ],
-   "win_share": 0.162,
+   "win_share": 0.144,
    "bets_model": 30,
    "roi_model": 0.2867,
-   "bets_learned": 1,
-   "roi_learned": -1.0,
    "adopted": false,
    "why": "did not beat the model on the newest games"
   },
   "american-football|over|Rushing and receiving yards": {
-   "rows": 2208,
-   "games": 95,
-   "test_games": 28,
-   "test_rows": 598,
-   "ll_model": 0.6298181886017031,
-   "ll_learned": 0.5871688472853278,
-   "ll_market": 0.5873651284999484,
+   "rows": 2251,
+   "games": 96,
+   "test_games": 29,
+   "test_rows": 641,
+   "ll_model": 0.632321514878952,
+   "ll_learned": 0.5856606259683591,
+   "ll_market": 0.5859180137777564,
    "coef_train": [
-    -0.029,
-    -0.025,
-    0.996
+    -0.032,
+    -0.031,
+    1.002
    ],
-   "win_share": 0.932,
-   "bets_model": 64,
-   "roi_model": 0.1119,
-   "adopted": false,
-   "why": "no better than the side-wide correction"
-  },
-  "american-football|over|Passing and rushing yards": {
-   "rows": 2507,
-   "games": 92,
-   "test_games": 28,
-   "test_rows": 735,
-   "ll_model": 0.4169275757950077,
-   "ll_learned": 0.3776921717879622,
-   "ll_market": 0.377759804550503,
-   "coef_train": [
-    -0.02,
-    0.035,
-    1.036
-   ],
-   "win_share": 0.992,
-   "bets_model": 69,
-   "roi_model": -0.0061,
+   "win_share": 0.948,
+   "bets_model": 66,
+   "roi_model": 0.0782,
    "adopted": true,
    "coef": [
-    0.0689,
-    -0.0047,
-    1.0938
+    -0.0519,
+    -0.0332,
+    1.0131
+   ]
+  },
+  "american-football|over|Passing and rushing yards": {
+   "rows": 2542,
+   "games": 93,
+   "test_games": 28,
+   "test_rows": 737,
+   "ll_model": 0.4233391228247217,
+   "ll_learned": 0.3838149393368543,
+   "ll_market": 0.3837959912678211,
+   "coef_train": [
+    -0.018,
+    0.026,
+    1.056
+   ],
+   "win_share": 0.992,
+   "bets_model": 65,
+   "roi_model": -0.034,
+   "adopted": true,
+   "coef": [
+    0.0505,
+    -0.0182,
+    1.1083
    ]
   },
   "american-football|under|Receiving yards": {
-   "rows": 870,
-   "games": 96,
+   "rows": 878,
+   "games": 97,
    "test_games": 29,
-   "test_rows": 250,
-   "ll_model": 0.7233929577676488,
-   "ll_learned": 0.6974877115790953,
-   "ll_market": 0.6934677969690263,
+   "test_rows": 247,
+   "ll_model": 0.7213841857467576,
+   "ll_learned": 0.6960749215069455,
+   "ll_market": 0.6934716910954524,
    "coef_train": [
-    -0.012,
-    0.372,
-    0.316
+    -0.021,
+    0.368,
+    0.323
    ],
-   "win_share": 0.998,
-   "bets_model": 90,
-   "roi_model": -0.1853,
-   "bets_learned": 18,
-   "roi_learned": -0.2872,
+   "win_share": 1.0,
+   "bets_model": 89,
+   "roi_model": -0.1556,
+   "bets_learned": 16,
+   "roi_learned": -0.3126,
    "adopted": true,
    "coef": [
-    -0.1068,
-    0.3743,
-    0.3137
+    -0.096,
+    0.366,
+    0.3213
    ]
   },
   "american-football|under|Receiving receptions": {
-   "rows": 904,
-   "games": 96,
+   "rows": 914,
+   "games": 97,
    "test_games": 29,
-   "test_rows": 272,
-   "ll_model": 0.6886668618796747,
-   "ll_learned": 0.6743752875145157,
-   "ll_market": 0.671550426772817,
+   "test_rows": 269,
+   "ll_model": 0.6866981768142193,
+   "ll_learned": 0.6730537400653585,
+   "ll_market": 0.6739917409158098,
    "coef_train": [
-    0.019,
-    0.409,
-    0.339
+    0.009,
+    0.41,
+    0.362
    ],
-   "win_share": 0.942,
-   "bets_model": 116,
-   "roi_model": -0.0716,
-   "bets_learned": 63,
-   "roi_learned": -0.045,
+   "win_share": 0.938,
+   "bets_model": 117,
+   "roi_model": -0.0311,
+   "bets_learned": 60,
+   "roi_learned": -0.1277,
    "adopted": true,
    "coef": [
-    -0.0867,
-    0.4742,
-    0.4091
+    -0.0739,
+    0.4691,
+    0.4192
    ]
   },
   "basketball|over|Blocks": {

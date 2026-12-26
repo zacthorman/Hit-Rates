@@ -260,7 +260,7 @@ DASH_JS = r"""
       <div><span>Possession</span><b>${g.poss ? Math.round(g.poss[0]) + " – " + Math.round(g.poss[1]) : "–"}</b></div>
       <div><span>Over 2.5 goals</span><b>${pct(g.o25)}</b></div><div><span>Both score</span><b>${pct(g.btts)}</b></div></div>
       <div><div class="d-wdl-l"><span><b>${w[0]}%</b>${esc(h)}</span><span><b>${w[1]}%</b>Draw</span><span><b>${w[2]}%</b>${esc(a)}</span></div>
-      <div class="d-wdl"><i style="width:${w[0]}%;background:${kit(0)}"></i><i style="width:${w[1]}%;background:var(--d-line)"></i><i style="width:${w[2]}%;background:${kit(1)}"></i></div></div>
+      <div class="d-wdl"><i style="width:${w[0]}%;background:${kit(0)}"></i><i style="width:${w[1]}%;background:var(--d-line)"></i><i style="width:${w[2]}%;background:${kit(1)}"></i></div></div>`
       + (SPORT === "football" ? `<a class="d-rep" href="preview/${DATA.fixture.id}.html">Read the full match report: line-ups, type of game, what stands out and prices against Pinnacle</a>` : "");
   }
 
