@@ -21891,15 +21891,15 @@
   "sport": "football",
   "kickoff": 1798306200,
   "selection": "Liverpool FC over 3.5 shots on target",
-  "chance": 0.7905514976241301,
-  "fair": 1.316289014485155,
+  "chance": 0.7940185994230391,
+  "fair": 1.304383364864455,
   "team": "Liverpool FC",
   "player": null,
   "stat": "Shots on target",
   "period": "ALL",
   "line": 3.5,
   "over": true,
-  "written": 1798304640.570357
+  "written": 1798305753.7370849
  },
  "16825033": {
   "event_id": 16825033,
@@ -21925,15 +21925,15 @@
   "sport": "football",
   "kickoff": 1798315200,
   "selection": "Harvey Barnes 2+ shots",
-  "chance": 0.7319364648311592,
-  "fair": 1.546157481876205,
+  "chance": 0.731932781670892,
+  "fair": 1.5462455366290189,
   "team": "Newcastle United",
   "player": "Harvey Barnes",
   "stat": "Shots",
   "period": "ALL",
   "line": 1.5,
   "over": true,
-  "written": 1798304640.570357
+  "written": 1798311218.096298
  },
  "16825035": {
   "event_id": 16825035,
@@ -21959,15 +21959,15 @@
   "sport": "american-football",
   "kickoff": 1798320600,
   "selection": "Samaje Perine 1+ receiving receptions",
-  "chance": 0.7034503554834534,
-  "fair": 1.4215644248452186,
+  "chance": 0.7034607592274321,
+  "fair": 1.421543400797848,
   "team": "Cincinnati Bengals",
   "player": "Samaje Perine",
   "stat": "Receiving receptions",
   "period": "ALL",
   "line": 0.5,
   "over": true,
-  "written": 1798304640.570357
+  "written": 1798311218.096298
  },
  "16825036": {
   "event_id": 16825036,
@@ -22043,15 +22043,32 @@
   "competition": "NFL",
   "sport": "american-football",
   "kickoff": 1798333200,
-  "selection": "Aaron Jones Sr. 40+ rushing and receiving yards",
-  "chance": 0.6843341710531331,
-  "fair": 1.4612743923938265,
-  "team": "Minnesota Vikings",
-  "player": "Aaron Jones Sr.",
-  "stat": "Rushing and receiving yards",
+  "selection": "Antonio Williams 3+ receiving receptions",
+  "chance": 0.6529973923113942,
+  "fair": 1.5313996836347716,
+  "team": "Washington Commanders",
+  "player": "Antonio Williams",
+  "stat": "Receiving receptions",
   "period": "ALL",
-  "line": 39.5,
+  "line": 2.5,
   "over": true,
-  "written": 1798304640.570357
+  "written": 1798311218.096298
+ },
+ "16363734": {
+  "event_id": 16363734,
+  "fixture": "Coventry City v Chelsea",
+  "competition": "Premier League",
+  "sport": "football",
+  "kickoff": 1798380000,
+  "selection": "Pedro Neto 1+ shots",
+  "chance": 0.7616491032862964,
+  "fair": 1.3709932256331587,
+  "team": "Chelsea",
+  "player": "Pedro Neto",
+  "stat": "Shots",
+  "period": "ALL",
+  "line": 0.5,
+  "over": true,
+  "written": 1798356299.6390688
  }
 }

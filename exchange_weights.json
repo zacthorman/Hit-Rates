@@ -1,15 +1,16 @@
 {
- "updated": "2026-12-25 23:09 UTC",
+ "updated": "2026-12-26 17:31 UTC",
  "weights": {
   "team|Goals|derived": 0.993,
   "team|Goals|exchange": 0.825,
-  "team|Both teams to score|exchange": 0.369,
-  "team|Match goals|exchange": 0.587,
-  "team|Match corners|exchange": 0.933,
-  "player|Shots on target|back": 0.445,
+  "team|Both teams to score|exchange": 0.325,
+  "team|Match goals|exchange": 0.631,
+  "team|Match corners|exchange": 0.934,
+  "player|Shots on target|back": 0.492,
   "player|Goals|back": 0.35,
-  "player|Anytime touchdown|back": 0.562,
-  "team|Match cards|exchange": 0.078
+  "player|Anytime touchdown|back": 0.563,
+  "team|Match cards|exchange": 0.078,
+  "player|Anytime touchdown|exchange": 0.631
  },
  "backMargin": {
   "SHOTS_ON_TARGET_P1": 0.381,
@@ -19,7 +20,7 @@
  },
  "fit": {
   "team|Goals|derived": {
-   "n": 3334,
+   "n": 3346,
    "raw": 1.0,
    "default": 0.5
   },
@@ -29,23 +30,23 @@
    "default": 0.5
   },
   "team|Both teams to score|exchange": {
-   "n": 340,
-   "raw": 0.35,
+   "n": 344,
+   "raw": 0.3,
    "default": 0.5
   },
   "team|Match goals|exchange": {
-   "n": 347,
-   "raw": 0.6,
+   "n": 351,
+   "raw": 0.65,
    "default": 0.5
   },
   "team|Match corners|exchange": {
-   "n": 325,
+   "n": 329,
    "raw": 1.0,
    "default": 0.5
   },
   "player|Shots on target|back": {
-   "n": 900,
-   "raw": 0.45,
+   "n": 903,
+   "raw": 0.5,
    "default": 0.35
   },
   "player|Goals|back": {
@@ -54,7 +55,7 @@
    "default": 0.35
   },
   "player|Anytime touchdown|back": {
-   "n": 120,
+   "n": 123,
    "raw": 0.65,
    "default": 0.35
   },
@@ -63,8 +64,13 @@
    "raw": 0.0,
    "default": 0.5
   },
+  "player|Anytime touchdown|exchange": {
+   "n": 30,
+   "raw": 0.85,
+   "default": 0.5
+  },
   "SHOTS_ON_TARGET_P1": {
-   "n": 847,
+   "n": 850,
    "raw": 0.4,
    "default": 0.06
   },
@@ -74,7 +80,7 @@
    "default": 0.1
   },
   "TO_SCORE_A_TOUCHDOWN": {
-   "n": 120,
+   "n": 123,
    "raw": 0.13,
    "default": 0.1
   },
@@ -84,5 +90,5 @@
    "default": 0.1
   }
  },
- "settled": 5996
+ "settled": 6028
 }
