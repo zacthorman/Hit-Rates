@@ -107,7 +107,11 @@ def prices_due() -> bool:
             bst = json.loads((_P(pp.ROOT) / "cache" / "betfair_sb_state.json").read_text()) \
                 if (_P(pp.ROOT) / "cache" / "betfair_sb_state.json").exists() else {}
             if (_P(pp.ROOT) / ".betfair_sb_off").exists() or bst.get("lockoutUntil", 0) > time.time():
-                return False
+                # 28 Dec 2026: during a Paddy lockout (not the off switch) the job still
+                # runs, so the exchange and Pinnacle prices, the game state and Tonight
+                # keep moving. On 27 Dec a 24-hour lockout meant no publish at all until
+                # one was run by hand the next afternoon.
+                return st.get("lockoutUntil", 0) > time.time()
             return bool(pp.candidates(st))
         left = pp.MAX_PER_DAY - pp.count_today(st)
         todo = pp.candidates(st)
@@ -146,10 +150,15 @@ def odds_due() -> bool:
 
 # 17 Dec 2026: on 10 Dec the prices job's publish hung and never returned. The job
 # kept BG_LOCK, so no odds, prices or sharp job could start and Bet365's prices
-# stopped for a week, with nothing in the log to say so. A publish waits at most
-# 25 minutes for another one and then takes about 10, so after PUBLISH_TIMEOUT
-# it is stuck: it is stopped, the job ends and the lock is free again.
-PUBLISH_TIMEOUT = 45 * 60
+# stopped for a week, with nothing in the log to say so. After PUBLISH_TIMEOUT a
+# publish is taken to be stuck: it is stopped, the job ends and the lock is free.
+#
+# 28 Dec 2026: two hours, not 45 minutes. On 27 Dec a publish slowed by failing
+# fetches (36 minutes in the price fetches alone) was stopped at 45 minutes,
+# about a minute before its push, and nothing reached the site for another 20
+# hours. The usual price publish takes about 17 minutes. The push has its own
+# one-minute stall limit in publish.sh, so this only has to catch a real hang.
+PUBLISH_TIMEOUT = 120 * 60
 
 
 def run_publish(env: dict | None = None) -> tuple[int, str]:
@@ -219,7 +228,15 @@ def notify_selections() -> None:
 def refresh_prices() -> None:
     PRICE_MARK.parent.mkdir(exist_ok=True)
     PRICE_MARK.touch()
-    say("prices refresh: fetching Paddy Power and publishing")
+    what = "fetching Paddy Power and publishing"
+    try:
+        import paddypower_prices as pp
+        why = pp.blocked(pp.load_state())
+        if why:
+            what = f"Paddy Power {why}, publishing without it"
+    except Exception:  # noqa: BLE001
+        pass
+    say(f"prices refresh: {what}")
     code, err = run_publish()
     say("prices refresh published" if code == 0 else f"prices refresh publish failed: {err}")
     notify_selections()

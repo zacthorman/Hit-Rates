@@ -112,6 +112,9 @@ if [ "${QUICK:-0}" != "1" ]; then  # QUICK=1 (line-ups): no price fetching, the 
 if [ -f .betfair.env ]; then
   "$PY" market_prices.py --days 3 >/dev/null && echo "  exchange prices refreshed" \
     || echo "  exchange prices not fetched (continuing with the model alone)"
+  # Darts lines and the paper trail are worked out when the page is rendered
+  # (darts_lines.py, darts_trail.py), so render it again on the new prices.
+  [ ! -f reports/darts.html ] || "$PY" rerender.py darts >/dev/null || echo "  darts page not re-rendered (continuing)"
 fi
 # Paddy Power's real prices for games in the next 30 hours (paddypower_prices.py).
 # Deliberately gentle: 15 to 30 seconds between games, capped per run and per

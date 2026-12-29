@@ -1451,6 +1451,52 @@ header { position: relative; }
 
 /* Darts matchday board (14 Nov 2026). Darts pages only. */
 #darts-board { margin: 4px 0 22px; }
+.dl { margin: 0 0 30px; }
+.dl:empty { display: none; }
+.dl h2, .dl-h2 { margin: 0; font-size: 21px; letter-spacing: -0.01em; }
+.dl-sub { margin: 4px 0 10px; color: var(--text-secondary); font-size: 14px; max-width: 68ch; }
+.dl-day { margin: 16px 0 8px; font-size: 14px; font-weight: 650; color: var(--text-secondary); }
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; align-items: start; }
+.dl-card { border: 1px solid var(--border); border-radius: 12px; background: var(--control-bg); padding: 14px 16px; min-width: 0; }
+.dl-none { background: transparent; }
+.dl-top { font-size: 13.5px; color: var(--text-secondary); }
+.dl-top b { color: var(--text-primary); margin-right: 4px; font-variant-numeric: tabular-nums; }
+.dl-line { margin: 5px 0 10px; font-size: 19px; font-weight: 680; letter-spacing: -0.01em; line-height: 1.25; }
+.dl-none .dl-line { color: var(--text-secondary); margin-bottom: 4px; }
+.dl-why { margin: 0; font-size: 13.5px; color: var(--text-secondary); }
+.dl-chance { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.dl-chance i { flex: 1; height: 8px; border-radius: 99px; background: var(--track); overflow: hidden; }
+.dl-chance em { display: block; height: 100%; background: var(--team-1); }
+.dl-price { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.dl-price b { font-size: 18px; }
+.dl-in { box-sizing: border-box; width: 78px; padding: 7px 9px; border: 1px solid var(--baseline); border-radius: 8px; background: var(--page); color: var(--text-primary); font: inherit; font-size: 16px; text-align: right; }
+.dl-in:focus-visible { outline: 2px solid var(--team-1); outline-offset: 1px; }
+.dl-v { font-size: 14px; }
+p.dl-v { margin: 6px 0 0; text-align: right; }
+p.dl-v:empty { display: none; }
+.dl-yes { color: var(--hit); } .dl-no { color: var(--miss); }
+.dl-more { margin-top: 10px; border-top: 1px solid var(--grid); padding-top: 9px; }
+.dl-more > summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--text-secondary); }
+.dl-more > summary:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+.dl small { color: var(--muted); font-size: 12.5px; }
+.dl-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.dl-table th { text-align: right; font-weight: 500; font-size: 12.5px; color: var(--muted); padding: 5px 6px; }
+.dl-table td { text-align: right; padding: 8px 6px; border-top: 1px solid var(--grid); }
+.dl-table th:first-child, .dl-table td:first-child { text-align: left; padding-left: 0; }
+.dl-table th:last-child, .dl-table td:last-child { padding-right: 0; }
+.dl-table td small { display: block; font-weight: 400; }
+.dl-table .dl-in { width: 66px; padding: 5px 7px; }
+.dl-table .dl-v b { display: block; font-size: 12px; margin-top: 3px; }
+.dl-pick td { font-weight: 680; }
+.dl-trail { max-width: 860px; }
+.dl-sum { display: flex; flex-wrap: wrap; gap: 8px 34px; margin: 10px 0 8px; }
+.dl-sum b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.dl-res { display: inline-block; min-width: 44px; text-align: center; font-size: 12.5px; font-weight: 650; padding: 2px 8px; border-radius: 6px; }
+.dl-w { color: var(--hr-win); background: var(--hr-win-bg); }
+.dl-l { color: var(--hr-lose); background: var(--hr-lose-bg); }
+.dl-o { color: var(--hr-open); background: var(--hr-open-bg); }
+.dl-open { margin-top: 10px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--control-bg); color: var(--text-primary); font: inherit; font-size: 13.5px; cursor: pointer; }
+@media (max-width: 560px) { .dl-grid { grid-template-columns: minmax(0, 1fr); } }
 .db-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 18px; margin-bottom: 10px; }
 .db-head h2 { margin: 0; font-size: 21px; letter-spacing: -0.01em; }
 .db-head p { margin: 3px 0 0; color: var(--muted); font-size: 13.5px; }
@@ -8163,7 +8209,7 @@ function fillPlayerStats() {
       const b = tabs.querySelector(`[data-tab="${t}"]`);
       if (b) b.hidden = true;
     });
-    const label = { team: "Stats", "best-team": "Best bets", lineups: "Match" };
+    const label = { team: "Stats", "best-team": "Player records", lineups: "Match" };
     Object.entries(label).forEach(([t, text]) => {
       const b = tabs.querySelector(`[data-tab="${t}"]`);
       if (b) b.textContent = text;
@@ -9624,7 +9670,7 @@ function dartsMatchView(el) {
       <div class="gs-vol"><span>Tie</span><b>${pct(m.most180[1])} &middot; ${fair(m.most180[1])}</b></div>
       <div class="gs-vol"><span>${escapeHtml(T[1].name)}</span><b>${pct(m.most180[2])} &middot; ${fair(m.most180[2])}</b></div></div>` : "";
 
-  el.innerHTML = head + dbTapeHtml() + dbBooksHtml()
+  el.innerHTML = dbLinesCard(DATA) + head + dbTapeHtml() + dbBooksHtml()
     + (totals ? `<h3 class="lu-h">Total legs</h3><div class="lu-card">${totals}</div>` : "")
     + (hcp ? `<h3 class="lu-h">Handicap (legs)</h3><div class="lu-card">${hcp}</div>` : "")
     + (scores ? `<h3 class="lu-h">Most likely scores</h3><div class="lu-card"><div class="gs-vols">${scores}</div></div>` : "")
@@ -10723,6 +10769,97 @@ function dbRow(f, idx, now) {
   </button>`;
 }
 
+/* Chosen bets and the paper trail (28 Dec 2026). darts_lines.py picks one line
+   a match and the price to ask for; darts_trail.py logs it before the match and
+   settles it after. Typing the bookmaker's odds into any box says bet or leave. */
+const DL_ODDS = {};
+function dlOdds(s) {
+  const t = String(s || "").trim().toLowerCase();
+  if (t === "evens" || t === "evs" || t === "even") return 2;
+  const m = t.match(/^([0-9.]+)[ ]*[/-][ ]*([0-9.]+)$/);
+  const v = m ? 1 + parseFloat(m[1]) / parseFloat(m[2]) : parseFloat(t);
+  return isFinite(v) && v > 1 ? v : null;
+}
+function dlVerdict(p, take, s) {
+  const o = dlOdds(s);
+  if (!o) return "";
+  const ev = Math.round((p * o - 1) * 100);
+  if (o >= take - 0.001) return `<b class="dl-yes">Bet: ${ev}% over fair</b>`;
+  return `<b class="dl-no">Leave: ${ev < 0 ? "too short" : "too close to fair"}</b>`;
+}
+function dlBox(key, x) {
+  return `<input class="dl-in" type="text" inputmode="text" placeholder="Odds" autocomplete="off" aria-label="Your odds for ${escapeHtml(x.label)}"
+    data-dlkey="${key}" data-p="${x.p}" data-take="${x.take}" value="${escapeHtml(DL_ODDS[key] || "")}">`;
+}
+function dbLinesTable(d, id, skipPick) {
+  const sc = d.scores.map(s => `${s[0]}-${s[1]} ${Math.round(s[2] * 100)}%`).join(", ");
+  const rows = d.lines.filter(x => !(skipPick && x.pick)).map(x => {
+    const key = id + x.kind;
+    return `<tr class="${x.pick ? "dl-pick" : ""}"><td>${escapeHtml(x.label)}${x.exch == null ? `<small>our estimate, no exchange price</small>` : ""}</td>
+      <td>${Math.round(x.p * 100)}%</td><td>${x.take.toFixed(2)}+</td>
+      <td>${dlBox(key, x)}<span class="dl-v" data-dlv="${key}">${dlVerdict(x.p, x.take, DL_ODDS[key])}</span></td></tr>`;
+  }).join("");
+  return `<table class="dl-table"><thead><tr><th>Line</th><th>Chance</th><th>Take at</th><th>Your odds</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <p class="def-sub">Likeliest scores: ${sc}. For interest, not a bet: even the top score usually loses.</p>`;
+}
+function dbLinesCard(f) {
+  const d = f.dartsLines;
+  if (!d) return "";
+  return `<h3 class="lu-h">Main lines</h3><div class="lu-card">${d.why ? `<p class="gs-script">No chosen bet. ${escapeHtml(d.why)}</p>` : ""}${dbLinesTable(d, f.fixture.id)}</div>`;
+}
+function dlCard(i) {
+  const f = ALL.fixtures[i], d = f.dartsLines, T = f.teams, x = d.lines.find(l => l.pick), key = f.fixture.id + (x ? x.kind : "");
+  const more = `<details class="dl-more" data-dlopen="${f.fixture.id}"><summary>Other lines</summary>${dbLinesTable(d, f.fixture.id, true)}
+    <button type="button" class="dl-open" data-dbfix="${i}">All stats for this match</button></details>`;
+  const top = `<div class="dl-top"><b>${dbTime(f.fixture.kickoff)}</b> ${escapeHtml(T[0].name)} v ${escapeHtml(T[1].name)}</div>`;
+  if (!x) return `<article class="dl-card dl-none">${top}<p class="dl-line">No bet</p><p class="dl-why">${escapeHtml(d.why)}</p>${more}</article>`;
+  const pc = Math.round(x.p * 100);
+  return `<article class="dl-card">${top}
+    <p class="dl-line">${escapeHtml(x.label)}</p>
+    <div class="dl-chance"><i><em style="width:${pc}%"></em></i><b>${pc}%</b></div>
+    <div class="dl-price"><span>Take <b>${x.take.toFixed(2)}</b> or bigger</span>${dlBox(key, x)}</div>
+    <p class="dl-v" data-dlv="${key}" aria-live="polite">${dlVerdict(x.p, x.take, DL_ODDS[key])}</p>${more}</article>`;
+}
+function dbMainLines(now) {
+  const idx = ALL.fixtures.map((f, i) => i).filter(i => ALL.fixtures[i].dartsLines && (ALL.fixtures[i].fixture.kickoff || 0) > now)
+    .sort((a, b) => ALL.fixtures[a].fixture.kickoff - ALL.fixtures[b].fixture.kickoff);
+  if (!idx.length) return "";
+  const days = [];
+  idx.forEach(i => {
+    const t = dbDay(ALL.fixtures[i].fixture.kickoff);
+    if (!days.length || days[days.length - 1][0] !== t) days.push([t, []]);
+    days[days.length - 1][1].push(i);
+  });
+  const read = ALL.fixtures[idx[0]].dartsLines.read;
+  const when = read ? new Date(read * 1000).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }) : "";
+  return `<h2>Chosen bets</h2>
+    <p class="dl-sub">One line per match. Type your bookmaker's odds in the box, like 1.91 or 10/11, and it says bet or leave.${when ? ` Betfair prices read ${when}.` : ""}</p>`
+    + days.map(([t, m]) => `<h3 class="dl-day">${t}</h3><div class="dl-grid">${m.map(dlCard).join("")}</div>`).join("");
+}
+function dlUnits(v) { return (v > 0 ? "+" : v < 0 ? "-" : "") + "£" + Math.abs(v).toFixed(2); }
+function dbTrail() {
+  const t = ALL.dartsTrail;
+  if (!t || !t.rows.length) return "";
+  const row = r => {
+    const res = r.result === "won" ? `<span class="dl-res dl-w">Won</span>` : r.result === "lost" ? `<span class="dl-res dl-l">Lost</span>` : `<span class="dl-res dl-o">Open</span>`;
+    const day = new Date(r.kickoff * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/London" });
+    return `<tr><td><b>${escapeHtml(r.label)}</b><small>${day}, ${escapeHtml(r.match)}${r.score ? ", " + escapeHtml(r.score) : ""}</small></td>
+      <td>${r.price ? r.price.toFixed(2) : "&ndash;"}</td><td>${res}</td><td>${r.profit == null ? "&ndash;" : dlUnits(r.profit)}</td></tr>`;
+  };
+  const table = rows => `<table class="dl-table dl-trail"><thead><tr><th>Bet</th><th>Odds</th><th>Result</th><th>£1 bet</th></tr></thead><tbody>${rows.map(row).join("")}</tbody></table>`;
+  const rule = t.rows.filter(r => r.src !== "extra"), extra = t.rows.filter(r => r.src === "extra");
+  const lost = t.bets - t.won;
+  return `<h2>Paper trail</h2>
+    <div class="dl-sum"><span><b>${t.won} won, ${lost} lost</b><small>${t.open} open</small></span>
+      <span><b class="${t.units >= 0 ? "dl-yes" : "dl-no"}">${dlUnits(t.units)}</b><small>at £1 a bet, Betfair prices</small></span>
+      <span><b>${t.bets} of ${t.judge}</b><small>bets before it can be judged${t.range ? `, range ${Math.round(t.range[0] * 100)}% to ${Math.round(t.range[1] * 100)}%` : ""}</small></span></div>
+    ${table(rule.slice(0, 8))}
+    ${rule.length > 8 ? `<details class="dl-more" data-dlopen="trail"><summary>${rule.length - 8} older bets</summary>${table(rule.slice(8))}</details>` : ""}
+    ${extra.length ? `<details class="dl-more" data-dlopen="extra"><summary>${extra.length} extra picks from chat, not counted above</summary>${table(extra)}</details>` : ""}
+    <p class="note">Each pick is logged before the match at Betfair's price then, and never changed. The odds logged are often under the take price, so this tests the picks, not the price rule.</p>`;
+}
+
 function dartsBoard() {
   if (SPORT !== "darts" || ALL.fixtures.length < 2) return;
   let el = document.getElementById("darts-board");
@@ -10761,7 +10898,9 @@ function dartsBoard() {
       <span title="3-dart average, last 10 matches">Avg</span><span title="180s per leg, last 10 matches played in legs">180s/leg</span>
       <span title="Checkout percentage: doubles hit over darts at a double, last 10">Checkout</span><span class="db-wl" title="Won and lost, last 10">Last 10</span></span><span></span></div>`;
   const cur = ALL.fixtures.indexOf(DATA);
-  el.innerHTML = `<div class="db-head">
+  const dlOpen = new Set([...document.querySelectorAll("details[data-dlopen][open]")].map(x => x.dataset.dlopen));
+  const chosen = dbMainLines(now);
+  el.innerHTML = `<section class="dl">${chosen}</section><section class="dl">${dbTrail()}</section><div class="db-head">
       <div><h2>${escapeHtml(comp)}: matchday board</h2>
         <p>${all.length} matches &middot; ${priced} priced off the exchange &middot; pick a match for every market on it</p></div>
       <div class="db-tools">
@@ -10774,6 +10913,10 @@ function dartsBoard() {
     + `<p class="note db-foot">Win is the chance used on the Match tab: the exchange price blended with the model where
         Betfair has one, the model alone where it does not. Avg, 180s a leg, checkout and the won-lost run are each
         player's last 10 matches across every event, so a floor match and a major sit side by side. Times are UK.</p>`;
+  const inBets = document.getElementById("dl-bets");
+  if (inBets) inBets.innerHTML = `<section class="dl">${chosen}</section><h2 class="dl-h2">Player records</h2>
+    <p class="dl-sub">How often each player has gone over a line lately, such as over 1.5 180s. These are stats to look through, not chosen bets.</p>`;
+  document.querySelectorAll("details[data-dlopen]").forEach(x => { x.open = dlOpen.has(x.dataset.dlopen); });
   dbMark();
 }
 
@@ -10876,6 +11019,13 @@ if (SPORT === "darts") {
     if (e.target.closest("#db-started")) { dbShowStarted = !dbShowStarted; dartsBoard(); }
   });
   document.addEventListener("input", e => {
+    if (e.target && e.target.classList && e.target.classList.contains("dl-in")) {
+      const k = e.target.dataset.dlkey, v = e.target.value;
+      DL_ODDS[k] = v;
+      document.querySelectorAll(`[data-dlv="${k}"]`).forEach(x => { x.innerHTML = dlVerdict(+e.target.dataset.p, +e.target.dataset.take, v); });
+      document.querySelectorAll(`[data-dlkey="${k}"]`).forEach(x => { if (x !== e.target) x.value = v; });
+      return;
+    }
     if (!e.target || e.target.id !== "db-q") return;
     const q = e.target.value.trim().toLowerCase();
     document.querySelectorAll("#darts-board .db-group").forEach(g => {
@@ -10924,7 +11074,7 @@ if (SPORT === "darts") {
   dartsBoard();
   dbRelabel();
   // Keep "started" honest on a page left open through a session.
-  setInterval(() => { if (!document.hidden && !(document.activeElement && document.activeElement.id === "db-q")) dartsBoard(); }, 300000);
+  setInterval(() => { if (!document.hidden && !(document.activeElement && /^(INPUT)$/.test(document.activeElement.tagName))) dartsBoard(); }, 300000);
 }
 
 """
@@ -11216,6 +11366,7 @@ def build_html(payload: dict) -> str:
 </div>
 
 <div class="panel" data-panel="best" hidden>
+  <div id="dl-bets"></div>
   <div class="controls">
     <div class="control-group">
       <span class="control-label">Min matches each side</span>
@@ -11457,6 +11608,13 @@ def _attach_darts(payload: dict) -> None:
     except Exception as exc:
         print(f"  darts checkout totals skipped: {type(exc).__name__}: {exc}")
     books = _darts_books()
+    try:
+        import darts_lines
+        line_events, line_time = darts_lines.load_events()
+        line_rates = darts_lines.Rates(darts_model.CACHE)
+    except Exception as exc:
+        print(f"  darts main lines skipped: {type(exc).__name__}: {exc}")
+        darts_lines = None
     # SofaScore leaves bestOfLegs off some fixtures (Aspinall v Kuivenhoven,
     # 14 Nov 2026), which used to leave the Match tab empty. Every match in
     # one round of one event is the same length, so borrow the commonest
@@ -11503,6 +11661,21 @@ def _attach_darts(payload: dict) -> None:
             if assumed:
                 got["formatAssumed"] = True
             f["dartsModel"] = got
+        f.pop("dartsLines", None)
+        if got and darts_lines:
+            try:
+                f["dartsLines"] = dict(darts_lines.main_lines(
+                    teams[0].get("name"), teams[1].get("name"), fmt, line_events.get(str(fx.get("id"))),
+                    got["modelWinA"], line_rates.pair(teams[0].get("id"), teams[1].get("id"), fx.get("kickoff"))),
+                    read=line_time)
+            except Exception as exc:
+                print(f"  darts main lines skipped for {fx.get('id')}: {type(exc).__name__}: {exc}")
+    payload.pop("dartsTrail", None)
+    try:
+        import darts_trail
+        payload["dartsTrail"] = darts_trail.update(darts, darts_model.load_matches())
+    except Exception as exc:
+        print(f"  darts paper trail skipped: {type(exc).__name__}: {exc}")
     if snapshots and darts_market:
         try:
             darts_market.log_snapshot(snapshots)

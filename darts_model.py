@@ -80,6 +80,13 @@ def load_matches(cache_dir: Path = CACHE) -> list[dict]:
             for e in data.get("events") or []:
                 if ((e.get("homeTeam") or {}).get("sport") or {}).get("slug") != "darts":
                     continue
+                # A finished match stays finished. The "next" files are read
+                # second and can hold the same match from before it was
+                # played, which wiped 12 results out of the ratings (Dec 2026).
+                old = found.get(e["id"])
+                if old and (old.get("status") or {}).get("type") == "finished" \
+                        and (e.get("status") or {}).get("type") != "finished":
+                    continue
                 found[e["id"]] = e
     out = []
     for e in found.values():

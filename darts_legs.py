@@ -92,6 +92,10 @@ def load_matches(cache_dir: Path) -> list[dict]:
                 continue
             for e in data.get("events") or []:
                 if ((e.get("homeTeam") or {}).get("sport") or {}).get("slug") == "darts":
+                    old = raw.get(e["id"])      # a finished match stays finished
+                    if old and (old.get("status") or {}).get("type") == "finished" \
+                            and (e.get("status") or {}).get("type") != "finished":
+                        continue
                     raw[e["id"]] = e
     out = []
     for m in dm.load_matches(Path(cache_dir)):
