@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 23:09 UTC",
+ "updated": "2026-12-29 21:37 UTC",
  "weights": {
   "team|Goals|derived": 0.993,
   "team|Goals|exchange": 0.825,
@@ -10,7 +10,7 @@
   "player|Goals|back": 0.311,
   "player|Anytime touchdown|back": 0.565,
   "team|Match cards|exchange": 0.075,
-  "player|Anytime touchdown|exchange": 0.722
+  "player|Anytime touchdown|exchange": 0.728
  },
  "backMargin": {
   "SHOTS_ON_TARGET_P1": 0.382,
@@ -20,7 +20,7 @@
  },
  "fit": {
   "team|Goals|derived": {
-   "n": 3412,
+   "n": 3415,
    "raw": 1.0,
    "default": 0.5
   },
@@ -65,7 +65,7 @@
    "default": 0.5
   },
   "player|Anytime touchdown|exchange": {
-   "n": 40,
+   "n": 42,
    "raw": 1.0,
    "default": 0.5
   },
@@ -90,5 +90,5 @@
    "default": 0.1
   }
  },
- "settled": 6240
+ "settled": 6245
 }
