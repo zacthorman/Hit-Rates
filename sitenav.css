@@ -1,137 +1,131 @@
-/* Hit Rates colour layer (3 Nov 2026). Navy and amber for the site itself;
-   green, red and amber only ever mean won, lost and open; blue and purple
-   are the two teams on match pages. Loaded after each page's own styles. */
+/* Hit Rates colour layer. Redrawn 30 Dec 2026: one navy family for every page,
+   amber for "selected", green and red only for won / lost and the two balls in
+   the header. Loaded after each page's own styles, so it renames that page's
+   colour variables rather than restyling its parts one by one. */
+
+/* ---- palette ---- */
 :root {
-  --hr-navy: #13265c; --hr-navy-2: #1f3f8f; --hr-head: #1d3a8a;
-  --hr-amber: #f5a524; --hr-ink: #241600;
-  --hr-tint: #eef2fb; --hr-tint-2: #f6f8fd;
-  --hr-win: #15803d; --hr-win-bg: #dcf5e4;
-  --hr-lose: #b91c1c; --hr-lose-bg: #fde3e3;
-  --hr-open: #9a6200; --hr-open-bg: #fdf0cf;
-  --hr-sel: #1f3f8f; --hr-sel-ink: #ffffff;
+  --hr-page: #edf0f6; --hr-panel: #ffffff; --hr-raised: #f4f6fb; --hr-line: #d5dbe8;
+  --hr-ink: #111b33; --hr-soft: #45526f; --hr-mute: #5f6c88;
+  --hr-blue: #2350b5; --hr-amber: #f2ab1d; --hr-on-amber: #1f1500; --hr-amber-ink: #8a5a00;
+  --hr-green: #14853f; --hr-red: #cf2f2f;
+  --hr-win-bg: #dcf3e4; --hr-lose-bg: #fbe2e2; --hr-open: #8a5a00; --hr-open-bg: #fbeccb;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --hr-head: #9db8ff; --hr-amber: #fbbf24;
-    --hr-tint: rgba(110,140,255,.10); --hr-tint-2: rgba(110,140,255,.05);
-    --hr-win: #4ade80; --hr-win-bg: rgba(74,222,128,.14);
-    --hr-lose: #f87171; --hr-lose-bg: rgba(248,113,113,.14);
-    --hr-open: #facc15; --hr-open-bg: rgba(250,204,21,.13);
-    --hr-sel: #fbbf24; --hr-sel-ink: #241600;
+    --hr-page: #0e1728; --hr-panel: #16213a; --hr-raised: #1f2c49; --hr-line: #2b3a5b;
+    --hr-ink: #f1f4fb; --hr-soft: #c3cde1; --hr-mute: #93a2c0;
+    --hr-blue: #9dbcff; --hr-amber: #ffc036; --hr-on-amber: #1f1500; --hr-amber-ink: #ffc036;
+    --hr-green: #3fd07f; --hr-red: #ff5a52;
+    --hr-win-bg: rgba(63,208,127,.15); --hr-lose-bg: rgba(255,90,82,.15); --hr-open: #ffc036; --hr-open-bg: rgba(255,192,54,.14);
   }
 }
 :root[data-theme="dark"] {
-  --hr-head: #9db8ff; --hr-amber: #fbbf24;
-  --hr-tint: rgba(110,140,255,.10); --hr-tint-2: rgba(110,140,255,.05);
-  --hr-win: #4ade80; --hr-win-bg: rgba(74,222,128,.14);
-  --hr-lose: #f87171; --hr-lose-bg: rgba(248,113,113,.14);
-  --hr-open: #facc15; --hr-open-bg: rgba(250,204,21,.13);
-  --hr-sel: #fbbf24; --hr-sel-ink: #241600;
+  --hr-page: #0e1728; --hr-panel: #16213a; --hr-raised: #1f2c49; --hr-line: #2b3a5b;
+  --hr-ink: #f1f4fb; --hr-soft: #c3cde1; --hr-mute: #93a2c0;
+  --hr-blue: #9dbcff; --hr-amber: #ffc036; --hr-on-amber: #1f1500; --hr-amber-ink: #ffc036;
+  --hr-green: #3fd07f; --hr-red: #ff5a52;
+  --hr-win-bg: rgba(63,208,127,.15); --hr-lose-bg: rgba(255,90,82,.15); --hr-open: #ffc036; --hr-open-bg: rgba(255,192,54,.14);
 }
 
-/* ---- the shared header and footer ---- */
-.hr-nav { background: linear-gradient(100deg, #10204f 0%, #1c3a86 70%, #2547a3 100%) !important;
-  border-bottom: 0 !important; box-shadow: 0 2px 10px rgba(16,32,79,.18); }
-.hr-brand { color: #fff !important; }
-.hr-brand i { background: var(--hr-amber) !important; border-radius: 50% !important; width: 10px !important; height: 10px !important;
-  box-shadow: 0 0 0 3px rgba(245,165,36,.25); }
-.hr-links a { color: rgba(255,255,255,.78) !important; }
-.hr-links a:hover { color: #fff !important; background: rgba(255,255,255,.12) !important; }
-.hr-links a[aria-current] { background: var(--hr-amber) !important; color: var(--hr-ink) !important; font-weight: 650; }
-.hr-rec { color: rgba(255,255,255,.85) !important; border-color: rgba(255,255,255,.28) !important; background: rgba(255,255,255,.06); }
-.hr-rec .pos { color: #6ee7a0 !important; } .hr-rec .neg { color: #ffb4b4 !important; }
-.hr-foot { border-top: 3px solid var(--hr-amber) !important; }
+/* Every page's own variable names, pointed at the palette. The doubled
+   attribute outranks each page's :root:not([data-theme="light"]) block. */
+:root[class*="hr-p-"][class*="hr-p-"] {
+  --page: var(--hr-page); --bg: var(--hr-page);
+  --surface: var(--hr-panel); --surface-1: var(--hr-panel); --card: var(--hr-panel);
+  --raised: var(--hr-raised); --control-bg: var(--hr-panel); --tint: var(--hr-raised); --track: var(--hr-raised);
+  --text: var(--hr-ink); --text-primary: var(--hr-ink); --fg: var(--hr-ink); --tx: var(--hr-ink);
+  --text-secondary: var(--hr-soft); --muted: var(--hr-mute); --mu: var(--hr-mute);
+  --border: var(--hr-line); --line: var(--hr-line); --bd: var(--hr-line); --grid: var(--hr-line); --baseline: var(--hr-line);
+  --link: var(--hr-blue); --accent: var(--hr-amber); --on-accent: var(--hr-on-amber); --accent-soft: var(--hr-raised);
+  --control-active: var(--hr-amber); --control-active-text: var(--hr-on-amber);
+  --win: var(--hr-green); --lose: var(--hr-red); --good: var(--hr-green); --open: var(--hr-open); --pos: var(--hr-green); --neg: var(--hr-red);
+  --today: var(--hr-red);
+}
+html[class*="hr-p-"] body.hr-dash.hr-dash {
+  --d-bg: var(--hr-panel); --d-ink: var(--hr-ink); --d-mu: var(--hr-mute); --d-fa: var(--hr-mute);
+  --d-line: var(--hr-line); --d-soft: var(--hr-raised); --d-up: var(--hr-green); --d-dn: var(--hr-red);
+}
+html[class*="hr-p-"] body { background: var(--hr-page); color: var(--hr-ink); }
+html[class*="hr-p-"] body, html[class*="hr-p-"] :is(button, input, select) {
+  font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif; }
 
-/* ---- fixtures (home) ---- */
-html.hr-p-index { --accent: var(--hr-sel); --on-accent: var(--hr-sel-ink); --link: var(--hr-head); }
-html.hr-p-index .sports button[aria-pressed="true"] { color: var(--hr-head); border-bottom-color: var(--hr-amber); border-bottom-width: 3px; }
-html.hr-p-index .day { color: var(--hr-head); }
-html.hr-p-index .day.soon { color: #c2410c; }
-html.hr-p-index .day.soon::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-  background: #f97316; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 0 3px rgba(249,115,22,.2); }
-html.hr-p-index .time { color: var(--hr-head); }
-html.hr-p-index li a:hover { background: var(--hr-tint-2); }
-html.hr-p-index ul { border-left: 3px solid var(--hr-navy-2); }
-html.hr-p-index .rail-title { color: var(--hr-head); }
-html.hr-p-index .rail a { border-left: 3px solid var(--hr-amber) !important; }
-html.hr-p-index .pick { border-top: 3px solid var(--hr-amber); }
+/* ---- the two balls: green for Hit Rates, red for Today ---- */
+.hr-ball { position: relative; display: inline-block; flex: none; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--ball, var(--hr-green)); animation: hr-breathe 1.9s ease-in-out infinite; }
+.hr-ball::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; opacity: .45;
+  animation: hr-ring 1.9s ease-out infinite; }
+.hr-ball.live { --ball: var(--hr-red); }
+a:hover > .hr-ball, a:hover > .hr-ball::after { animation-duration: .7s; }
+@keyframes hr-breathe { 0%, 100% { transform: scale(.72); } 50% { transform: scale(1.18); } }
+@keyframes hr-ring { 0%, 35% { transform: scale(1); opacity: .45; } 100% { transform: scale(2.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hr-ball, .hr-ball::after { animation: none; } .hr-ball::after { opacity: 0; } }
 
-/* ---- tonight ---- */
-html.hr-p-tonight h1 { color: var(--hr-head); }
-html.hr-p-tonight .main > input:checked + label { background: var(--hr-sel); border-color: var(--hr-sel); color: var(--hr-sel-ink); }
-html.hr-p-tonight .warn { border-left-color: var(--hr-amber); background: var(--hr-tint-2); border-radius: 0 8px 8px 0; }
-html.hr-p-tonight details.game > summary .ko { color: var(--hr-head); }
-html.hr-p-tonight details.game[open] { background: var(--hr-tint-2); border-radius: 10px; padding: 0 12px 6px; margin: 0 -12px; }
-html.hr-p-tonight .pbar .ph { background: #2a78d6; } html.hr-p-tonight .pbar .pa { background: #7a4fd6; }
-html.hr-p-tonight .best .k { background: var(--hr-amber) !important; color: var(--hr-ink) !important; }
-html.hr-p-tonight .nobet { color: var(--hr-lose); }
-html.hr-p-tonight h3 { color: var(--hr-head); }
-html.hr-p-tonight .vbox { border-left: 3px solid var(--hr-navy-2); padding-left: 12px; }
-html.hr-p-tonight th { background: var(--hr-tint); }
+/* ---- header and footer ---- */
+html { overflow-x: clip; }
+.hr-nav, .hr-foot { width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); box-sizing: border-box;
+  font: 15px/1.4 "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.hr-nav { background: var(--hr-page); margin-bottom: 18px; position: relative; z-index: 40; }
+.hr-nav-in { max-width: 1240px; margin: 0 auto; padding: 0 18px; min-height: 52px; display: flex; align-items: stretch; gap: 26px; }
+.hr-nav a.hr-brand, .hr-nav a.hr-today { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap; color: var(--hr-ink); }
+.hr-brand { font-weight: 600; font-size: 19px; letter-spacing: -.015em; }
+.hr-today { font-size: 15px; }
+.hr-nav a.hr-today:not([aria-current]) { color: var(--hr-soft); }
+.hr-nav a:hover { color: var(--hr-ink); }
+.hr-nav a:focus-visible, .hr-foot a:focus-visible { outline: 2px solid var(--hr-amber); outline-offset: 3px; border-radius: 3px; }
+.hr-foot { background: var(--hr-panel); margin-top: 88px; padding: 28px 0 40px; }
+.hr-foot p { max-width: 1240px; margin: 0 auto; padding: 0 18px; color: var(--hr-mute); font-size: 13.5px; }
+.hr-foot p + p { margin-top: 10px; }
+.hr-foot nav { max-width: 1240px; margin: 0 auto 12px; padding: 0 18px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.hr-foot a { color: var(--hr-soft); text-underline-offset: 3px; }
+.hr-foot nav a { font-weight: 600; font-size: 14px; text-decoration: none; }
+.hr-foot nav a:hover { text-decoration: underline; }
+@media (max-width: 820px) {
+  .hr-nav-in { flex-wrap: wrap; gap: 0 20px; padding: 0 14px; }
+  .hr-nav a.hr-brand, .hr-nav a.hr-today { min-height: 46px; }
+  .hr-today { margin-left: auto; }
+  .hr-foot p, .hr-foot nav { padding: 0 14px; }
+}
 
-/* ---- match pages and the pick pages ---- */
-/* :root.x:not([data-x]) outranks the page's own :root:not([data-theme]) dark block. */
-:root.hr-p-report:not([data-x]), :root.hr-p-picker:not([data-x]) { --control-active: var(--hr-sel); --control-active-text: var(--hr-sel-ink); }
-html.hr-p-report h1, html.hr-p-picker h1 { color: var(--hr-head); }
-html.hr-p-report .n2-top[aria-selected="true"] { color: var(--hr-head); border-bottom-color: var(--hr-amber); }
-html.hr-p-report .n2-sub[aria-selected="true"] { background: var(--hr-sel); color: var(--hr-sel-ink); border-color: var(--hr-sel); }
+/* ---- match pages and pick pages ---- */
+html.hr-p-report .competition, html.hr-p-report .control-label, html.hr-p-report .gs-caption, html.hr-p-report .mo-label,
+html.hr-p-report .gs-tab h3, html.hr-p-report .db-group h3, html.hr-p-report .gs2 .gs-lab, html.hr-p-report .gs2 .gs-tile .k,
+html.hr-p-report .gs2 .gs2-poss-l, html.hr-p-report .lu-vs-mid, html.hr-p-report .pp-section, html.hr-p-report .pp-xilabel,
+html.hr-p-record th { text-transform: none; letter-spacing: 0; font-size: 13px; }
+html.hr-p-report h1 { font-weight: 600; font-size: clamp(34px, 4.4vw, 54px); letter-spacing: -.03em; line-height: 1.05; margin-bottom: 10px; }
+html.hr-p-report .hr-nav-in { max-width: min(1680px, calc(100vw - 48px)); padding: 0; }
+html.hr-p-report #hrtabs { border-bottom: 0; margin: 30px 0 22px; }
+html.hr-p-report #hrdash .d-head { border-bottom: 0; padding-bottom: 0; }
+html.hr-p-report #hrdash .d-head h2 { font-size: 26px; }
+html.hr-p-report #hrdash .d-sec { padding-top: 40px; }
+html.hr-p-report .competition { font-size: 15px; }
+html.hr-p-report .back { box-shadow: none; border-color: transparent; border-radius: 999px; font-weight: 600; }
+html.hr-p-report #hrtabs button { font-size: 16px; font-weight: 600; }
+html.hr-p-report #hrtabs button[aria-selected="true"] { border-bottom: 3px solid var(--hr-amber); }
+html.hr-p-report #hrdash .d-note { border-radius: 18px; padding: 20px; border-color: transparent; }
+html.hr-p-report #hrdash .d-note:hover { box-shadow: none; border-color: var(--hr-blue); }
+html.hr-p-report #hrdash :is(.d-panel, .d-rail, .d-bets) { border-radius: 18px; background: var(--hr-panel); border-color: transparent; }
+html.hr-p-report #hrdash .d-rail button[aria-current="true"] { box-shadow: inset 3px 0 0 var(--hr-amber); }
+html.hr-p-report .n2-top[aria-selected="true"] { border-bottom-color: var(--hr-amber); }
 
-/* ---- best bets, track record, Paddy Power log, model v market ---- */
-html.hr-p-bets h1, html.hr-p-record h1, html.hr-p-pp h1, html.hr-p-market h1 { color: var(--hr-head); }
-html.hr-p-bets h2, html.hr-p-record h2, html.hr-p-pp h2, html.hr-p-market h2 { color: var(--hr-head); }
-html.hr-p-bets .stat, html.hr-p-pp .card, html.hr-p-market .kpi { border-top: 3px solid var(--hr-amber) !important; }
-html.hr-p-bets .stat:nth-child(1), html.hr-p-pp .cards > .card:nth-child(1), html.hr-p-market .kpi:nth-child(1) { border-top-color: var(--hr-navy-2) !important; }
-html.hr-p-bets .tabs button[aria-selected=true] { color: var(--hr-head); border-color: var(--hr-amber); }
-html.hr-p-bets .card { border-left: 3px solid var(--hr-navy-2); }
-html.hr-p-bets .pill.win, html.hr-p-bets .pill.open, html.hr-p-bets .pill.lose { border-color: transparent; }
-html.hr-p-bets .pill.win { background: var(--hr-win-bg); color: var(--hr-win); }
-html.hr-p-bets .pill.lose { background: var(--hr-lose-bg); color: var(--hr-lose); }
+/* ---- tonight, best bets, track record, Paddy Power log, model v market ---- */
+html.hr-p-tonight .warn { border-left-color: var(--hr-amber); background: var(--hr-panel); }
+html.hr-p-tonight .main > input:checked + label, html.hr-p-tonight .tabs > input:checked + label {
+  background: var(--hr-amber); color: var(--hr-on-amber); border-color: var(--hr-amber); }
+html.hr-p-tonight .best .k { background: var(--hr-amber); color: var(--hr-on-amber); }
+html.hr-p-tonight details.game > summary .ko { color: var(--hr-blue); }
+html.hr-p-tonight details.game[open] { background: var(--hr-panel); border-radius: 6px; padding: 0 12px 6px; margin: 0 -12px; }
+html.hr-p-tonight .nobet { color: var(--hr-red); }
+html.hr-p-tonight .tag.ok { color: var(--hr-green); border-color: var(--hr-green); background: var(--hr-win-bg); }
+html.hr-p-bets .tabs button[aria-selected=true] { border-color: var(--hr-amber); }
+html.hr-p-bets .pill { border-color: transparent; }
+html.hr-p-bets .pill.win, html.hr-p-pp .res.win { background: var(--hr-win-bg); color: var(--hr-green); }
+html.hr-p-bets .pill.lose, html.hr-p-pp .res.lose { background: var(--hr-lose-bg); color: var(--hr-red); }
 html.hr-p-bets .pill.open { background: var(--hr-open-bg); color: var(--hr-open); }
-html.hr-p-record th, html.hr-p-pp th, html.hr-p-market th, html.hr-p-bets th { background: var(--hr-tint); }
-html.hr-p-record .big { color: var(--hr-head); }
-html.hr-p-record td .pos, html.hr-p-record td .neg { padding: 1px 7px; border-radius: 99px; font-weight: 600; }
-html.hr-p-record td .pos { background: var(--hr-win-bg); } html.hr-p-record td .neg { background: var(--hr-lose-bg); }
-html.hr-p-pp .res.win { background: var(--hr-win-bg); border-radius: 99px; }
-html.hr-p-pp .res.lose { background: var(--hr-lose-bg); border-radius: 99px; }
-html.hr-p-pp td.pos, html.hr-p-pp td.neg { font-weight: 600; }
+html.hr-p-record .pos { color: var(--hr-green); } html.hr-p-record .neg { color: var(--hr-red); }
 
 /* The header sits flush with the top on pages whose body has top padding. */
 html.hr-p-tonight body, html.hr-p-record body, html.hr-p-report body, html.hr-p-picker body { padding-top: 0 !important; }
-.hr-nav { margin-bottom: 22px !important; }
-html.hr-p-tonight .tabs > input:checked + label { background: var(--hr-sel); color: var(--hr-sel-ink); border-color: var(--hr-sel); }
-html.hr-p-tonight .argue { border-left-color: var(--hr-navy-2); }
-html.hr-p-tonight .tag.ok { color: var(--hr-win); border-color: var(--hr-win); background: var(--hr-win-bg); }
 
 /* Controls taken off the match pages, 3 Dec 2026 (report.py marks them). */
 .hr-off { display: none !important; }
-.hr-foot p + p { padding-top: 0; }
-
-/* Clean header, 3 Dec 2026: white bar, ink text, one green mark, to match the
-   match dashboard (matchdash.py). Overrides the navy and amber above. */
-.hr-nav { background: #ffffff !important; border-bottom: 1px solid #e6e8ec !important; }
-.hr-brand { color: #0d1117 !important; }
-.hr-brand i { background: #0b7a3e !important; border-radius: 2px !important; width: 9px !important; height: 9px !important; }
-.hr-links a { color: #646b76 !important; }
-.hr-links a:hover { color: #0d1117 !important; background: #f6f7f9 !important; }
-.hr-links a[aria-current] { background: #0d1117 !important; color: #ffffff !important; font-weight: 600; }
-.hr-rec { color: #646b76 !important; border-color: #e6e8ec !important; background: transparent !important; }
-.hr-rec .pos { color: #0b7a3e !important; } .hr-rec .neg { color: #c2342e !important; }
-.hr-foot { border-top: 1px solid #e6e8ec !important; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hr-nav { background: #0d1015 !important; border-bottom-color: #232832 !important; }
-  :root:not([data-theme="light"]) .hr-brand { color: #eceef2 !important; }
-  :root:not([data-theme="light"]) .hr-links a { color: #98a0ab !important; }
-  :root:not([data-theme="light"]) .hr-links a:hover { color: #eceef2 !important; background: #151920 !important; }
-  :root:not([data-theme="light"]) .hr-links a[aria-current] { background: #eceef2 !important; color: #0d1015 !important; }
-  :root:not([data-theme="light"]) .hr-rec { color: #98a0ab !important; border-color: #232832 !important; }
-  :root:not([data-theme="light"]) .hr-rec .pos { color: #41c47c !important; } :root:not([data-theme="light"]) .hr-rec .neg { color: #f0716b !important; }
-  :root:not([data-theme="light"]) .hr-foot { border-top-color: #232832 !important; }
-}
-:root[data-theme="dark"] .hr-nav { background: #0d1015 !important; border-bottom-color: #232832 !important; }
-:root[data-theme="dark"] .hr-brand { color: #eceef2 !important; }
-:root[data-theme="dark"] .hr-links a { color: #98a0ab !important; }
-:root[data-theme="dark"] .hr-links a[aria-current] { background: #eceef2 !important; color: #0d1015 !important; }
-:root[data-theme="dark"] .hr-rec { color: #98a0ab !important; border-color: #232832 !important; }
-:root[data-theme="dark"] .hr-foot { border-top-color: #232832 !important; }
-:root[data-theme="dark"] .hr-links a:hover { color: #eceef2 !important; background: #151920 !important; }
-:root[data-theme="dark"] .hr-rec .pos { color: #41c47c !important; } :root[data-theme="dark"] .hr-rec .neg { color: #f0716b !important; }

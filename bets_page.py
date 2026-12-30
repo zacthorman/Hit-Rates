@@ -140,12 +140,12 @@ def summary_tab(s: dict, items: list[dict], ch: dict) -> str:
     roi = rec.get("roi")
     money_tile = (f'<div class="stat"><span>At Paddy prices</span><b class="{"pos" if roi > 0 else "neg"}">{roi * 100:+.1f}%</b>'
                   f'<small><a href="papertrade.html">{rec["n"]:,} bets, level stakes</a></small></div>') if roi is not None else ""
-    tiles = f"""<div class="stats">{money_tile}
+    tiles = f"""<div class="stats">
 <div class="stat"><span>Legs landed</span><b>{pct(hit)}</b><small>{s["legs_won"]}/{s["legs_settled"]}, site said {pct(s["said"])}</small></div>
 <div class="stat" hidden><span>Site said</span><b>{pct(s["said"])}</b><small>{"honest" if hit is not None and s["said"] and abs(hit - s["said"]) <= .05 else "over-confident" if hit is not None and s["said"] and hit < s["said"] else "under-selling" if hit is not None else ""}</small></div>
 <div class="stat"><span>Bets landed</span><b>{s["bets_won"]}/{s["bets_settled"]}</b><small>{pct(s["bets_won"] / s["bets_settled"]) if s["bets_settled"] else ""}</small></div>
 <div class="stat"><span>Challenge</span><b class="{"pos" if ch["total"] >= 0 else "neg"}">{money(ch["total"])}</b><small>{ch["label"]}</small></div>
-</div>"""
+{money_tile}</div>"""
     wins = "".join(pick_card(i, "win") for i in notable_wins(items)) or \
         '<p class="muted">No wins settled yet.</p>'
     todo = "".join(pick_card(i, "open") for i in best_to_do(items)) or \

@@ -275,6 +275,10 @@ if [ -f market-check.html ]; then cp market-check.html "$STAGE"/; fi
 if [ -f pp-results.html ]; then cp pp-results.html "$STAGE"/; fi
 if [ -f papertrade.html ]; then cp papertrade.html "$STAGE"/; fi
 cp -R reports "$STAGE"/
+if [ -d fonts ]; then cp -R fonts "$STAGE"/; fi
+# Today's header, footer and colours on every staged page (sitenav.py, 30 Dec
+# 2026): the match pages are only rebuilt overnight, so they carry old ones.
+"$PY" sitenav.py refresh "$STAGE" || echo "  headers not refreshed (publishing the pages as they are)"
 # Stops GitHub running the site through Jekyll, which it has no need to do
 # and which is the piece that failed during the outage.
 touch "$STAGE"/.nojekyll

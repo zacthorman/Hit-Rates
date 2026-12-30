@@ -134,11 +134,11 @@ def research_card() -> str:
     lines = "".join(
         f"<li>{_html.escape(p['selection'])} <small>{_html.escape(p['fixture'])}, "
         f"{p['chance'] * 100:.0f}%, fair {p['fair']:.2f}</small></li>" for p in picks[:4])
-    return (f'<div class="pick" style="margin-bottom:12px">'
-            f'<h2>{_html.escape(data.get("title", "Researched picks"))} &middot; tonight</h2>'
+    return (f'<div class="pick">'
+            f'<h2>{_html.escape(data.get("title", "Researched picks"))}, tonight</h2>'
             f'<div class="sel">{len(picks)} picks checked against line-ups, team news and referees</div>'
             f'<ol>{lines}</ol>'
-            f'<div class="odds"><a href="tonight.html">All {len(picks)}, with the reasons &rarr;</a></div>'
+            f'<div class="odds"><a href="tonight.html">All {len(picks)}, with the reasons</a></div>'
             f'</div>')
 
 
@@ -252,7 +252,7 @@ def main() -> None:
     page = PAGE.replace("__PAYLOAD__", payload).replace("__RESEARCH__", research_card())
     out = ROOT / "index.html"
     import sitenav
-    site_guard.atomic_write(out, sitenav.wrap(page, "index"))
+    site_guard.atomic_write(out, sitenav.wrap(page, "index", slot=SPORT_TABS))
 
     # The picker reads the same reports this index just read, so building it
     # here is what stops the two drifting: a report rebuilt without its picker
@@ -327,6 +327,9 @@ def main() -> None:
             print("Add --prune to delete their files too.")
 
 
+# The sport tabs sit in the site header on the front page (sitenav.wrap slot).
+SPORT_TABS = '<nav class="sports" id="sports" aria-label="Sport"></nav>'
+
 PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -354,69 +357,60 @@ PAGE = """<!DOCTYPE html>
 }
 * { box-sizing: border-box; }
 
-/* Top bar: the site name and one tab per sport, full width. The sport is the
-   first choice anyone makes on this page, so it gets the top of the screen
-   and everything else hangs off it. */
-.topbar { position: sticky; top: 0; z-index: 20; background: var(--page);
-          border-bottom: 1px solid var(--border); }
-.topbar-in { max-width: 1240px; margin: 0 auto; padding: 0 18px;
-             display: flex; align-items: center; gap: 22px; min-height: 56px; }
-.brand { font-size: 19px; font-weight: 700; letter-spacing: -0.01em;
-         white-space: nowrap; margin: 0; }
-.sports { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
-          align-self: stretch; }
+/* The sport tabs, in the site header. Each has a small drawn ball or dart that
+   moves the way the real one does when you point at it or pick it. */
+.hr-nav { position: sticky !important; top: 0; }
+.sports { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; margin-left: auto; }
 .sports::-webkit-scrollbar { display: none; }
-.sports button { border: 0; background: none; padding: 0 14px; font: inherit;
-                 font-weight: 600; font-size: 0.92rem; color: var(--muted);
-                 cursor: pointer; white-space: nowrap;
-                 border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.sports button { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none;
+                 padding: 0 13px; font: inherit; font-size: 15px; color: var(--muted);
+                 cursor: pointer; white-space: nowrap; }
 .sports button:hover { color: var(--text); }
-.sports button[aria-pressed="true"] { color: var(--text);
-                                      border-bottom-color: var(--accent); }
-.sports button .n { font-weight: 500; opacity: 0.5; margin-left: 4px; font-size: 0.8rem; }
+.sports button[aria-pressed="true"] { color: var(--text); font-weight: 600; }
+.sports svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7;
+              stroke-linecap: round; stroke-linejoin: round; }
+.sports button[aria-pressed="true"] svg { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .sports button:hover svg, .sports button[data-new] svg { animation: roll .7s cubic-bezier(.3,.7,.3,1); }
+  .sports button[data-sport="basketball"]:hover svg, .sports button[data-sport="basketball"][data-new] svg { animation: bounce .7s; }
+  .sports button[data-sport="american-football"]:hover svg, .sports button[data-sport="american-football"][data-new] svg { animation: spiral .6s ease-out; }
+  .sports button[data-sport="darts"]:hover svg, .sports button[data-sport="darts"][data-new] svg { animation: throw .5s ease-out; }
+}
+@keyframes roll { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes bounce { 0%, 45%, 80%, 100% { transform: none; } 20% { transform: translateY(-8px); } 62% { transform: translateY(-4px); } }
+@keyframes spiral { 0% { transform: translate(-5px, 4px) rotate(-30deg); } 60% { transform: translate(3px, -4px) rotate(14deg); } 100% { transform: none; } }
+@keyframes throw { 0% { transform: translate(-9px, 9px); opacity: .3; } 70% { transform: translate(2px, -2px); opacity: 1; } 100% { transform: none; } }
 
-/* Two columns on a wide screen: fixtures in the middle, picks in a rail on
-   the right that scrolls on its own. Below 1100px the rail becomes a drawer
-   behind a tab on the right edge, so the fixture list keeps the full width. */
-.layout { max-width: 1240px; margin: 0 auto; padding: 18px 18px 60px;
-          display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px;
+/* Fixtures on the left, picks in a panel on the right that scrolls on its
+   own. Below 1100px the panel becomes a drawer behind a button, so the
+   fixture list keeps the full width. */
+.layout { max-width: 1240px; margin: 0 auto; padding: 44px 18px 0;
+          display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px;
           align-items: start; }
-.main { min-width: 0; max-width: 780px; width: 100%; justify-self: center; }
-.rail { position: sticky; top: 74px; max-height: calc(100vh - 92px);
-        overflow-y: auto; scrollbar-width: thin; padding-bottom: 12px; }
-.rail-head { display: flex; align-items: center; justify-content: space-between;
-             margin: 0 0 10px; }
-.rail-title { font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase;
-              color: var(--muted); font-weight: 650; margin: 0; }
-.quick { display: grid; gap: 6px; margin: 0 0 16px; }
-.quick a { display: flex; justify-content: space-between; align-items: center;
-           background: var(--raised); border: 1px solid var(--border);
-           border-radius: 9px; padding: 10px 13px; color: var(--text);
-           text-decoration: none; font-weight: 600; font-size: 0.88rem; }
-.quick a:hover { border-color: var(--muted); }
-.quick a span { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
+.main { min-width: 0; }
+.rail { position: sticky; top: 68px; max-height: calc(100vh - 88px);
+        overflow-y: auto; scrollbar-width: thin; background: var(--surface); padding: 24px 26px 26px; border-radius: 20px; }
+.rail-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 4px; }
 .fold { background: none; border: 0; padding: 0; font: inherit; cursor: pointer;
         display: flex; align-items: center; gap: 7px; color: var(--text);
-        font-weight: 650; font-size: 0.95rem; }
+        font-weight: 600; font-size: 23px; letter-spacing: -.02em; }
 .fold::before { content: ""; width: 0; height: 0;
   border-left: 5px solid currentColor; border-top: 4px solid transparent;
   border-bottom: 4px solid transparent; transition: transform 0.15s ease; }
 .fold[aria-expanded="true"]::before { transform: rotate(90deg); }
-.fold small { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
+.fold small { color: var(--muted); font-weight: 400; font-size: 15px; letter-spacing: 0; }
 .drawer-close { display: none; }
 .side-tab { display: none; }
 .scrim { display: none; }
 
 @media (max-width: 1099px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
-  .rail { position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 88vw);
-          max-height: none; z-index: 40; background: var(--page);
-          border-left: 1px solid var(--border); padding: 18px 16px 40px;
-          transform: translateX(105%); transition: transform 0.2s ease;
-          box-shadow: -8px 0 24px rgba(0,0,0,0.12); }
-  body.drawer-open .rail { transform: none; }
-  .scrim { display: block; position: fixed; inset: 0; z-index: 30;
-           background: rgba(0,0,0,0.35); opacity: 0; pointer-events: none;
+  .rail { position: fixed; top: 0; right: 0; bottom: 0; width: min(400px, 90vw);
+          max-height: none; z-index: 60; border-radius: 0; padding: 18px 18px 40px; visibility: hidden;
+          transform: translateX(105%); transition: transform 0.2s ease, visibility 0.2s; }
+  body.drawer-open .rail { transform: none; visibility: visible; }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 50;
+           background: rgba(4,9,20,0.6); opacity: 0; pointer-events: none;
            transition: opacity 0.2s ease; }
   body.drawer-open .scrim { opacity: 1; pointer-events: auto; }
   .drawer-close { display: inline-flex; border: 1px solid var(--border);
@@ -426,23 +420,24 @@ PAGE = """<!DOCTYPE html>
   .side-tab { display: block; position: fixed; left: 50%; bottom: 16px; z-index: 25;
               transform: translateX(-50%);
               background: var(--accent); color: var(--on-accent); border: 0;
-              border-radius: 999px; padding: 11px 20px; font: inherit;
+              border-radius: 999px; padding: 13px 24px; font: inherit;
               font-size: 0.9rem; font-weight: 650;
-              cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.22); }
+              cursor: pointer; box-shadow: 0 4px 16px rgba(4,9,20,0.4); }
   .main { padding-bottom: 64px; }
 }
+@media (max-width: 820px) {
+  .sports { order: 3; flex: 0 0 calc(100% + 28px); margin: 0 -14px; padding: 0 2px; min-height: 42px; }
+}
 @media (max-width: 560px) {
-  .topbar-in { gap: 12px; padding: 0 12px; }
-  .brand { font-size: 17px; }
-  .sports button { padding: 0 10px; font-size: 0.86rem; }
-  .layout { padding: 12px 12px 60px; }
+  .layout { padding: 30px 14px 0; }
 }
 
-.picks { display: grid; gap: 10px; margin: 0 0 12px; }
-.pick { background: var(--raised); border: 1px solid var(--border);
-        border-radius: 10px; padding: 13px 15px; font-size: 0.9rem; }
-.pick h2 { font-size: 0.68rem; letter-spacing: 0.07em; text-transform: uppercase;
-           color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+/* One panel, sections split by a rule: no boxes inside the box. */
+.picks { display: grid; }
+.pick { padding: 16px 0 18px; border-top: 1px solid var(--border); font-size: 15px; }
+#picks > .picks > .pick:first-child { border-top: 0; }
+.pick:last-child { padding-bottom: 0; }
+.pick h2 { font-size: 17px; color: var(--text); margin: 0 0 6px; font-weight: 600; letter-spacing: -.005em; }
 .pick .sel { font-size: 0.97rem; font-weight: 600; line-height: 1.35; }
 .pick .where { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
 .pick .odds { margin-top: 8px; }
@@ -451,7 +446,7 @@ PAGE = """<!DOCTYPE html>
 .pick .odds b { font-size: 1.05rem; }
 .pick ol { margin: 7px 0 0; padding-left: 17px; font-size: 0.85rem; line-height: 1.45; }
 .pick details { margin-top: 9px; }
-.pick summary { color: var(--muted); font-size: 0.78rem; cursor: pointer;
+.pick summary { color: var(--muted); font-size: 14px; cursor: pointer;
                 list-style: none; }
 .pick summary::-webkit-details-marker { display: none; }
 /* Drawn rather than typed. The chevron characters rendered as a missing-glyph
@@ -462,7 +457,7 @@ PAGE = """<!DOCTYPE html>
   border-bottom: 3.5px solid transparent; margin-right: 6px;
   transform-origin: 30% 50%; transition: transform 0.15s ease; }
 .pick details[open] summary::before { transform: rotate(90deg); }
-.pick details p { color: var(--muted); font-size: 0.78rem; line-height: 1.45;
+.pick details p { color: var(--muted); font-size: 14px; line-height: 1.45;
                   margin: 6px 0 0; }
 .pick .flag { color: var(--today); font-weight: 600; }
 /* Pick cards, v2: the same anatomy for every card. A label and the price on
@@ -506,41 +501,39 @@ PAGE = """<!DOCTYPE html>
 .pk-leg .p small { font-size: 0.62rem; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; }
 .pk-leg .m { grid-column: 1 / -1; color: var(--muted); font-size: 0.74rem; line-height: 1.35; }
 .pk-learn { color: var(--muted); font-size: 0.72rem; margin: 2px 0 10px; }
-.pk-pos { color: var(--hit, #2e9d5b); font-weight: 650; }
+.pk-pos { color: var(--hr-green, #2e9d5b); font-weight: 650; }
 .pk-why { margin-top: 8px; display: grid; gap: 3px; }
 .pk-why div { font-size: 0.76rem; line-height: 1.4; padding-left: 16px; position: relative; }
-.pk-why .y::before { content: "+"; position: absolute; left: 2px; color: var(--hit, #2e9d5b); font-weight: 700; }
+.pk-why .y::before { content: "+"; position: absolute; left: 2px; color: var(--hr-green, #2e9d5b); font-weight: 700; }
 .pk-why .n::before { content: "−"; position: absolute; left: 2px; color: var(--today, #c4622d); font-weight: 700; }
 .pk-why .n { color: var(--muted); }
 .pick ol.pk-steps { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.76rem; line-height: 1.45; }
 .pk-val { font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .pick.ev h2 { margin: 0; }
-.ev-sub { color: var(--muted); font-size: 0.8rem; line-height: 1.4; margin: 4px 0 0; }
-.ev-rec { font-size: 0.74rem; color: var(--muted); line-height: 1.5; margin-top: 8px; padding: 6px 9px;
-  background: var(--page); border-radius: 8px; }
+.ev-sub { color: var(--muted); font-size: 14px; line-height: 1.4; margin: 4px 0 0; }
+.ev-rec { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-top: 8px; }
 .ev-rec b { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
 .pick .ev-list { list-style: none; margin: 6px 0 0; padding: 0; border: 0; border-radius: 0;
   background: none; overflow: visible; }
 li.ev-row { border-bottom: 0; }
 .ev-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 1px;
-  padding: 9px 0; border-top: 1px solid var(--border); }
+  padding: 9px 0; border-top: 0; }
 .ev-row:first-child { border-top: 0; }
 .ev-row:last-child { border-bottom: 0; }
-.ev-row .t { font-size: 0.88rem; font-weight: 600; line-height: 1.3; }
-.ev-row .p { font-size: 0.95rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-.ev-row .p small { font-size: 0.6rem; font-weight: 600; color: var(--muted); letter-spacing: 0.05em; margin-right: 5px; }
-.ev-row .m { color: var(--muted); font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ev-row .e { font-size: 0.74rem; color: var(--muted); text-align: right; white-space: nowrap; }
+.ev-row .t { font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+.ev-row .p { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.ev-row .p small { font-size: 12px; font-weight: 600; color: var(--muted); margin-right: 5px; }
+.ev-row .m { color: var(--muted); font-size: 13.5px; }
+.ev-row .e { font-size: 13.5px; color: var(--muted); text-align: right; white-space: nowrap; }
 .ev-row .e b { margin-left: 6px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.pick.ev .up { color: var(--hit, #2e9d5b); }
-.pick.ev .down { color: var(--today, #c4622d); }
+.pick.ev .up { color: var(--hr-green, #2e9d5b); }
+.pick.ev .down { color: var(--hr-red, #c4622d); }
 .ev-rule { margin-top: 14px; }
 .ev-rh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
-  font-size: 0.86rem; font-weight: 650; }
+  font-size: 15.5px; font-weight: 700; }
 .ev-rh > b { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ev-rs { color: var(--muted); font-size: 0.72rem; margin-top: 1px; }
-.ev-new { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
-  border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; }
+.ev-rs { color: var(--muted); font-size: 13.5px; margin-top: 1px; }
+.ev-new { font-size: 13.5px; font-weight: 600; color: var(--muted); }
 .pick details.ev-fresh { margin-top: 14px; }
 .ev-fresh > summary { font-weight: 600; }
 .ev-fresh .ev-rule:first-of-type { margin-top: 10px; }
@@ -549,113 +542,107 @@ body {
   margin: 0; padding: 0;
   background: var(--page); color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 15px; line-height: 1.5;
+  font-size: 16px; line-height: 1.45;
   -webkit-text-size-adjust: 100%;
 }
-.sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+:is(button, a, input, select, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* Filters. Sticky, because on a phone the list is long and the filter is
-   the thing you reach for after scrolling, not before. Sits under the top
-   bar rather than behind it. */
-.filters {
-  position: sticky; top: 56px; z-index: 5;
-  background: var(--page); padding: 10px 0 12px;
-  margin: 0 0 6px; border-bottom: 1px solid var(--border);
-  display: flex; gap: 7px; flex-wrap: wrap; align-items: center;
-}
+/* The day being shown, big and on its own, with the time to the next
+   kick-off counting down under it. */
+.head { max-width: 1240px; margin: 0 auto; padding: 26px 18px 0; text-align: center; }
+.head h1 { font-size: clamp(40px, 6.4vw, 84px); line-height: 1; font-weight: 600; letter-spacing: -.035em; margin: 0; }
+.head h1.today { font-size: clamp(104px, 15vw, 188px); line-height: .84; font-weight: 700; letter-spacing: -.045em; white-space: nowrap; }
+.head h1 .hr-ball { width: .52em; height: .52em; margin: 0 .035em 0 -.055em; vertical-align: -.012em; animation-name: letter; }
+.head h1 .hr-ball::after { animation-name: letter-ring; }
+@keyframes letter { 0%, 100% { transform: scale(.8); } 50% { transform: scale(1.03); } }
+@keyframes letter-ring { 0%, 40% { transform: scale(1); opacity: .35; } 100% { transform: scale(1.42); opacity: 0; } }
+.head p { margin: 20px 0 0; color: var(--muted); font-size: clamp(18px, 2vw, 23px); font-variant-numeric: tabular-nums; }
+.head h1.today + p { margin-top: clamp(26px, 3vw, 40px); }
+.head p b { color: var(--text); font-weight: 600; }
+
+/* One button per day with games. */
+.days { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 34px 0 0; padding: 2px; }
+.days::before, .days::after { content: ""; margin: auto; }
+.days::-webkit-scrollbar { display: none; }
+.days button { flex: none; min-width: 78px; border: 0; background: none; padding: 9px 14px; border-radius: 14px; font: inherit; font-size: 15px;
+  font-weight: 600; line-height: 1.3; color: var(--text); cursor: pointer; white-space: nowrap; }
+.days button small { display: block; font-weight: 400; font-size: 13.5px; color: var(--muted); }
+.days button:hover { background: var(--surface); }
+.days button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.days button[aria-pressed="true"] small { color: inherit; }
+
+.find { display: flex; gap: 10px; margin: 0 0 30px; }
+.find select, .find input { min-width: 0; height: 44px; background: var(--surface); color: var(--text); border: 0; border-radius: 12px;
+  padding: 0 16px; font: inherit; font-size: 15.5px; }
+.find select { flex: 1 1 0; cursor: pointer; text-overflow: ellipsis; appearance: none; padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238090b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5'/%3E%3C/svg%3E");
+  background-position: right 16px center; background-repeat: no-repeat; }
+.find input { flex: 1 1 0; }
+.find input::placeholder { color: var(--muted); }
+
+.day { font-size: 22px; font-weight: 700; letter-spacing: -.015em; margin: 32px 0 12px; }
+.day:first-child { margin-top: 0; }
+
+/* A league: its name once, then its games. Click the name to fold it. */
+.lg { margin: 0 0 34px; }
+.lg h2 { margin: 0; font-size: inherit; }
+.lg h2 button { display: flex; align-items: center; gap: 9px; width: 100%; border: 0; background: none; padding: 0 0 10px; font: inherit;
+  font-size: 21px; font-weight: 600; letter-spacing: -.01em; color: var(--text); text-align: left; cursor: pointer; }
+.lg h2 button span { color: var(--muted); font-weight: 400; font-size: 15px; }
+.lg h2 button::after { content: ""; width: 7px; height: 7px; margin: 0 6px 0 auto; border: solid var(--muted); border-width: 0 2px 2px 0;
+  transform: rotate(-135deg) translate(-2px, -2px); transition: transform .15s ease; }
+.lg h2 button[aria-expanded="false"]::after { transform: rotate(45deg) translate(-2px, -2px); }
+
+.lg ul { list-style: none; margin: 0; padding: 0; }
+.lg li + li { border-top: 1px solid var(--border); }
+/* Home, time, away: the time sits in the middle so the eye runs down it. */
+.lg li a { display: grid; grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1fr); align-items: center; min-height: 58px; padding: 7px 12px; border-radius: 12px;
+  color: inherit; text-decoration: none; }
+.lg li a:hover { background: var(--surface); }
+.home, .away { font-weight: 600; font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; }
+.home { text-align: right; }
+.time { text-align: center; font-size: 17px; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--muted); }
+.time small { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
+.time small.near { color: var(--today); }
+li.played .home, li.played .away, li.played .time { color: var(--muted); }
 @media (max-width: 560px) {
-  /* One swipeable row of leagues on a phone, not six rows before the first game. */
-  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .filters::-webkit-scrollbar { display: none; }
-  .filters .search { flex: 0 0 150px; }
+  .head { padding: 34px 14px 0; }
+  .days { margin-top: 26px; }
+  .lg li a { grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr); padding: 7px 10px; }
+  .home, .away { font-size: 15.5px; }
 }
-.chip {
-  appearance: none; cursor: pointer;
-  background: var(--raised); color: var(--text);
-  border: 1px solid var(--border); border-radius: 999px;
-  padding: 7px 13px; font: inherit; font-size: 13.5px; font-weight: 550;
-  white-space: nowrap;
-}
-.chip:hover { border-color: var(--muted); }
-.chip[aria-pressed="true"] {
-  background: var(--accent); color: var(--on-accent); border-color: var(--accent);
-}
-.chip .n { opacity: 0.55; margin-left: 5px; font-weight: 500; }
-.search {
-  flex: 1 1 150px; min-width: 130px;
-  background: var(--raised); color: var(--text);
-  border: 1px solid var(--border); border-radius: 999px;
-  padding: 7px 13px; font: inherit; font-size: 13.5px;
-}
-.search::placeholder { color: var(--muted); }
 
-.day {
-  margin: 22px 0 8px; font-size: 13px; font-weight: 640;
-  letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted);
-}
-.day.soon { color: var(--today); }
-.later { margin-top: 22px; }
-.later > summary { cursor: pointer; font-size: 13px; font-weight: 640; letter-spacing: 0.05em;
-                   text-transform: uppercase; color: var(--muted); padding: 8px 0; }
-
-ul { list-style: none; margin: 0; padding: 0;
-     background: var(--surface); border: 1px solid var(--border);
-     border-radius: 11px; overflow: hidden; }
-li { border-bottom: 1px solid var(--grid); }
-li:last-child { border-bottom: 0; }
-li a {
-  display: flex; align-items: baseline; gap: 12px;
-  padding: 13px 16px; color: inherit; text-decoration: none;
-}
-li a:hover { background: var(--raised); }
-.time {
-  flex: 0 0 46px; font-variant-numeric: tabular-nums;
-  font-weight: 620; font-size: 14.5px; color: var(--text);
-}
-.match { flex: 1 1 auto; min-width: 0; }
-.teams { font-weight: 600; color: var(--text); }
-a:hover .teams { text-decoration: underline; }
-.meta { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
-.tag {
-  display: inline-block; font-size: 11px; font-weight: 600;
-  padding: 1px 6px; border-radius: 5px; margin-left: 6px;
-  border: 1px solid var(--border); color: var(--muted);
-}
-li.played { opacity: 0.5; }
-
-.empty { padding: 26px 16px; color: var(--muted); text-align: center; }
-footer { margin-top: 26px; color: var(--muted); font-size: 12.5px; }
+.empty { padding: 28px 18px; background: var(--surface); border-radius: 16px; color: var(--muted); }
+.empty button { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--link); cursor: pointer; text-decoration: underline; }
+#footer { margin-top: 26px; color: var(--muted); font-size: 13.5px; }
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-in">
-    <nav class="sports" id="sports" aria-label="Sport"></nav>
-  </div>
-</header>
-
 <button type="button" class="side-tab" id="side-tab"
-        aria-controls="rail" aria-expanded="false">Best picks</button>
+        aria-controls="rail" aria-expanded="false">Picks of the week</button>
 <div class="scrim" id="scrim"></div>
+
+<div class="head">
+  <h1 id="title"></h1>
+  <p id="next"></p>
+  <div class="days" id="days" role="group" aria-label="Day"></div>
+</div>
 
 <div class="layout">
   <main class="main">
-    <div class="filters" id="filters"></div>
+    <div class="find" id="filters">
+      <select id="league" aria-label="League"></select>
+      <input id="search" type="search" placeholder="Find a team" aria-label="Find a team">
+    </div>
     <div id="list"></div>
     <footer id="footer"></footer>
   </main>
 
-  <aside class="rail" id="rail" aria-label="Best picks">
-    <div class="rail-head">
-      <p class="rail-title">Best picks</p>
-      <button type="button" class="drawer-close" id="drawer-close">Close</button>
-    </div>
-    <div class="quick">
-      <a href="papertrade.html">Record <span>is it making money? &rarr;</span></a>
-    </div>
+  <aside class="rail" id="rail" aria-label="Picks of the week">
     <div class="rail-head">
       <button type="button" class="fold" id="picks-btn" aria-expanded="true"
               aria-controls="picks">Picks of the week <small id="picks-sport"></small></button>
+      <button type="button" class="drawer-close" id="drawer-close">Close</button>
     </div>
     __RESEARCH__
     <div id="picks"></div>
@@ -667,9 +654,21 @@ const DATA = __PAYLOAD__;
 
 let competition = "all";
 let query = "";
+let day = null;            // a dayKey, or "all"; null picks the first day with games to come
+const folded = new Set();  // leagues folded by hand
 let sport = null;          // set on first render to whichever has most fixtures
 
 const SPORT_LABELS = { "football": "Football", "american-football": "NFL", "basketball": "Basketball", "darts": "Darts", "baseball": "MLB" };
+
+/* Drawn here rather than emoji, which look different on every phone. */
+const SPORT_ICONS = {
+  "football": '<circle cx="12" cy="12" r="9.2"/><path d="M12 7.6l4.2 3-1.6 5H9.4l-1.6-5zM12 7.6V3M16.2 10.6l4.6-1.4M14.6 15.6l2.8 4M9.4 15.6l-2.8 4M7.8 10.6L3.2 9.2"/>',
+  "american-football": '<path d="M3.2 20.8C2 12 7 3.5 20.8 3.2 22 12 17 20.5 3.2 20.8zM8.5 15.5l7-7M10.2 11.2l2.6 2.6M12.4 9l2.6 2.6"/>',
+  "basketball": '<circle cx="12" cy="12" r="9.2"/><path d="M12 2.8v18.4M2.8 12h18.4M5.6 5.4c3.6 3.8 3.6 9.4 0 13.2M18.4 5.4c-3.6 3.8-3.6 9.4 0 13.2"/>',
+  "baseball": '<circle cx="12" cy="12" r="9.2"/><path d="M6 5.2c3 4 3 9.6 0 13.6M18 5.2c-3 4-3 9.6 0 13.6M6.8 9.4l2-.8M6.8 14.6l2 .8M17.2 9.4l-2-.8M17.2 14.6l-2 .8"/>',
+  "darts": '<path d="M21.5 2.5L12.5 11.5M3 21l5-5M8 16l4.5-4.5M6.8 14.8l2.4 2.4 5-4.2-3.2-3.2zM15.5 8.5V4.5L19 2.5M15.5 8.5h4l2-3.5"/>',
+};
+const icon = key => SPORT_ICONS[key] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${SPORT_ICONS[key]}</svg>` : "";
 
 /* Sports present, busiest first. Two codes on one page need separating before
    anything else: the league chips, the fixture list and the picks all mean
@@ -700,7 +699,7 @@ function dayLabel(ts) {
 
   if (dayKey(ts) === dayKey(today.getTime() / 1000)) return "Today";
   if (dayKey(ts) === dayKey(tomorrow.getTime() / 1000)) return "Tomorrow";
-  return d.toLocaleDateString(undefined,
+  return d.toLocaleDateString("en-GB",
     { weekday: "long", day: "numeric", month: "long" });
 }
 
@@ -713,28 +712,34 @@ function timeLabel(ts) {
 function matches(f) {
   if (sport && (f.sport || "football") !== sport) return false;
   if (competition !== "all" && f.competition !== competition) return false;
+  return true;
+}
+
+function found(f) {
   if (!query) return true;
   const hay = `${f.home} ${f.away} ${f.competition}`.toLowerCase();
   return hay.includes(query);
 }
 
-function renderSports() {
+function renderSports(picked) {
   const present = sportsPresent();
   if (!sport) sport = present.length ? present[0][0] : "football";
 
   const box = document.getElementById("sports");
   if (!present.length) { box.innerHTML = ""; return; }
 
-  box.innerHTML = present.map(([key, n]) =>
+  box.innerHTML = present.map(([key]) =>
     `<button type="button" data-sport="${escapeAttr(key)}"
-      aria-pressed="${key === sport}">${escapeHtml(SPORT_LABELS[key] || key)}<span class="n">${n}</span></button>`
+      aria-pressed="${key === sport}"${key === picked ? " data-new" : ""}>${icon(key)}${escapeHtml(SPORT_LABELS[key] || key)}</button>`
   ).join("");
 
   box.querySelectorAll("[data-sport]").forEach(btn => {
     btn.addEventListener("click", () => {
       sport = btn.dataset.sport;
       competition = "all";
-      renderSports();
+      day = null;
+      renderSports(sport);
+      box.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
       renderPicks();
       renderFilters();
       renderList();
@@ -742,100 +747,157 @@ function renderSports() {
   });
 }
 
+/* The league list and the search box. Only the leagues that belong to the
+   sport on screen. */
 function renderFilters() {
-  // Only the leagues that belong to the sport on screen, so the row is four
-  // chips rather than ten wrapping onto two lines with the NFL buried in it.
   const mine = DATA.fixtures.filter(f => (f.sport || "football") === sport);
   const comps = [...new Set(mine.map(f => f.competition))].sort();
-  const counts = { all: mine.length };
-  comps.forEach(c => {
-    counts[c] = mine.filter(f => f.competition === c).length;
-  });
   if (competition !== "all" && !comps.includes(competition)) competition = "all";
+  const box = document.getElementById("league");
+  box.innerHTML = `<option value="all">All leagues</option>` +
+    comps.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join("");
+  box.value = competition;
+  box.hidden = comps.length < 2;
+}
+document.getElementById("league").addEventListener("change", e => {
+  competition = e.target.value;
+  day = null;
+  renderList();
+});
+document.getElementById("search").addEventListener("input", e => {
+  query = e.target.value.trim().toLowerCase();
+  renderList();
+});
 
-  const chips = ["all"].concat(comps).map(c => {
-    const label = c === "all" ? "All" : c;
-    return `<button type="button" class="chip" data-comp="${escapeAttr(c)}"
-      aria-pressed="${c === competition}">${escapeHtml(label)}<span class="n">${counts[c]}</span></button>`;
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+/* "23 min", "1h 40m": how long until ts, or "" once it is more than a day off. */
+function until(ts) {
+  const mins = Math.ceil((ts - Date.now() / 1000) / 60);
+  if (mins <= 0 || mins > 1440) return "";
+  return mins < 60 ? `${mins} min` : `${Math.floor(mins / 60)}h ${String(mins % 60).padStart(2, "0")}m`;
+}
+
+function rowHtml(f, now, mixed) {
+  const played = f.kickoff && f.kickoff <= now;
+  const wait = f.kickoff && f.kickoff - now < 3600 ? until(f.kickoff) : "";
+  const under = played ? "<small>Started</small>"
+    : wait ? `<small class="near">${wait}</small>`
+    : mixed && !f.players ? '<small title="No player stats for this game yet">Team stats</small>' : "";
+  // ?v= is the build stamp. It changes every time the index is rebuilt, so
+  // the browser fetches the report rather than serve a copy it cached before
+  // the report was re-rendered.
+  return `<li class="${played ? "played" : ""}">
+    <a href="reports/${escapeAttr(f.report)}?v=${DATA.stamp}#e${f.id}">
+      <span class="home">${escapeHtml(f.home)}</span>
+      <span class="time">${timeLabel(f.kickoff)}${under}</span>
+      <span class="away">${escapeHtml(f.away)}</span>
+    </a></li>`;
+}
+
+/* One day's games under their leagues, earliest kick-off first. */
+function leaguesHtml(items, now) {
+  const by = new Map();
+  items.forEach(f => { if (!by.has(f.competition)) by.set(f.competition, []); by.get(f.competition).push(f); });
+  return [...by].map(([name, games]) => {
+    const mixed = games.some(f => f.players);
+    const open = !folded.has(name);
+    return `<section class="lg"><h2><button type="button" data-fold="${escapeAttr(name)}" aria-expanded="${open}">${escapeHtml(name)}
+        <span>${games.length}${mixed ? "" : ", team and match stats only"}</span></button></h2>
+      <ul${open ? "" : " hidden"}>${games.map(f => rowHtml(f, now, mixed)).join("")}</ul></section>`;
   }).join("");
-
-  document.getElementById("filters").innerHTML = chips +
-    `<input class="search" id="search" type="search" placeholder="Search team"
-      value="${escapeAttr(query)}" aria-label="Search team">`;
-
-  document.querySelectorAll("[data-comp]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      competition = btn.dataset.comp;
-      renderFilters();
-      renderList();
-    });
-  });
-
-  const search = document.getElementById("search");
-  search.addEventListener("input", () => {
-    query = search.value.trim().toLowerCase();
-    renderList();
-  });
-  if (query) {
-    search.focus();
-    search.setSelectionRange(search.value.length, search.value.length);
-  }
 }
 
 function renderList() {
-  const shown = DATA.fixtures.filter(matches);
   const now = Date.now() / 1000;
+  const inLeague = DATA.fixtures.filter(matches);
+  const groups = [];
+  inLeague.forEach(f => {
+    const key = f.kickoff ? dayKey(f.kickoff) : "tbc";
+    const last = groups.find(g => g.key === key);
+    if (last) last.items.push(f);
+    else groups.push({ key, ts: f.kickoff, items: [f] });
+  });
+  const list = document.getElementById("list"), strip = document.getElementById("days");
+  const title = document.getElementById("title"), next = document.getElementById("next");
 
-  if (!shown.length) {
-    document.getElementById("list").innerHTML =
-      `<ul><li><div class="empty">Nothing to show. Build a new round with
-       <code>python run.py --league "Premier League"</code>.</div></li></ul>`;
+  if (!groups.length) {
+    strip.hidden = true;
+    title.className = "";
+    title.textContent = title.dataset.name = "No fixtures";
+    next.textContent = "";
+    list.innerHTML = `<div class="empty">No games are listed yet. They appear after the next morning update.</div>`;
     return;
   }
 
-  const groups = [];
-  shown.forEach(f => {
-    const key = f.kickoff ? dayKey(f.kickoff) : "tbc";
-    const last = groups[groups.length - 1];
-    if (last && last.key === key) last.items.push(f);
-    else groups.push({ key, ts: f.kickoff, items: [f] });
-  });
+  if (day !== "all" && !groups.some(g => g.key === day)) {
+    const first = groups.find(g => g.ts && dayKey(g.ts) === dayKey(now)) || groups.find(g => g.ts > now) || groups[0];
+    day = first.key;
+  }
+  // A search looks through every day, not just the one on screen.
+  const all = day === "all" || !!query;
+  const shown = (all ? groups : groups.filter(g => g.key === day))
+    .map(g => ({ ...g, items: g.items.filter(found) })).filter(g => g.items.length);
+  const games = shown.reduce((n, g) => n + g.items.length, 0);
 
-  /* Only the next 48 hours open; later days fold into one line (3 Dec 2026). */
-  const horizon = now + 48 * 3600;
-  const render = g => {
-    const label = g.ts ? dayLabel(g.ts) : "Date to be confirmed";
-    const soon = label === "Today" || label === "Tomorrow";
-    const rows = g.items.map(f => {
-      const played = f.kickoff && f.kickoff <= now;
-      // Nearly every fixture has both, so only the gaps are worth a tag.
-      const tags = (f.players ? "" : '<span class="tag" title="No player stats for this game yet">team stats only</span>');
-      // ?v= is the build stamp. It changes every time the index is rebuilt,
-      // so the browser is forced to fetch the report rather than serve a copy
-      // it cached before the report was re-rendered. Without this a fixed
-      // report looks unfixed for as long as the cache holds, which is the
-      // most confusing possible failure.
-      return `<li class="${played ? "played" : ""}">
-        <a href="reports/${escapeAttr(f.report)}?v=${DATA.stamp}#e${f.id}">
-          <span class="time">${timeLabel(f.kickoff)}</span>
-          <span class="match">
-            <span class="teams">${escapeHtml(f.home)} v ${escapeHtml(f.away)}</span>${tags}
-            <span class="meta">${escapeHtml(f.competition)}${played ? " &middot; kicked off" : ""}</span>
-          </span>
-        </a></li>`;
-    }).join("");
-    return `<div class="day${soon ? " soon" : ""}">${escapeHtml(label)}</div>
-            <ul>${rows}</ul>`;
+  strip.hidden = groups.length < 2;
+  const short = g => {
+    if (!g.ts) return ["Date", "to be set"];
+    const d = new Date(g.ts * 1000), label = dayLabel(g.ts);
+    return [label === "Today" || label === "Tomorrow" ? label : d.toLocaleDateString("en-GB", { weekday: "short" }),
+            d.toLocaleDateString("en-GB", { day: "numeric", month: "short" })];
   };
-  const wasOpen = !!document.querySelector("#list details.later[open]");
-  const near = groups.filter(g => g.ts && g.ts < horizon);
-  const later = groups.filter(g => !(g.ts && g.ts < horizon));
-  const nLater = later.reduce((n, g) => n + g.items.length, 0);
-  document.getElementById("list").innerHTML = (near.length ? near : later).map(render).join("") +
-    (near.length && later.length
-      ? `<details class="later"${wasOpen || query ? " open" : ""}><summary>Later fixtures (${nLater})</summary>${later.map(render).join("")}</details>`
-      : "");
+  strip.innerHTML = groups.map(g => {
+    const [a, b] = short(g);
+    return `<button type="button" data-day="${g.key}" aria-pressed="${!all && g.key === day}">${a}<small>${b}</small></button>`;
+  }).join("") + `<button type="button" data-day="all" aria-pressed="${all}">All days<small>${plural(inLeague.length, "game")}</small></button>`;
+
+  const one = all ? null : groups.find(g => g.key === day);
+  const name = query ? "Search" : all ? "All days" : one.ts ? dayLabel(one.ts) : "Date to be confirmed";
+  // "Today" is set huge, and its "o" is the red ball. Other days are plain type.
+  title.className = name === "Today" ? "today" : "";
+  if (name === "Today") title.setAttribute("aria-label", "Today"); else title.removeAttribute("aria-label");
+  if (title.dataset.name !== name) {   // left alone on a refresh, so the ball does not restart
+    title.dataset.name = name;
+    title.innerHTML = name === "Today" ? 'T<i class="hr-ball live"></i>day' : escapeHtml(name);
+  }
+  const coming = shown.flatMap(g => g.items).find(f => f.kickoff > now);
+  const wait = coming ? until(coming.kickoff) : "";
+  next.innerHTML = plural(games, "game") + (wait ? `, next kick-off in <b>${wait}</b>`
+    : coming ? `, first kick-off ${all ? dayLabel(coming.kickoff) + " " : ""}at <b>${timeLabel(coming.kickoff)}</b>` : games ? ", all started" : "");
+
+  list.innerHTML = games
+    ? shown.map(g => (all ? `<div class="day">${escapeHtml(g.ts ? dayLabel(g.ts) : "Date to be confirmed")}</div>` : "") + leaguesHtml(g.items, now)).join("")
+    : `<div class="empty">No team matches "${escapeHtml(query)}" in ${escapeHtml(SPORT_LABELS[sport] || sport)}. <button type="button" data-clear>Clear the search</button></div>`;
 }
+document.getElementById("days").addEventListener("click", e => {
+  const b = e.target.closest("[data-day]");
+  if (!b) return;
+  day = b.dataset.day;
+  query = document.getElementById("search").value = "";
+  const at = b.parentNode.scrollLeft;
+  renderList();
+  const strip = document.getElementById("days");
+  strip.scrollLeft = at;
+  strip.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+});
+document.getElementById("list").addEventListener("click", e => {
+  if (e.target.closest("[data-clear]")) { query = document.getElementById("search").value = ""; renderList(); return; }
+  const b = e.target.closest("[data-fold]");
+  if (!b) return;
+  const open = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", String(open));
+  b.closest(".lg").querySelector("ul").hidden = !open;
+  open ? folded.delete(b.dataset.fold) : folded.add(b.dataset.fold);
+});
+/* Keep the countdowns honest while the page is left open, unless something in
+   the list has the keyboard's focus. */
+setInterval(() => {
+  if (!document.hidden && !document.querySelector("#list :focus, #days :focus")) {
+    const at = document.getElementById("days").scrollLeft;
+    renderList();
+    document.getElementById("days").scrollLeft = at;
+  }
+}, 30000);
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"]/g, c =>
@@ -995,7 +1057,7 @@ function renderPicks() {
       ${pkHead("Match prices", null, "")}
       <div class="where">Favourite and fair price for each match; totals, handicaps and 180s on each match's Match tab.</div>
       <ul class="pk-legs">${rows}</ul>
-      ${note("how good is this?",
+      ${note("How good is this?",
         `One leg-level rating per player over every PDC result since 2018. Replayed over 1,723 past matches it put
          its favourite through 61% of the time and was calibrated within a point or two up to 80%. Fair is what the
          chance is worth, not what anyone offers.`)}
@@ -1029,7 +1091,7 @@ function renderPicks() {
       ${rec}
       <ul class="ev-list">${es.sharp.map(b => evRow(b,
         `<span title="${escapeAttr(b.note)}">${escapeHtml(b.sharpSrc || "Sharp")} ${pct(b.sharp)}</span><b class="up">${sgn(b.edge)}</b>`)).join("")}</ul>
-      ${note("how to read this", `The green figure is the edge: what the sharp chance says this price is worth. It is
+      ${note("How to read this", `The green figure is the edge: what the sharp chance says this price is worth. It is
         small and only real on average, over many bets, so use level stakes and check the price is still there.
         ${r ? `One standard error on the record is ${Math.round(r.se * 100)} points, so the gap between returned and
         expected means nothing until it is well past that.` : ""}`)}
@@ -1054,7 +1116,7 @@ function renderPicks() {
       <p class="ev-sub">Fixed rules and today's bets from each, judged on live results only.</p>
       ${top.map(block).join("")}
       ${more.length ? `<details class="ev-fresh"><summary>${more.length} more rule${more.length === 1 ? "" : "s"}${top.length ? "" : " (none tested live yet)"}</summary>${more.map(block).join("")}</details>` : ""}
-      ${note("how rules get here", `Each rule was found on past prices, then frozen, and is judged only on games
+      ${note("How rules get here", `Each rule was found on past prices, then frozen, and is judged only on games
         after that. It is marked Proven once 20+ live games put its whole 90% range above zero; until then this is
         tracking, not advice. Rules that are clearly failing are left off. Full records are on the
         <a href="tonight.html">Tonight</a> page.`)}
@@ -1077,7 +1139,7 @@ function renderPicks() {
       <div class="ev-rec">${tally("Live", rr.live)}<br>${tally("Before 3 Nov", rr.history)}</div>
       <ul class="ev-list">${es.record.map(b => evRow(b,
         `<span>${escapeHtml(b.form)} &middot; ours ${pct(b.chance)}</span><b class="${tone(b.edge)}">${sgn(b.edge)}</b>`)).join("")}</ul>
-      ${note("how to read this", `The "Before 3 Nov" record is the data this filter was chosen on, so it flatters
+      ${note("How to read this", `The "Before 3 Nov" record is the data this filter was chosen on, so it flatters
         it: judge it on the live record. Left off: players listed out or doubtful, players who came off the bench in
         their last game, and NBA games projected ${rule.marginMax || 12}+ points apart. NFL is receiving lines only.
         One line per player; level stakes.`)}
