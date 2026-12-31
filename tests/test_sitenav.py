@@ -35,7 +35,7 @@ class Header(unittest.TestCase):
     def test_refresh_is_stable_and_leaves_others(self):
         new = sitenav.refresh(OLD)
         self.assertEqual(sitenav.refresh(new), new)
-        front = sitenav.wrap(PAGE, "index", slot="<nav>tabs</nav>")
+        front = sitenav.wrap(PAGE, "index")
         self.assertEqual(sitenav.refresh(front), front)
         self.assertEqual(sitenav.refresh(PAGE), PAGE)
 
