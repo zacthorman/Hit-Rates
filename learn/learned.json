@@ -1,5 +1,5 @@
 {
- "generated": 1798580046.428498,
+ "generated": 1798668673.2183528,
  "overround": {
   "american-football": 1.0937582737057865,
   "basketball": 1.0780442264517258
@@ -106,28 +106,28 @@
    ]
   },
   "football|over": {
-   "rows": 99175,
-   "games": 768,
-   "test_games": 230,
-   "test_rows": 29560,
-   "ll_model": 0.4450599269797642,
-   "ll_learned": 0.44296707363026366,
-   "ll_market": 0.4755422774220639,
+   "rows": 99716,
+   "games": 779,
+   "test_games": 234,
+   "test_rows": 28855,
+   "ll_model": 0.44558944544680146,
+   "ll_learned": 0.4435611446412802,
+   "ll_market": 0.4737297065515718,
    "coef_train": [
-    -0.254,
-    0.746,
-    0.258
+    -0.255,
+    0.749,
+    0.255
    ],
    "win_share": 1.0,
-   "bets_model": 1165,
-   "roi_model": -0.1591,
-   "bets_learned": 168,
-   "roi_learned": 0.0567,
+   "bets_model": 1183,
+   "roi_model": -0.1311,
+   "bets_learned": 170,
+   "roi_learned": 0.0443,
    "adopted": true,
    "coef": [
-    -0.2477,
-    0.7243,
-    0.2846
+    -0.248,
+    0.7224,
+    0.285
    ]
   }
  },
@@ -759,19 +759,19 @@
    "why": "no better than the side-wide correction"
   },
   "football|over|Shots": {
-   "rows": 24645,
-   "games": 501,
-   "test_games": 150,
-   "test_rows": 7701,
-   "ll_model": 0.48927604078599113,
-   "ll_learned": 0.48628697284788935,
-   "ll_market": 0.5314450148558801,
+   "rows": 24693,
+   "games": 502,
+   "test_games": 151,
+   "test_rows": 7749,
+   "ll_model": 0.48960644397225317,
+   "ll_learned": 0.48640677220795714,
+   "ll_market": 0.5316483215000705,
    "coef_train": [
     -0.249,
     0.757,
     0.223
    ],
-   "win_share": 0.996,
+   "win_share": 0.998,
    "bets_model": 212,
    "roi_model": -0.3911,
    "bets_learned": 48,
@@ -780,19 +780,19 @@
    "why": "no better than the side-wide correction"
   },
   "football|over|Assists": {
-   "rows": 7417,
-   "games": 455,
-   "test_games": 136,
-   "test_rows": 2329,
-   "ll_model": 0.28164738664705774,
-   "ll_learned": 0.2814524853305287,
-   "ll_market": 0.3044402306143463,
+   "rows": 7433,
+   "games": 456,
+   "test_games": 137,
+   "test_rows": 2345,
+   "ll_model": 0.28138662738652725,
+   "ll_learned": 0.2811440780686265,
+   "ll_market": 0.3041997195968913,
    "coef_train": [
-    -0.085,
+    -0.086,
     0.749,
     0.443
    ],
-   "win_share": 0.548,
+   "win_share": 0.546,
    "bets_model": 31,
    "roi_model": -0.1183,
    "bets_learned": 2,
@@ -801,112 +801,112 @@
    "why": "did not beat the model on the newest games"
   },
   "football|over|Goals": {
-   "rows": 12126,
-   "games": 764,
-   "test_games": 229,
-   "test_rows": 3805,
-   "ll_model": 0.3001362998413474,
-   "ll_learned": 0.29868398718720895,
-   "ll_market": 0.3095849335900955,
+   "rows": 12311,
+   "games": 775,
+   "test_games": 232,
+   "test_rows": 3878,
+   "ll_model": 0.3037156321029119,
+   "ll_learned": 0.3024022215454653,
+   "ll_market": 0.3118263450260591,
    "coef_train": [
-    -0.321,
-    0.555,
-    0.461
+    -0.326,
+    0.552,
+    0.462
    ],
-   "win_share": 0.826,
-   "bets_model": 364,
-   "roi_model": 0.0705,
+   "win_share": 0.796,
+   "bets_model": 378,
+   "roi_model": 0.1296,
    "bets_learned": 15,
    "roi_learned": -0.5,
    "adopted": false,
-   "why": "no better than the side-wide correction"
+   "why": "did not beat the model on the newest games"
   },
   "football|over|Fouled": {
-   "rows": 18469,
-   "games": 377,
+   "rows": 18517,
+   "games": 378,
    "test_games": 113,
    "test_rows": 5790,
-   "ll_model": 0.47182184783795933,
-   "ll_learned": 0.4705619179768558,
-   "ll_market": 0.5195815759045458,
+   "ll_model": 0.4724354502803284,
+   "ll_learned": 0.47156258223139885,
+   "ll_market": 0.5200361106954804,
    "coef_train": [
-    -0.275,
-    0.714,
-    0.338
+    -0.281,
+    0.709,
+    0.343
    ],
-   "win_share": 0.824,
+   "win_share": 0.76,
    "bets_model": 88,
    "roi_model": -0.0202,
    "bets_learned": 1,
    "roi_learned": 0.909,
    "adopted": false,
-   "why": "no better than the side-wide correction"
+   "why": "did not beat the model on the newest games"
   },
   "football|over|Fouls": {
-   "rows": 13848,
-   "games": 423,
+   "rows": 13880,
+   "games": 424,
    "test_games": 127,
    "test_rows": 4360,
-   "ll_model": 0.6006251703358911,
-   "ll_learned": 0.5978307782733612,
-   "ll_market": 0.6408612141265949,
+   "ll_model": 0.6007725572321225,
+   "ll_learned": 0.5980439214384562,
+   "ll_market": 0.640522730714014,
    "coef_train": [
-    -0.227,
+    -0.228,
     0.819,
     0.216
    ],
-   "win_share": 0.982,
-   "bets_model": 74,
-   "roi_model": -0.1834,
+   "win_share": 0.984,
+   "bets_model": 71,
+   "roi_model": -0.2128,
    "bets_learned": 3,
    "roi_learned": 0.25,
    "adopted": false,
    "why": "no better than the side-wide correction"
   },
   "football|over|Shots on target": {
-   "rows": 14314,
-   "games": 463,
+   "rows": 14343,
+   "games": 464,
    "test_games": 139,
-   "test_rows": 4456,
-   "ll_model": 0.3946826507987766,
-   "ll_learned": 0.39064661707180426,
-   "ll_market": 0.4177116168236364,
+   "test_rows": 4447,
+   "ll_model": 0.3954043810269174,
+   "ll_learned": 0.3913859058591255,
+   "ll_market": 0.41802277166715374,
    "coef_train": [
-    -0.241,
-    0.838,
-    0.179
+    -0.245,
+    0.833,
+    0.183
    ],
-   "win_share": 0.998,
-   "bets_model": 217,
-   "roi_model": -0.2311,
-   "bets_learned": 36,
-   "roi_learned": -0.1083,
+   "win_share": 1.0,
+   "bets_model": 214,
+   "roi_model": -0.2203,
+   "bets_learned": 34,
+   "roi_learned": -0.0559,
    "adopted": false,
    "why": "no better than the side-wide correction"
   },
   "football|over|Card": {
-   "rows": 8356,
-   "games": 529,
-   "test_games": 159,
-   "test_rows": 2624,
-   "ll_model": 0.4577198085361418,
-   "ll_learned": 0.4510952451822529,
-   "ll_market": 0.45838760272096263,
+   "rows": 8539,
+   "games": 540,
+   "test_games": 162,
+   "test_rows": 2689,
+   "ll_model": 0.4627821846098537,
+   "ll_learned": 0.4565131693294512,
+   "ll_market": 0.4639498178232543,
    "coef_train": [
-    -0.208,
-    0.446,
-    0.511
+    -0.193,
+    0.449,
+    0.519
    ],
    "win_share": 1.0,
-   "bets_model": 211,
-   "roi_model": -0.2703,
-   "bets_learned": 24,
-   "roi_learned": -0.1042,
+   "bets_model": 215,
+   "roi_model": -0.2262,
+   "bets_learned": 22,
+   "roi_learned": -0.3182,
    "adopted": true,
    "coef": [
-    -0.1293,
-    0.4244,
-    0.5928
+    -0.1201,
+    0.4339,
+    0.5845
    ]
   }
  }

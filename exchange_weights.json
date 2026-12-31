@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-29 21:37 UTC",
+ "updated": "2026-12-30 22:12 UTC",
  "weights": {
   "team|Goals|derived": 0.993,
   "team|Goals|exchange": 0.825,
-  "team|Both teams to score|exchange": 0.236,
-  "team|Match goals|exchange": 0.588,
-  "team|Match corners|exchange": 0.939,
+  "team|Both teams to score|exchange": 0.323,
+  "team|Match goals|exchange": 0.722,
+  "team|Match corners|exchange": 0.94,
   "player|Shots on target|back": 0.445,
   "player|Goals|back": 0.311,
   "player|Anytime touchdown|back": 0.565,
-  "team|Match cards|exchange": 0.075,
+  "team|Match cards|exchange": 0.073,
   "player|Anytime touchdown|exchange": 0.728
  },
  "backMargin": {
   "SHOTS_ON_TARGET_P1": 0.382,
-  "TO_SCORE": 0.323,
+  "TO_SCORE": 0.332,
   "TO_SCORE_A_TOUCHDOWN": 0.129,
   "SHOTS_ON_TARGET_P2": 0.213
  },
  "fit": {
   "team|Goals|derived": {
-   "n": 3415,
+   "n": 3467,
    "raw": 1.0,
    "default": 0.5
   },
@@ -30,27 +30,27 @@
    "default": 0.5
   },
   "team|Both teams to score|exchange": {
-   "n": 372,
-   "raw": 0.2,
+   "n": 381,
+   "raw": 0.3,
    "default": 0.5
   },
   "team|Match goals|exchange": {
-   "n": 380,
-   "raw": 0.6,
+   "n": 389,
+   "raw": 0.75,
    "default": 0.5
   },
   "team|Match corners|exchange": {
-   "n": 359,
+   "n": 369,
    "raw": 1.0,
    "default": 0.5
   },
   "player|Shots on target|back": {
-   "n": 932,
+   "n": 945,
    "raw": 0.45,
    "default": 0.35
   },
   "player|Goals|back": {
-   "n": 171,
+   "n": 172,
    "raw": 0.3,
    "default": 0.35
   },
@@ -60,7 +60,7 @@
    "default": 0.35
   },
   "team|Match cards|exchange": {
-   "n": 282,
+   "n": 292,
    "raw": 0.0,
    "default": 0.5
   },
@@ -70,13 +70,13 @@
    "default": 0.5
   },
   "SHOTS_ON_TARGET_P1": {
-   "n": 879,
+   "n": 892,
    "raw": 0.4,
    "default": 0.06
   },
   "TO_SCORE": {
-   "n": 168,
-   "raw": 0.39,
+   "n": 169,
+   "raw": 0.4,
    "default": 0.1
   },
   "TO_SCORE_A_TOUCHDOWN": {
@@ -90,5 +90,5 @@
    "default": 0.1
   }
  },
- "settled": 6245
+ "settled": 6351
 }
