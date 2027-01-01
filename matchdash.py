@@ -158,7 +158,7 @@ DASH_JS = r"""
     return Object.keys(DATA.playerLines || {}).filter(k => have.has(k));
   };
   const POSN = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
-  const NOTE_STAT = { "Match corners": "Corner kicks", "Match cards": "Yellow cards", "Match goals": "Goals", "Match points": "Points" };
+  const NOTE_STAT = { "Match corners": "Corner kicks", "Match cards": "Yellow cards", "Match goals": "Goals", "Match points": "Points", "Match shots": "Total shots", "Match shots on target": "Shots on target" };
   const KEY = "hr-dash-v1";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } })();
   const S = { view: "stats", mode: "team", who: "both", last: saved.last || 10, venue: saved.venue || "a",
@@ -512,7 +512,8 @@ DASH_JS = r"""
       who(); modeUI(); rail(); panel(); $("d-fig").scrollIntoView({ behavior: "smooth", block: "center" }); return;
     }
     const n = NOTES.events[String(DATA.fixture.id)][+b.dataset.i];
-    S.mode = "team"; S.stat = NOTE_STAT[n.stat] || n.stat; S.period = "ALL"; S.last = 10; S.venue = "a"; S.who = n.kind === "match" ? "both" : String(n.side);
+    const half = / 1H$/.test(n.stat), ns = n.stat.replace(/ 1H$/, "");
+    S.mode = "team"; S.stat = NOTE_STAT[ns] || ns; S.period = half ? "1ST" : "ALL"; S.last = 10; S.venue = "a"; S.who = n.kind === "match" ? "both" : String(n.side);
     S.line = n.kind === "match" ? null : n.line; who(); modeUI(); rail(); panel();
     $("d-fig").scrollIntoView({ behavior: "smooth", block: "center" }); });
 

@@ -92,6 +92,13 @@ TOURNAMENTS = {
     "conference_league": 17015,
     # The EFL Cup (Carabao Cup): 21, read off the cache's event feed 26 Oct 2026.
     "efl_cup": 21,
+    # Read off the cache's event feed 31 Dec 2026, each with full match stats
+    # including first-half corners. Not in update.json: no pages are built.
+    "eredivisie": 37,
+    "vriendenloterij_eredivisie": 37,
+    "swiss_super_league": 215,
+    "eliteserien": 20,
+    "veikkausliiga": 41,
     "carabao_cup": 21,
     "league_cup": 21,
     "uefa_conference_league": 17015,
@@ -580,6 +587,11 @@ def get_json(
     return None
 
 
+# Finished fixtures as hitrates.py holds them, by event id, for _from_nba
+# (29 Dec 2026): see event_lineups().
+_held_events: dict[str, dict] = {}
+
+
 def _from_nba(path: str):
     """NBA.com's answer for event/<id>/lineups or /statistics of a finished
     NBA game, or None to ask SofaScore."""
@@ -591,15 +603,26 @@ def _from_nba(path: str):
         return None
     try:
         ev = json.loads(_cache_file(f"event/{m.group(1)}").read_text())
+        e = ev.get("event", ev)
     except (OSError, ValueError):
+        e = None
+    # 29 Dec 2026: the saved event file is written only by the code that
+    # settles logged prices, so it can be missing, or left from before the
+    # game. The build's own fixture-list entry (see event_lineups) knows the
+    # game is finished.
+    held = _held_events.get(m.group(1))
+    if held and (not isinstance(e, dict) or (e.get("status") or {}).get("type") != "finished"):
+        e = held
+    if not isinstance(e, dict):
         return None
-    e = ev.get("event", ev)
     if ((e.get("tournament") or {}).get("uniqueTournament") or {}).get("name") != "NBA":
         return None
     if (e.get("status") or {}).get("type") != "finished":
         return None
     try:
         import nba_api
+        if held:
+            nba_api.remember_event(held)
         return (nba_api.event_lineups if m.group(2) == "lineups" else nba_api.event_statistics)(m.group(1))
     except Exception:  # noqa: BLE001 - never cost a build: SofaScore is still there
         return None
@@ -941,9 +964,56 @@ def h2h_events(event_id: int) -> list[dict]:
     return (data or {}).get("events", [])
 
 
-def event_lineups(event_id: int) -> dict | None:
-    """Per-player stats for one match."""
-    return get_json(f"event/{event_id}/lineups")
+def _finished_nba(event) -> bool:
+    return (isinstance(event, dict) and bool(event.get("startTimestamp"))
+            and ((event.get("tournament") or {}).get("uniqueTournament") or {}).get("name") == "NBA"
+            and (event.get("status") or {}).get("type") == "finished")
+
+
+def _nba_copy_without_ids(data) -> bool:
+    """An NBA.com line-up copy made before nba_api took ids from the squads
+    (6 Nov to 29 Dec 2026), or one in which nobody who played has an id."""
+    if not isinstance(data, dict) or data.get("source") != "nba.com":
+        return False
+    if data.get("idsFrom") != "squads":
+        return True
+    played = [p for side in ("home", "away") for p in (data.get(side) or {}).get("players") or []
+              if p.get("statistics")]
+    return bool(played) and not any((p.get("player") or {}).get("id") is not None for p in played)
+
+
+def event_lineups(event_id: int, event: dict | None = None) -> dict | None:
+    """Per-player stats for one match.
+
+    event is the finished fixture as the caller holds it (29 Dec 2026). For a
+    finished NBA game the saved copy then has to be the final box score:
+
+      * A copy saved earlier than three hours after tip-off is read again.
+        The team-news fetch saves SofaScore's answer before the game (for the
+        NBA, who is out and no players), and only settling a logged price
+        ever replaced it. A game with nothing to settle kept it for good and
+        gave the page no players: 104 of the 310 games in the samples on
+        29 Dec. besttrack._player_value has the same rule, for the same reason.
+      * An NBA.com copy made while nba_api could not find the players' ids is
+        made again from the box score already saved in cache/nba/ (198 of
+        the 310).
+
+    No request is sent for either unless NBA.com's box score was never saved.
+    Without event, and for every other sport, this reads the saved copy as it
+    always has.
+    """
+    path = f"event/{event_id}/lineups"
+    if not _finished_nba(event):
+        return get_json(path)
+    _held_events[str(event_id)] = event
+    after = max(0.05, (time.time() - event["startTimestamp"]) / 3600 - 3)
+    data = get_json(path, max_age_hours=after)
+    if _nba_copy_without_ids(data):
+        again = _from_nba(path)
+        if again is not None:
+            _cache_file(path).write_text(json.dumps(again))
+            data = again
+    return data
 
 
 def cache_summary() -> str:

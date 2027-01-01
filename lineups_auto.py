@@ -330,11 +330,53 @@ def background_prices() -> None:
         spawn("prices", PRICE_MARK)
 
 
+# ------------------------------------------------------------ under-21s
+# 31 Dec 2026: how many first-teamers start in each under-21 game (u21_lineups.py).
+# Its own process with its own lock, so it never holds up the line-ups here and is
+# never held up by a price job. Once a day after 9 for the list of games (hourly
+# until it gets one), then every 10 minutes while a game inside 80 minutes of
+# kick-off has no confirmed line-up. Output goes to cache/u21.log.
+U21_EVERY = 10 * 60
+U21_LIST_EVERY = 60 * 60
+U21_WINDOW = 80 * 60
+
+
+def u21_due() -> bool:
+    if (ROOT / ".u21_off").exists() or not (ROOT / "u21_lineups.py").exists():
+        return False
+    mark = ROOT / "cache" / ".u21_check"
+    age = time.time() - mark.stat().st_mtime if mark.exists() else float("inf")
+    try:
+        held = json.loads((ROOT / "u21" / "today.json").read_text())
+    except (OSError, ValueError):
+        held = {}
+    if held.get("date") != f"{datetime.now():%Y-%m-%d}":
+        return datetime.now().hour >= 9 and age >= U21_LIST_EVERY
+    now = time.time()
+    return age >= U21_EVERY and any(not g.get("done") and 0 < g.get("kickoff", 0) - now < U21_WINDOW
+                                    for g in held.get("games") or [])
+
+
+def u21_check() -> None:
+    """Never raises: whatever goes wrong here, the big games' line-ups still run."""
+    try:
+        if not u21_due():
+            return
+        (ROOT / "cache" / ".u21_check").touch()
+        with open(ROOT / "cache" / "u21.log", "a") as out:
+            subprocess.Popen([str(ROOT / ".venv" / "bin" / "python"), "u21_lineups.py"], cwd=ROOT,
+                             start_new_session=True, stdout=out, stderr=out)
+        say("under-21 line-ups checked in the background (cache/u21.log)")
+    except Exception as exc:  # noqa: BLE001
+        say(f"under-21 check failed ({type(exc).__name__}: {exc})")
+
+
 def main() -> None:
     import sys
     if "--job" in sys.argv:
         run_job(sys.argv[sys.argv.index("--job") + 1])
         return
+    u21_check()
     building = (ROOT / ".update.lock").exists()   # the nightly build is running
     todo = due()
     if not todo:

@@ -654,7 +654,7 @@ def _player_records_for(events, team_id, squad, fill, verbose=True):
     records = []
     for i, event in enumerate(events, start=1):
         event_id = event["id"]
-        lineups = api.event_lineups(event_id)
+        lineups = api.event_lineups(event_id, event)
         if not lineups:
             if verbose:
                 print(f"    {i}/{len(events)} {event_id} no lineups")
@@ -846,7 +846,7 @@ def club_form_for_squad(
 
         found = 0
         for event in events:
-            lineups = api.event_lineups(event["id"])
+            lineups = api.event_lineups(event["id"], event)
             if not lineups:
                 continue
             home = (event.get("homeTeam") or {}).get("id") == cid
@@ -999,7 +999,7 @@ def previous_club_form(
 
         found = 0
         for event in events:
-            lineups = api.event_lineups(event["id"])
+            lineups = api.event_lineups(event["id"], event)
             if not lineups:
                 continue
 

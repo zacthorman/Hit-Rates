@@ -86,6 +86,9 @@ HEADERS = {
 _session = None
 _state: dict[str, Any] = {"stopped": None, "last": 0.0}
 _memo: dict = {}
+# Finished games as the build holds them, by SofaScore event id (29 Dec 2026):
+# see remember_event().
+_events: dict[str, dict] = {}
 
 
 class Refused(Exception):
@@ -244,7 +247,22 @@ def schedule() -> list[dict]:
     return _memo["schedule"]
 
 
+def remember_event(event) -> None:
+    """A finished game as the build holds it, from a team's fixture list.
+
+    29 Dec 2026. cache/event_<id>.json is saved only by the code that settles
+    logged prices, so a game with nothing to settle had no such file (21 of
+    the 310 games in the samples that day) and its box score could not be
+    matched. The fixture-list entry has the same team names and tip-off time,
+    and it is newer than a file saved before the game."""
+    if isinstance(event, dict) and event.get("id") is not None:
+        _events[str(event["id"])] = event
+
+
 def _sofa_event(event_id) -> dict:
+    held = _events.get(str(event_id))
+    if held:
+        return held
     try:
         d = json.loads((SOFA_CACHE / f"event_{event_id}.json").read_text())
     except (OSError, ValueError):
@@ -329,22 +347,39 @@ def player_statistics(st: dict, team: dict | None = None) -> dict:
     }
 
 
-def _sofa_players(event_id) -> dict[str, dict]:
-    """norm(name) -> SofaScore's player dict, so the NBA.com rows carry
-    SofaScore's ids and names: from its line-ups for the game when it has
-    them, else from both teams' squads (cache/team_<id>_players.json), which
-    the build fetches anyway."""
-    out: dict[str, dict] = {}
+def _sofa_players(event_id) -> dict[str, dict[str, dict]]:
+    """side -> norm(name) -> SofaScore's player dict, so the NBA.com rows
+    carry SofaScore's ids and names: from its line-ups for the game where it
+    has them, and for everyone else from that side's squad
+    (cache/team_<id>_players.json), which the build fetches anyway.
+
+    29 Dec 2026: the squads were read only when there was no saved line-up
+    file at all, and there nearly always is one. The team-news fetch saves
+    SofaScore's answer before the game, and for the NBA that answer lists who
+    is out and no players. The table then came back empty, every row was
+    saved with "id": null, and hitrates.py, which keeps a player only when
+    his id is in the current squad, dropped every player of nearly every game
+    from 6 Nov on. By late December the NBA pages had no player numbers left
+    (8 usable games of 310). A saved row with no id is now passed over, and
+    the squads always fill what the line-ups do not give.
+
+    One table a side, not one for the game: with both squads together, the
+    initial-and-surname fallback in _lookup gave Jalen Green, who had left
+    Phoenix, the id of Josh Green on the other team. "joined" is when the
+    squad says he arrived, for the same check in event_lineups."""
+    out: dict[str, dict[str, dict]] = {"home": {}, "away": {}}
     try:
         d = json.loads((SOFA_CACHE / f"event_{event_id}_lineups.json").read_text())
     except (OSError, ValueError):
         d = None
-    if d:
-        for side in ("home", "away"):
-            for p in (d.get(side) or {}).get("players") or []:
-                pl = p.get("player") or {}
-                out[norm(pl.get("name") or "")] = {"player": pl, "teamId": p.get("teamId"), "side": side}
-        return out
+    if not isinstance(d, dict):
+        d = {}
+    for side in ("home", "away"):
+        for p in (d.get(side) or {}).get("players") or []:
+            pl = p.get("player") or {}
+            if pl.get("id") is None or not pl.get("name"):
+                continue
+            out[side][norm(pl["name"])] = {"player": pl, "teamId": p.get("teamId")}
     e = _sofa_event(event_id)
     for side in ("home", "away"):
         tid = (e.get(f"{side}Team") or {}).get("id")
@@ -352,10 +387,18 @@ def _sofa_players(event_id) -> dict[str, dict]:
             sq = json.loads((SOFA_CACHE / f"team_{tid}_players.json").read_text())
         except (OSError, ValueError):
             continue
+        joined = {}
+        for move in sq.get("playerPreviousTeam") or []:
+            try:
+                when = datetime.fromisoformat(str(move.get("transferDate")).replace("Z", "+00:00"))
+                joined[(move.get("player") or {}).get("id")] = when.timestamp()
+            except (AttributeError, TypeError, ValueError):
+                continue
         for p in sq.get("players") or []:
             pl = p.get("player") or {}
-            if pl.get("name"):
-                out.setdefault(norm(pl["name"]), {"player": pl, "teamId": tid, "side": side})
+            if pl.get("name") and pl.get("id") is not None:
+                out[side].setdefault(norm(pl["name"]),
+                                     {"player": pl, "teamId": tid, "joined": joined.get(pl["id"])})
     return out
 
 
@@ -369,13 +412,24 @@ def event_lineups(event_id) -> dict | None:
     if not game:
         return None
     sofa = _sofa_players(event_id)
+    tip = _sofa_event(event_id).get("startTimestamp") or 0
     sides = {"home": "awayTeam" if flipped else "homeTeam", "away": "homeTeam" if flipped else "awayTeam"}
-    out: dict[str, Any] = {"confirmed": True, "source": "nba.com", "nbaGameId": gid}
+    out: dict[str, Any] = {"confirmed": True, "source": "nba.com", "nbaGameId": gid, "idsFrom": "squads"}
     for side, key in sides.items():
         players = []
-        for p in (game.get(key) or {}).get("players") or []:
-            name = p.get("name") or f"{p.get('firstName', '')} {p.get('familyName', '')}".strip()
-            known = _lookup(sofa, name) or {}
+        own = sofa[side]
+        rows = (game.get(key) or {}).get("players") or []
+        names = [p.get("name") or f"{p.get('firstName', '')} {p.get('familyName', '')}".strip() for p in rows]
+        in_full = {id(own[norm(n)]) for n in names if norm(n) in own}
+        for p, name in zip(rows, names):
+            known = _lookup(own, name) or {}
+            if known and norm(name) not in own and (
+                    id(known) in in_full or (tip and (known.get("joined") or 0) > tip)):
+                # Found by initial and surname only (29 Dec 2026). It is not
+                # him if that squad player is in this box score under his own
+                # name, or joined after the game: this row is a namesake who
+                # has since left, and it stays without an id.
+                known = {}
             played = str(p.get("played", "1")) == "1"
             players.append({
                 "player": known.get("player") or {"name": name, "id": None, "nbaPersonId": p.get("personId")},

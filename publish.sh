@@ -199,6 +199,10 @@ fi
 if [ "${QUICK:-0}" != "1" ]; then  # QUICK=1
 "$PY" teamlog.py settle || echo "  team log not settled (continuing)"
 "$PY" value_books.py settle || echo "  value books not settled (continuing)"
+# Two frozen price trials (combos.py, 31 Dec 2026): first listed prices in the lower and
+# overseas leagues, and Paddy Power's goals combinations against Pinnacle. Fetches only the
+# files that changed (the feed moves about once a day). `touch .combos_off` switches it off.
+[ -f .combos_off ] || "$PY" combos.py || echo "  price trials not updated (continuing)"
 fi
 
 "$PY" teamlog.py snapshot || echo "  team log not updated (continuing)"

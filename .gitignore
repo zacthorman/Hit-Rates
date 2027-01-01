@@ -107,5 +107,12 @@ _backup/
 # The 79 MB backtest cache archive lives here, outside the public repo.
 archive/
 
+# Price trials and under-21 line-ups (31 Dec 2026): records kept on this machine
+# like pplog/. COMBOS.md and U21.md carry the results.
+combos/
+u21/
+.combos_off
+.u21_off
+
 # Pause switch for update.py and publish.sh (3 Nov 2026). Never committed.
 .pause_publish

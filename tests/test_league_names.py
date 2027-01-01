@@ -44,7 +44,8 @@ class TournamentIdFor(unittest.TestCase):
         self.assertEqual(api.tournament_id_for("Campeonato Brasileiro Série A"), 325)
 
     def test_unknown_is_none(self):
-        self.assertIsNone(api.tournament_id_for("Eredivisie"))
+        self.assertIsNone(api.tournament_id_for("Allsvenskan"))
+        self.assertEqual(api.tournament_id_for("VriendenLoterij Eredivisie"), 37)
         self.assertIsNone(api.tournament_id_for(""))
 
     def test_every_table_key_resolves_to_itself(self):

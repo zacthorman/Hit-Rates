@@ -374,6 +374,35 @@ def goal_lines(page: dict) -> list[dict]:
     return out
 
 
+# Result and goals combinations, from the same reply (31 Dec 2026). Priced by
+# combos.py off Pinnacle's result and goals lines; kept under their own key so
+# nothing that reads "team" or "goals" changes.
+COMBO_MARKETS = {"BOTH_TEAMS_TO_SCORE": "btts", "BTTS_&_NO_DRAW": "btts_no_draw", "TO_WIN_TO_NIL": "win_to_nil"}
+
+
+def combo_lines(page: dict) -> list[dict]:
+    """[{kind, pick, price}]: pick is yes or no, or home or away for win to nil."""
+    home, away = event_teams(page)
+    out = []
+    for m in ((page.get("attachments") or {}).get("markets") or {}).values():
+        kind = COMBO_MARKETS.get(m.get("marketType", ""))
+        if not kind:
+            continue
+        for r in m.get("runners", []):
+            if r.get("runnerStatus") != "ACTIVE":
+                continue
+            sel = _norm((r.get("runnerName") or "").strip())
+            pick = {"yes": "yes", "no": "no", _norm(home): "home", _norm(away): "away"}.get(sel)
+            if pick is None or (pick in ("yes", "no")) != (kind != "win_to_nil"):
+                continue
+            try:
+                price = r["winRunnerOdds"]["trueOdds"]["decimalOdds"]["decimalOdds"]
+            except (KeyError, TypeError):
+                continue
+            out.append({"kind": kind, "pick": pick, "price": round(price, 3)})
+    return out
+
+
 def super_sub(page: dict) -> bool | None:
     """Does Paddy Power's Super Sub apply to this game? The event page carries
     its promotions as cards (layout.cards.promotionlayoutid), each pointing at
@@ -630,11 +659,15 @@ def run(extra: int = 0, us_only: bool = False) -> int:
             except Exception:  # noqa: BLE001
                 goals = []
             try:
+                combo = combo_lines(page)
+            except Exception:  # noqa: BLE001
+                combo = []
+            try:
                 ssub = super_sub(page)
             except Exception:  # noqa: BLE001
                 ssub = None
             events[fid] = {"ppEvent": pp_id, "name": bf_name, "kickoff": ko,
-                           "fetchedAt": now(), "lines": lines, "team": team, "goals": goals,
+                           "fetchedAt": now(), "lines": lines, "team": team, "goals": goals, "combo": combo,
                            "ppHome": pp_home, "ppAway": pp_away, "superSub": ssub}
             got += 1
         # Drop games long finished.

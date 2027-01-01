@@ -13,6 +13,12 @@ A card is written only when:
      the later half agrees in direction. The figure shown comes from the later
      half only, each game measured against its own league's rate.
 
+First-half cards (31 Dec 2026) put corners, shots and shots on target before the
+break, for each side and for the match, through the same test. A team's average
+first half is worth a card; its habit of starting fast is not, because a team's
+first-half share of its corners in one half of its games says nothing about the
+other half (correlation 0.04 over 278 teams).
+
 So a card says something about this game that most games do not, and the
 number on it was earned out of sample. It describes the game; bookmakers price
 matchups too, so a card is not a bet on its own.
@@ -39,10 +45,16 @@ REPORT = ROOT / "MATCHUP_NOTES.md"
 LEAGUES = {"Premier League", "Championship", "LaLiga", "Serie A", "Bundesliga", "Ligue 1",
            "MLS", "Eredivisie", "Liga Portugal Betclic", "Campeonato Brasileiro Série A"}
 TEAM = {"Corner kicks": "corners", "Yellow cards": "yellow cards", "Goals": "goals",
-        "Shots on target": "shots on target", "Total shots": "shots", "Fouls": "fouls"}
+        "Shots on target": "shots on target", "Total shots": "shots", "Fouls": "fouls",
+        "Corner kicks 1H": "first-half corners", "Total shots 1H": "first-half shots",
+        "Shots on target 1H": "first-half shots on target"}
 MATCH = {"Match corners": ("Corner kicks", "match corners"),
          "Match cards": ("Yellow cards", "match cards"),
-         "Match goals": ("Goals", "match goals")}
+         "Match goals": ("Goals", "match goals"),
+         "Match corners 1H": ("Corner kicks 1H", "first-half match corners"),
+         "Match shots 1H": ("Total shots 1H", "first-half match shots"),
+         "Match shots on target 1H": ("Shots on target 1H", "first-half match shots on target")}
+HALF = " 1H"         # a stat ending in this is read from the first-half figures
 
 # NBA and NFL (3 Dec 2026): the same test on their bettable team markets. A match
 # total missing from the records is the two sides' figures added together.
@@ -63,8 +75,17 @@ EXTREME = 0.10       # top or bottom share of league matchups that can make a ca
 MIN_LIFT = 0.08      # out-of-sample gap to all games a card needs
 MIN_TRAIN = 60       # league matchups needed before cut-offs mean anything
 NEIGHBOURS = 80      # out-of-sample games behind each card's figure
-MAX_CARDS = 4
+MAX_CARDS = 4        # full-match cards
+MAX_HALF_CARDS = 3   # first-half cards, on top of those
 MIN_SCORED = 40      # out-of-sample games a card's figure must rest on (NFL samples are small)
+
+
+def _stat(periods, key: str):
+    """One stat from a record's {period: {stat: value}}; " 1H" keys read the first half."""
+    periods = periods or {}
+    if key.endswith(HALF):
+        return (periods.get("1ST") or {}).get(key[:-len(HALF)])
+    return (periods.get("ALL") or {}).get(key)
 
 
 def _matches(entries, cfg=None) -> pd.DataFrame:
@@ -77,15 +98,15 @@ def _matches(entries, cfg=None) -> pd.DataFrame:
             for r in recs or []:
                 if r.get("competition") not in leagues:
                     continue
-                st = (r.get("stats") or {}).get("ALL") or {}
-                ag = (r.get("against") or {}).get("ALL") or {}
+                st, ag = r.get("stats"), r.get("against")
                 row = {"comp": r["competition"], "tid": team.get("id"), "oid": r.get("opponent_id"),
                        "mid": r.get("id"), "date": r.get("date"), "venue": r.get("venue")}
                 for k in keys:
-                    if st.get(k) is not None:
-                        row["f_" + k] = st[k]
-                    if ag.get(k) is not None:
-                        row["a_" + k] = ag[k]
+                    f, a = _stat(st, k), _stat(ag, k)
+                    if f is not None:
+                        row["f_" + k] = f
+                    if a is not None:
+                        row["a_" + k] = a
                 rows.append(row)
     if not rows:
         return pd.DataFrame()
@@ -297,7 +318,9 @@ def notes_for(meta: dict, df: pd.DataFrame, tested: dict, cfg=None) -> list[dict
                            dir="high" if pct >= 0.5 else "low", pct=pct, proj=hp + ap, a=hp, b=ap,
                            line=line, hit=hit, base=base, n=n))
     cards.sort(key=lambda c: -c["score"])
-    return cards[:MAX_CARDS]
+    half = [c for c in cards if c["stat"].endswith(HALF)]
+    full = [c for c in cards if not c["stat"].endswith(HALF)]
+    return full[:MAX_CARDS] + half[:MAX_HALF_CARDS]
 
 
 def main() -> int:
