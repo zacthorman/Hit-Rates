@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 15:04 UTC",
+ "updated": "2027-01-01 21:41 UTC",
  "weights": {
   "team|Goals|derived": 0.993,
   "team|Goals|exchange": 0.825,
@@ -20,7 +20,7 @@
  },
  "fit": {
   "team|Goals|derived": {
-   "n": 3489,
+   "n": 3533,
    "raw": 1.0,
    "default": 0.5
   },
@@ -90,5 +90,5 @@
    "default": 0.1
   }
  },
- "settled": 6495
+ "settled": 6539
 }
